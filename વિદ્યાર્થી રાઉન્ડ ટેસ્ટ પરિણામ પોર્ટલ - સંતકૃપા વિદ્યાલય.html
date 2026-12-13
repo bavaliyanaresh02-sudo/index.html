@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>રાઉન્ડ ટેસ્ટ પરિણામ પોર્ટલ - સંતકૃપા વિદ્યાલય</title>
+    <style>
+        /* મૂળ રંગો અને ડિઝાઇન ટોકન્સ (Design Tokens) */
+        :root {
+            --primary: #1e3a8a;
+            --primary-dark: #172554;
+            --primary-light: #eff6ff;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --success: #047857;
+            --success-bg: #ecfdf5;
+            --danger: #be123c;
+            --danger-bg: #fff1f2;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --border: #cbd5e1;
+            --radius: 14px;
+            --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Gujarati', 'Shruti', Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* હેડર સ્ટાઇલ */
+        .app-header {
+            background: linear-gradient(135deg, #172554 0%, #1e3a8a 60%, #1d4ed8 100%);
+            color: #ffffff;
+            border-bottom: 4px solid var(--accent);
+            padding: 18px 16px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .header-flex {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1.5px solid rgba(251, 191, 36, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .school-title {
+            font-size: 1.42rem;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+        }
+
+        .school-sub {
+            font-size: 0.88rem;
+            color: #bfdbfe;
+            margin-top: 2px;
+        }
+
+        /* મુખ્ય મોડ સ્વીચર */
+        .mode-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: rgba(15, 23, 42, 0.35);
+            padding: 6px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .mode-btn {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            background: transparent;
+            color: #e2e8f0;
+        }
+
+        .mode-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .mode-btn.active {
+            background: var(--accent);
+            color: #172554;
+            font-weight: 800;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+        }
+
+        /* મુખ્ય કન્ટેનર */
+        main {
+            flex: 1;
+            padding: 24px 16px 42px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow);
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+
+        .card-center {
+            max-width: 820px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        h3 {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .muted {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ફોર્મ ગ્રીડ અને ઇનપુટ્સ */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 700px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .school-title {
+                font-size: 1.2rem;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: #f8fafc;
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: var(--text);
+            font-family: inherit;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #ffffff;
+        }
+
+        /* બટન્સ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform 0.1s, background 0.2s;
+            text-decoration: none;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #ffffff;
+        }
+
+        .btn-success:hover {
+            background: #065f46;
+        }
+
+        .btn-outline {
+            background: #ffffff;
+            color: var(--primary);
+            border: 1.5px solid #93c5fd;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-danger-sm {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid #fecdd3;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* ઝડપી રોલ નંબર ચિપ્સ */
+        .chips-bar {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .chip {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .chip:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        /* માર્કશીટ ડિઝાઇન */
+        .marksheet-box {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 2.5px solid var(--primary);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.12);
+        }
+
+        .ms-header {
+            background: var(--primary);
+            color: #ffffff;
+            text-align: center;
+            padding: 20px 16px;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .ms-header small {
+            color: #fde68a;
+            font-weight: 800;
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .ms-header h2 {
+            color: #ffffff;
+            font-size: 1.58rem;
+        }
+
+        .ms-student-strip {
+            background: #eff6ff;
+            padding: 16px 20px;
+            border-bottom: 1px solid #cbd5e1;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 650px) {
+            .ms-student-strip {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-pill {
+            background: #ffffff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid #dbeafe;
+        }
+
+        .info-pill span {
+            display: block;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .info-pill strong {
+            font-size: 1.04rem;
+            color: var(--text);
+            font-weight: 800;
+        }
+
+        /* ટેબલ્સ */
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #1e293b;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 11px 12px;
+            border-bottom: 1.5px solid #cbd5e1;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.93rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .font-bold { font-weight: 800; }
+
+        .status-pass {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            background: var(--success-bg);
+            color: var(--success);
+            font-weight: 800;
+            font-size: 0.82rem;
+        }
+
+        .status-fail {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            background: var(--danger-bg);
+            color: var(--danger);
+            font-weight: 800;
+            font-size: 0.82rem;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sum-box {
+            padding: 14px;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            text-align: center;
+        }
+
+        .sum-box span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            display: block;
+        }
+
+        .sum-box strong {
+            font-size: 1.42rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+            margin-top: 2px;
+        }
+
+        .ms-footer {
+            padding: 18px 20px;
+            border-top: 1.5px dashed #cbd5e1;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 20px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .sign-group {
+            display: flex;
+            gap: 32px;
+        }
+
+        .sign-line {
+            width: 120px;
+            border-bottom: 1.5px solid #64748b;
+            height: 28px;
+            margin-bottom: 4px;
+        }
+
+        /* એડમિન સબ-ટેબ */
+        .sub-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 12px;
+        }
+
+        .sub-tab-btn {
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #334155;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .sub-tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .mark-input {
+            width: 84px;
+            text-align: center;
+            padding: 8px 6px;
+            font-weight: 800;
+            font-size: 0.96rem;
+        }
+
+        .banner-info {
+            background: #fffbeb;
+            border: 1.5px solid #fde68a;
+            color: #78350f;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+        }
+
+        /* ટોસ્ટ નોટિફિકેશન */
+        #toast-box {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 350px;
+        }
+
+        .toast {
+            padding: 12px 16px;
+            border-radius: 10px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+        }
+
+        .toast.success { background: #047857; }
+        .toast.error { background: #be123c; }
+        .toast.info { background: #1e3a8a; }
+
+        .hidden { display: none !important; }
+
+        footer.app-footer {
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            padding: 14px 16px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* પ્રિન્ટ નિયમો */
+        @media print {
+            body * { visibility: hidden; }
+            #marksheet-area, #marksheet-area * { visibility: visible; }
+            #marksheet-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast-box" class="no-print"></div>
+
+    <!-- હેડર -->
+    <header class="app-header no-print">
+        <div class="container header-flex">
+            <div class="brand-box">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    </svg>
+                </div>
+                <div>
+                    <div id="hdr-school" class="school-title">સંતકૃપા વિદ્યાલય, નખત્રાણા</div>
+                    <div id="hdr-sub" class="school-sub">ધોરણ ૧૧ અને ૧૨ સાયન્સ — રાઉન્ડ ટેસ્ટ પરિણામ પોર્ટલ (R-1 થી R-10) • ૨૦૨૬-૨૭</div>
+                </div>
+            </div>
+
+            <nav class="mode-tabs">
+                <button type="button" id="btn-mode-parent" class="mode-btn active">વાલી / વિદ્યાર્થી પરિણામ</button>
+                <button type="button" id="btn-mode-admin" class="mode-btn">શિક્ષક / એડમિન વિભાગ</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- =============================================================== -->
+        <!-- ૧. વાલી / વિદ્યાર્થી વિભાગ (PIN વગર સીધું પરિણામ)                  -->
+        <!-- =============================================================== -->
+        <section id="view-parent">
+            <div class="card card-center no-print">
+                <div style="text-align: center; margin-bottom: 18px;">
+                    <span class="badge">ધોરણ ૧૧ (૩૦ ગુણ) અને ધોરણ ૧૨ (૧૦૦ ગુણ) સાયન્સ • R-1 થી R-10</span>
+                    <h2>વિદ્યાર્થીનું રાઉન્ડ ટેસ્ટ પરિણામ જુઓ</h2>
+                    <p class="muted">ધોરણ-ગ્રુપ, રાઉન્ડ અને રોલ નંબર દાખલ કરીને સીધું જ ગુણપત્રક તપાસો.</p>
+                </div>
+
+                <form id="parent-form">
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="p-stream">ધોરણ અને ગ્રુપ પસંદ કરો</label>
+                            <select id="p-stream">
+                                <option value="12-A">ધોરણ ૧૨ સાયન્સ - ગ્રુપ A (ગણિત)</option>
+                                <option value="12-B">ધોરણ ૧૨ સાયન્સ - ગ્રુપ B (જીવવિજ્ઞાન)</option>
+                                <option value="11-A">ધોરણ ૧૧ સાયન્સ - ગ્રુપ A (ગણિત)</option>
+                                <option value="11-B">ધોરણ ૧૧ સાયન્સ - ગ્રુપ B (જીવવિજ્ઞાન)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="p-round">રાઉન્ડ ટેસ્ટ પસંદ કરો</label>
+                            <select id="p-round"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="p-roll">વિદ્યાર્થીનો રોલ નંબર</label>
+                        <input type="text" id="p-roll" required placeholder="દા.ત. 101">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">પરિણામ જુઓ</button>
+                </form>
+
+                <div class="chips-bar">
+                    <span class="muted" style="font-size: 0.82rem; font-weight: 700;">ઝડપી જોવા માટે રોલ નંબર પર ક્લિક કરો:</span>
+                    <div id="sample-chips" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+                </div>
+            </div>
+
+            <!-- પરિણામ ન મળે ત્યારે મેસેજ -->
+            <div id="parent-error" class="card card-center hidden" style="background: var(--danger-bg); border-color: #fecdd3; text-align: center;">
+                <h3 style="color: var(--danger);">વિદ્યાર્થી અથવા ગુણની માહિતી મળી નથી!</h3>
+                <p id="parent-error-text" style="color: #881337; font-size: 0.92rem;">કૃપા કરીને ધોરણ, ગ્રુપ અને રોલ નંબર તપાસો.</p>
+            </div>
+
+            <!-- માર્કશીટ એક્શન બાર અને માર્કશીટ -->
+            <div id="parent-result-wrap" class="hidden">
+                <div class="card no-print" style="max-width: 960px; margin: 0 auto 14px; padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+                    <span style="color: var(--success); font-weight: 800;">✓ ગુણપત્રક તૈયાર છે</span>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <button type="button" id="btn-copy-wa" class="btn btn-outline" style="padding: 9px 15px; font-size: 0.88rem;">વિગત કોપી કરો</button>
+                        <button type="button" id="btn-print" class="btn btn-primary" style="padding: 9px 15px; font-size: 0.88rem;">પ્રિન્ટ / PDF સેવ કરો</button>
+                    </div>
+                </div>
+
+                <div id="marksheet-area" class="marksheet-box">
+                    <div class="ms-header">
+                        <small>ઉચ્ચતર માધ્યમિક વિજ્ઞાન પ્રવાહ • સત્તાવાર રાઉન્ડ ટેસ્ટ ગુણપત્રક</small>
+                        <h2 id="ms-school-name">સંતકૃપા વિદ્યાલય, નખત્રાણા</h2>
+                        <div id="ms-round-title" style="color: #dbeafe; font-weight: 700; margin-top: 4px;">રાઉન્ડ ટેસ્ટ 1 (R-1)</div>
+                    </div>
+
+                    <div class="ms-student-strip">
+                        <div class="info-pill">
+                            <span>વિદ્યાર્થીનું પૂરું નામ</span>
+                            <strong id="ms-student-name">-</strong>
+                        </div>
+                        <div class="info-pill">
+                            <span>રોલ નંબર</span>
+                            <strong id="ms-student-roll" style="color: var(--primary);">-</strong>
+                        </div>
+                        <div class="info-pill">
+                            <span>ધોરણ અને ગ્રુપ</span>
+                            <strong id="ms-student-stream">-</strong>
+                        </div>
+                    </div>
+
+                    <!-- એક રાઉન્ડનું ગુણપત્રક -->
+                    <div id="ms-single-box" style="padding: 20px;">
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>પરીક્ષા તારીખ અને વાર</th>
+                                        <th>વિષય</th>
+                                        <th class="text-center">કુલ ગુણ</th>
+                                        <th class="text-center">પાસિંગ</th>
+                                        <th class="text-center">મેળવેલ ગુણ</th>
+                                        <th class="text-center">ગ્રેડ / સ્થિતિ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ms-single-body"></tbody>
+                                <tfoot>
+                                    <tr style="background: #eff6ff; font-weight: 800; color: var(--primary-dark);">
+                                        <td colspan="2" class="text-right">કુલ સરવાળો:</td>
+                                        <td id="ms-s-max" class="text-center">-</td>
+                                        <td id="ms-s-pass" class="text-center">-</td>
+                                        <td id="ms-s-obt" class="text-center" style="color: var(--primary); font-size: 1.05rem;">-</td>
+                                        <td id="ms-s-fgrade" class="text-center">-</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+
+                        <div class="summary-cards">
+                            <div class="sum-box">
+                                <span>ટકાવારી (Percentage)</span>
+                                <strong id="ms-s-pct">0%</strong>
+                            </div>
+                            <div class="sum-box">
+                                <span>એકંદર ગ્રેડ</span>
+                                <strong id="ms-s-grade" style="color: #b45309;">-</strong>
+                            </div>
+                            <div id="ms-s-res-card" class="sum-box">
+                                <span>અંતિમ પરિણામ</span>
+                                <strong id="ms-s-res">-</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- બધા રાઉન્ડ (R-1 થી R-10) નો સંપૂર્ણ પ્રોગ્રેસ કાર્ડ -->
+                    <div id="ms-all-box" class="hidden" style="padding: 20px;">
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>રાઉન્ડ</th>
+                                        <th>તારીખ ગાળો</th>
+                                        <th id="th-all-main" class="text-center">ગણિત / જીવ.</th>
+                                        <th class="text-center">રસાયણ</th>
+                                        <th class="text-center">ભૌતિક</th>
+                                        <th class="text-center">અંગ્રેજી</th>
+                                        <th class="text-center">સંસ્કૃત</th>
+                                        <th class="text-center">કુલ ગુણ</th>
+                                        <th class="text-center">ટકા %</th>
+                                        <th class="text-center">પરિણામ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ms-all-body"></tbody>
+                            </table>
+                        </div>
+                        <div id="ms-all-cards" class="summary-cards"></div>
+                    </div>
+
+                    <div class="ms-footer">
+                        <div>
+                            <div><strong>પ્રિન્ટ તારીખ:</strong> <span id="ms-today"></span></div>
+                            <div style="font-size: 0.78rem; margin-top: 2px;">ઓનલાઇન રાઉન્ડ ટેસ્ટ પરિણામ પત્રક</div>
+                        </div>
+                        <div class="sign-group">
+                            <div class="text-center">
+                                <div class="sign-line"></div>
+                                <strong>વર્ગ શિક્ષકની સહી</strong>
+                            </div>
+                            <div class="text-center">
+                                <div class="sign-line"></div>
+                                <strong>આચાર્યશ્રીની સહી</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ૨. શિક્ષક / એડમિન વિભાગ (Admin PIN + Secret Master Recovery Code) -->
+        <!-- =============================================================== -->
+        <section id="view-admin" class="hidden">
+
+            <!-- એડમિન PIN લોગિન કાર્ડ -->
+            <div id="admin-login-card" class="card" style="max-width: 480px; margin: 10px auto;">
+                <div style="text-align: center; margin-bottom: 18px;">
+                    <span class="badge">શિક્ષક / એડમિન સુરક્ષા</span>
+                    <h2>એડમિન પેનલ લોગિન</h2>
+                    <p class="muted">ગુણ એન્ટ્રી અને વિદ્યાર્થી યાદી માટે Admin PIN દાખલ કરો.</p>
+                </div>
+
+                <form id="admin-login-form">
+                    <div class="form-group">
+                        <label for="pin-input">એડમિન સિક્યુરિટી PIN દાખલ કરો</label>
+                        <input type="password" id="pin-input" required maxlength="10" placeholder="••••" style="text-align: center; font-size: 1.4rem; letter-spacing: 6px;">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">એડમિન પેનલ ખોલો</button>
+                </form>
+
+                <div style="margin-top: 16px; padding: 12px; border-radius: 10px; background: #fffbeb; border: 1px solid #fde68a; text-align: center; font-size: 0.85rem;">
+                    <p style="color: #78350f; margin-bottom: 6px;">સુરક્ષા: PIN ફક્ત એડમિન સેટિંગ્સ અથવા માસ્ટર રિકવરી કોડથી જ બદલી શકાય છે.</p>
+                    <button type="button" id="btn-open-master-reset" style="background: none; border: none; color: var(--primary); font-weight: 800; text-decoration: underline; cursor: pointer; font-family: inherit; font-size: 0.86rem;">
+                        PIN ભૂલી ગયા છો? માસ્ટર રિકવરી કોડથી રીસેટ કરો
+                    </button>
+                </div>
+
+                <!-- ગુપ્ત માસ્ટર રિકવરી કોડ દ્વારા Admin PIN રીસેટ કરવાનું પેનલ -->
+                <div id="admin-master-panel" class="hidden" style="margin-top: 16px; padding: 16px; border-radius: 12px; background: #eff6ff; border: 1.5px solid #93c5fd;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+                        <h3 style="margin: 0; color: var(--primary-dark); font-size: 1rem;">માસ્ટર રિકવરી કોડથી PIN રીસેટ</h3>
+                        <button type="button" id="btn-close-master-reset" class="btn-danger-sm">બંધ કરો</button>
+                    </div>
+                    <p class="muted" style="margin-bottom: 12px; font-size: 0.84rem;">
+                        ફક્ત શાળાના સંચાલક પાસે રહેલો <strong>ગુપ્ત માસ્ટર રિકવરી કોડ</strong> દાખલ કરો. સાચો કોડ નાખતા જ નવો Admin PIN સેટ થઈ જશે.
+                    </p>
+
+                    <form id="admin-master-reset-form">
+                        <div class="form-group">
+                            <label for="adm-master-code-input">ગુપ્ત માસ્ટર રિકવરી કોડ *</label>
+                            <input type="password" id="adm-master-code-input" required placeholder="માસ્ટર કોડ દાખલ કરો">
+                        </div>
+                        <div class="form-group">
+                            <label for="adm-new-pin-input">નવો Admin PIN સેટ કરો (ઓછામાં ઓછા 4 અંક) *</label>
+                            <input type="password" id="adm-new-pin-input" required maxlength="10" placeholder="દા.ત. 2026">
+                        </div>
+                        <button type="submit" class="btn btn-success btn-block">માસ્ટર કોડ ચકાસી નવો PIN સેવ કરો</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- એડમિન ડેશબોર્ડ -->
+            <div id="admin-panel" class="hidden">
+                <div class="card" style="padding: 16px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+                        <span class="badge" style="margin: 0; font-size: 0.85rem;">કુલ વિદ્યાર્થીઓ: <strong id="stat-total-st">0</strong></span>
+                        <span class="badge" style="margin: 0; font-size: 0.85rem; background: var(--success-bg); color: var(--success); border-color: #a7f3d0;">રાઉન્ડ: R-1 થી R-10</span>
+                    </div>
+                    <button type="button" id="btn-logout" class="btn-danger-sm">લોગઆઉટ કરો</button>
+                </div>
+
+                <div class="card">
+                    <div class="sub-tabs">
+                        <button type="button" id="tab-btn-marks" class="sub-tab-btn active">૧. રાઉન્ડ ટેસ્ટ ગુણ એન્ટ્રી</button>
+                        <button type="button" id="tab-btn-students" class="sub-tab-btn">૨. વિદ્યાર્થી માસ્ટર યાદી (એક જ વખત એન્ટ્રી)</button>
+                        <button type="button" id="tab-btn-settings" class="sub-tab-btn">૩. શાળા સેટિંગ્સ અને સુરક્ષા</button>
+                    </div>
+
+                    <!-- ટેબ ૧: રાઉન્ડ ટેસ્ટ ગુણ એન્ટ્રી -->
+                    <div id="tab-pane-marks">
+                        <div class="grid-2" style="background: #eff6ff; padding: 16px; border-radius: 12px; border: 1px solid #dbeafe; margin-bottom: 16px;">
+                            <div class="form-group" style="margin: 0;">
+                                <label for="adm-stream">૧. ધોરણ અને ગ્રુપ પસંદ કરો</label>
+                                <select id="adm-stream">
+                                    <option value="12-A">ધોરણ ૧૨ સાયન્સ - ગ્રુપ A (ગણિત) • 100 ગુણ (પાસ 33)</option>
+                                    <option value="12-B">ધોરણ ૧૨ સાયન્સ - ગ્રુપ B (જીવવિજ્ઞાન) • 100 ગુણ (પાસ 33)</option>
+                                    <option value="11-A">ધોરણ ૧૧ સાયન્સ - ગ્રુપ A (ગણિત) • 30 ગુણ (પાસ 10)</option>
+                                    <option value="11-B">ધોરણ ૧૧ સાયન્સ - ગ્રુપ B (જીવવિજ્ઞાન) • 30 ગુણ (પાસ 10)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" style="margin: 0;">
+                                <label for="adm-round">૨. રાઉન્ડ ટેસ્ટ પસંદ કરો</label>
+                                <select id="adm-round"></select>
+                            </div>
+                        </div>
+
+                        <div id="adm-timetable-banner" class="banner-info"></div>
+
+                        <div class="table-wrap" style="margin-bottom: 16px;">
+                            <table>
+                                <thead id="adm-marks-head"></thead>
+                                <tbody id="adm-marks-body"></tbody>
+                            </table>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px;">
+                            <span class="muted" style="font-size: 0.84rem;">નોંધ: ગેરહાજર વિદ્યાર્થી માટે <strong>AB</strong> લખો અથવા ખાલી રાખો.</span>
+                            <button type="button" id="btn-save-marks" class="btn btn-success">બધા ગુણ સેવ કરો</button>
+                        </div>
+
+                        <!-- CSV / Excel ઝડપી ગુણ પેસ્ટ -->
+                        <div style="background: #f8fafc; padding: 16px; border-radius: 12px; border: 1px solid #cbd5e1;">
+                            <h3>Excel / CSV માંથી એકસાથે ગુણ પેસ્ટ કરો (વૈકલ્પિક)</h3>
+                            <p id="csv-marks-hint" class="muted" style="margin-bottom: 10px; font-size: 0.85rem;"></p>
+                            <div class="form-group" style="margin-bottom: 10px;">
+                                <textarea id="csv-marks-input" rows="3" placeholder="101, 92, 86, 84"></textarea>
+                            </div>
+                            <button type="button" id="btn-import-csv-marks" class="btn btn-outline" style="padding: 9px 16px; font-size: 0.88rem;">CSV ગુણ અપલોડ કરો</button>
+                        </div>
+                    </div>
+
+                    <!-- ટેબ ૨: વિદ્યાર્થી માસ્ટર યાદી -->
+                    <div id="tab-pane-students" class="hidden">
+                        <div class="grid-2" style="margin-bottom: 22px;">
+                            <!-- સિંગલ વિદ્યાર્થી એન્ટ્રી -->
+                            <div style="background: #f8fafc; padding: 18px; border-radius: 12px; border: 1px solid #cbd5e1;">
+                                <h3>નવો વિદ્યાર્થી ઉમેરો</h3>
+                                <form id="add-student-form">
+                                    <div class="form-group">
+                                        <label for="new-st-stream">ધોરણ અને ગ્રુપ</label>
+                                        <select id="new-st-stream">
+                                            <option value="12-A">ધોરણ ૧૨ સાયન્સ - ગ્રુપ A (ગણિત)</option>
+                                            <option value="12-B">ધોરણ ૧૨ સાયન્સ - ગ્રુપ B (જીવવિજ્ઞાન)</option>
+                                            <option value="11-A">ધોરણ ૧૧ સાયન્સ - ગ્રુપ A (ગણિત)</option>
+                                            <option value="11-B">ધોરણ ૧૧ સાયન્સ - ગ્રુપ B (જીવવિજ્ઞાન)</option>
+                                        </select>
+                                    </div>
+                                    <div class="grid-2">
+                                        <div class="form-group">
+                                            <label for="new-st-roll">રોલ નંબર *</label>
+                                            <input type="text" id="new-st-roll" required placeholder="દા.ત. 103">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="new-st-name">વિદ્યાર્થીનું પૂરું નામ *</label>
+                                            <input type="text" id="new-st-name" required placeholder="દા.ત. પટેલ આરવ">
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">વિદ્યાર્થી યાદીમાં ઉમેરો</button>
+                                </form>
+                            </div>
+
+                            <!-- બલ્ક વિદ્યાર્થી એન્ટ્રી -->
+                            <div style="background: #eff6ff; padding: 18px; border-radius: 12px; border: 1px solid #bfdbfe;">
+                                <h3>એકસાથે આખા વર્ગના નામ ઉમેરો (Excel / CSV)</h3>
+                                <div class="form-group">
+                                    <label for="bulk-stream">ધોરણ અને ગ્રુપ</label>
+                                    <select id="bulk-stream">
+                                        <option value="12-A">ધોરણ ૧૨ સાયન્સ - ગ્રુપ A (ગણિત)</option>
+                                        <option value="12-B">ધોરણ ૧૨ સાયન્સ - ગ્રુપ B (જીવવિજ્ઞાન)</option>
+                                        <option value="11-A">ધોરણ ૧૧ સાયન્સ - ગ્રુપ A (ગણિત)</option>
+                                        <option value="11-B">ધોરણ ૧૧ સાયન્સ - ગ્રુપ B (જીવવિજ્ઞાન)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="bulk-text">દરેક લાઈનમાં લખો: <code>રોલ નંબર, વિદ્યાર્થીનું નામ</code></label>
+                                    <textarea id="bulk-text" rows="3" placeholder="103, ઠક્કર કાવ્યા નિલેશભાઈ&#10;104, ગોસ્વામી દેવ રાજેશભાઈ"></textarea>
+                                </div>
+                                <button type="button" id="btn-bulk-add" class="btn btn-primary">બધા વિદ્યાર્થીઓ ઉમેરો</button>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
+                            <h3 style="margin: 0;">નોંધાયેલ વિદ્યાર્થીઓની યાદી</h3>
+                            <select id="filter-st-stream" style="width: auto; min-width: 240px;">
+                                <option value="ALL">બધા ધોરણ અને ગ્રુપ</option>
+                                <option value="12-A">ધોરણ ૧૨ સાયન્સ - ગ્રુપ A (ગણિત)</option>
+                                <option value="12-B">ધોરણ ૧૨ સાયન્સ - ગ્રુપ B (જીવવિજ્ઞાન)</option>
+                                <option value="11-A">ધોરણ ૧૧ સાયન્સ - ગ્રુપ A (ગણિત)</option>
+                                <option value="11-B">ધોરણ ૧૧ સાયન્સ - ગ્રુપ B (જીવવિજ્ઞાન)</option>
+                            </select>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ધોરણ અને ગ્રુપ</th>
+                                        <th>રોલ નં.</th>
+                                        <th>વિદ્યાર્થીનું પૂરું નામ</th>
+                                        <th class="text-center">આપેલ રાઉન્ડ</th>
+                                        <th class="text-right">કાર્યવાહી</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="master-st-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ટેબ ૩: શાળા સેટિંગ્સ અને સુરક્ષા -->
+                    <div id="tab-pane-settings" class="hidden">
+                        <div style="background: #f8fafc; padding: 18px; border-radius: 12px; border: 1px solid #cbd5e1; margin-bottom: 20px;">
+                            <h3>શાળાનું નામ, શૈક્ષણિક વર્ષ, Admin PIN અને માસ્ટર રિકવરી કોડ</h3>
+                            <p class="muted" style="margin-bottom: 14px;">આ સેટિંગ્સ ફક્ત Admin PIN વડે લોગિન કર્યા પછી જ બદલી શકાય છે. માસ્ટર રિકવરી કોડ ગુપ્ત રાખો.</p>
+                            <form id="settings-form" class="grid-2">
+                                <div class="form-group">
+                                    <label for="set-school-name">શાળાનું નામ</label>
+                                    <input type="text" id="set-school-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-academic-year">શૈક્ષણિક વર્ષ</label>
+                                    <input type="text" id="set-academic-year" required placeholder="દા.ત. 2026-27">
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-admin-pin">Admin PIN (ડિફોલ્ટ: 1234)</label>
+                                    <input type="text" id="set-admin-pin" required maxlength="10">
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-master-code">ગુપ્ત માસ્ટર રિકવરી કોડ (PIN ભૂલી જાઓ ત્યારે)</label>
+                                    <input type="text" id="set-master-code" required maxlength="24">
+                                </div>
+                                <div style="grid-column: 1 / -1;">
+                                    <button type="submit" class="btn btn-primary">સેટિંગ્સ અને સુરક્ષા કોડ સેવ કરો</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- બેકઅપ Export / Import -->
+                        <div style="background: var(--success-bg); padding: 18px; border-radius: 12px; border: 1px solid #a7f3d0;">
+                            <h3 style="color: var(--success);">ડેટા બેકઅપ (Export / Import JSON)</h3>
+                            <p class="muted" style="margin-bottom: 12px;">તમારા બધા વિદ્યાર્થીઓ અને R-1 થી R-10 ના ગુણનો બેકઅપ ફાઇલ તરીકે ડાઉનલોડ કરી શકો છો અથવા ફરીથી અપલોડ કરી શકો છો.</p>
+                            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                                <button type="button" id="btn-export-json" class="btn btn-success">બેકઅપ ફાઇલ ડાઉનલોડ કરો (.json)</button>
+                                <label class="btn btn-outline" style="margin: 0; cursor: pointer;">
+                                    બેકઅપ ફાઇલ અપલોડ કરો
+                                    <input type="file" id="import-json-file" accept=".json" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="app-footer no-print">
+        © <strong id="ftr-school">સંતકૃપા વિદ્યાલય, નખત્રાણા</strong> • <span id="ftr-exam">ધોરણ ૧૧ અને ૧૨ સાયન્સ રાઉન્ડ ટેસ્ટ પોર્ટલ (૨૦૨૬-૨૭)</span>
+    </footer>
+
+    <script>
+        (function() {
+            'use strict';
+
+            const STORAGE_DATA = 'skv_round_portal_data_v3';
+            const STORAGE_CFG  = 'skv_round_portal_cfg_v3';
+
+            // ઇન-મેમરી ફોલબેક સ્ટોરેજ (જો sandbox iframe માં localStorage બ્લોક હોય તો)
+            let memoryStore = {};
+
+            function safeStorageGet(key) {
+                try {
+                    return window.localStorage.getItem(key);
+                } catch (err) {
+                    return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+                }
+            }
+
+            function safeStorageSet(key, value) {
+                memoryStore[key] = value;
+                try {
+                    window.localStorage.setItem(key, value);
+                } catch (err) {
+                    // localStorage પ્રતિબંધિત હોય ત્યારે memoryStore માં સુરક્ષિત રહેશે
+                }
+            }
+
+            // R-1 થી R-10 નું ચોક્કસ રાઉન્ડ ટેસ્ટ ટાઈમટેબલ (ધોરણ 11 અને 12 બંને માટે સમાન)
+            const ROUNDS = [
+                {
+                    id: 'R-1',
+                    title: 'રાઉન્ડ ટેસ્ટ 1 (R-1)',
+                    range: '14/12/2026 થી 18/12/2026',
+                    subjects: [
+                        { key: 'main', date: '14/12/2026', day: 'સોમવાર' },
+                        { key: 'chem', date: '16/12/2026', day: 'બુધવાર' },
+                        { key: 'phys', date: '18/12/2026', day: 'શુક્રવાર' }
+                    ]
+                },
+                {
+                    id: 'R-2',
+                    title: 'રાઉન્ડ ટેસ્ટ 2 (R-2)',
+                    range: '21/12/2026 થી 25/12/2026',
+                    subjects: [
+                        { key: 'main', date: '21/12/2026', day: 'સોમવાર' },
+                        { key: 'chem', date: '23/12/2026', day: 'બુધવાર' },
+                        { key: 'phys', date: '25/12/2026', day: 'શુક્રવાર' }
+                    ]
+                },
+                {
+                    id: 'R-3',
+                    title: 'રાઉન્ડ ટેસ્ટ 3 (R-3)',
+                    range: '28/12/2026 થી 02/01/2027',
+                    subjects: [
+                        { key: 'main', date: '28/12/2026', day: 'સોમવાર' },
+                        { key: 'chem', date: '30/12/2026', day: 'બુધવાર' },
+                        { key: 'phys', date: '01/01/2027', day: 'શુક્રવાર' },
+                        { key: 'eng',  date: '02/01/2027', day: 'શનિવાર' }
+                    ]
+                },
+                {
+                    id: 'R-4',
+                    title: 'રાઉન્ડ ટેસ્ટ 4 (R-4)',
+                    range: '04/01/2027 થી 09/01/2027',
+                    subjects: [
+                        { key: 'main', date: '04/01/2027', day: 'સોમવાર' },
+                        { key: 'chem', date: '06/01/2027', day: 'બુધવાર' },
+                        { key: 'phys', date: '08/01/2027', day: 'શુક્રવાર' },
+                        { key: 'eng',  date: '09/01/2027', day: 'શનિવાર' }
+                    ]
+                },
+                {
+                    id: 'R-5',
+                    title: 'રાઉન્ડ ટેસ્ટ 5 (R-5)',
+                    range: '11/01/2027 થી 16/01/2027',
+                    subjects: [
+                        { key: 'main', date: '11/01/2027', day: 'સોમવાર' },
+                        { key: 'chem', date: '13/01/2027', day: 'બુધવાર' },
+                        { key: 'phys', date: '16/01/2027', day: 'શનિવાર' }
+                    ]
+                },
+                {
+                    id: 'R-6',
+                    title: 'રાઉન્ડ ટેસ્ટ 6 (R-6)',
+                    range: '27/01/2027 થી 31/01/2027',
+                    subjects: [
+                        { key: 'main', date: '27/01/2027', day: 'બુધવાર' },
+                        { key: 'chem', date: '29/01/2027', day: 'શુક્રવાર' },
+                        { key: 'phys', date: '31/01/2027', day: 'રવિવાર' }
+                    ]
+                },
+                {
+                    id: 'R-7',
+                    title: 'રાઉન્ડ ટેસ્ટ 7 (R-7)',
+                    range: '01/02/2027 થી 06/02/2027',
+                    subjects: [
+                        { key: 'main', date: '01/02/2027', day: 'સોમવાર' },
+                        { key: 'chem', date: '03/02/2027', day: 'બુધવાર' },
+                        { key: 'phys', date: '05/02/2027', day: 'શુક્રવાર' },
+                        { key: 'eng',  date: '06/02/2027', day: 'શનિવાર' }
+                    ]
+                },
+                {
+                    id: 'R-8',
+                    title: 'રાઉન્ડ ટેસ્ટ 8 (R-8)',
+                    range: '08/02/2027 થી 13/02/2027',
+                    subjects: [
+                        { key: 'main', date: '08/02/2027', day: 'સોમવાર' },
+                        { key: 'chem', date: '10/02/2027', day: 'બુધવાર' },
+                        { key: 'phys', date: '12/02/2027', day: 'શુક્રવાર' },
+                        { key: 'sans', date: '13/02/2027', day: 'શનિવાર' }
+                    ]
+                },
+                {
+                    id: 'R-9',
+                    title: 'રાઉન્ડ ટેસ્ટ 9 (R-9)',
+                    range: '15/02/2027 થી 19/02/2027',
+                    subjects: [
+                        { key: 'main', date: '15/02/2027', day: 'સોમવાર' },
+                        { key: 'chem', date: '17/02/2027', day: 'બુધવાર' },
+                        { key: 'phys', date: '19/02/2027', day: 'શુક્રવાર' }
+                    ]
+                },
+                {
+                    id: 'R-10',
+                    title: 'રાઉન્ડ ટેસ્ટ 10 (R-10)',
+                    range: '22/02/2027 થી 26/02/2027',
+                    subjects: [
+                        { key: 'main', date: '22/02/2027', day: 'સોમવાર' },
+                        { key: 'chem', date: '24/02/2027', day: 'બુધવાર' },
+                        { key: 'phys', date: '26/02/2027', day: 'શુક્રવાર' }
+                    ]
+                }
+            ];
+
+            // સેમ્પલ વિદ્યાર્થીઓ (ચારેય ધોરણ-ગ્રુપ માટે રોલ 101 અને 102)
+            const DEFAULT_STUDENTS = [
+                {
+                    id: '12-A_101', stream: '12-A', roll: '101', name: 'પટેલ આરવ રાજેશભાઈ',
+                    rounds: {
+                        'R-1': { main: 92, chem: 86, phys: 84 },
+                        'R-3': { main: 94, chem: 90, phys: 87, eng: 82 },
+                        'R-7': { main: 91, chem: 88, phys: 85, eng: 84 },
+                        'R-8': { main: 93, chem: 89, phys: 86, sans: 90 }
+                    }
+                },
+                {
+                    id: '12-A_102', stream: '12-A', roll: '102', name: 'ચૌધરી દેવ મહેશભાઈ',
+                    rounds: {
+                        'R-1': { main: 76, chem: 72, phys: 69 },
+                        'R-3': { main: 80, chem: 75, phys: 74, eng: 78 }
+                    }
+                },
+                {
+                    id: '12-B_101', stream: '12-B', roll: '101', name: 'ગઢવી પ્રિયાંશી ભરતભાઈ',
+                    rounds: {
+                        'R-1': { main: 91, chem: 85, phys: 82 },
+                        'R-8': { main: 92, chem: 87, phys: 85, sans: 91 }
+                    }
+                },
+                {
+                    id: '12-B_102', stream: '12-B', roll: '102', name: 'સોલંકી ખુશી અશોકભાઈ',
+                    rounds: {
+                        'R-1': { main: 81, chem: 77, phys: 74 }
+                    }
+                },
+                {
+                    id: '11-A_101', stream: '11-A', roll: '101', name: 'ઠક્કર હર્ષ નરેન્દ્રભાઈ',
+                    rounds: {
+                        'R-1': { main: 28, chem: 25, phys: 24 },
+                        'R-3': { main: 29, chem: 26, phys: 25, eng: 24 }
+                    }
+                },
+                {
+                    id: '11-A_102', stream: '11-A', roll: '102', name: 'રાઠોડ મિત કિશોરભાઈ',
+                    rounds: {
+                        'R-1': { main: 22, chem: 20, phys: 19 }
+                    }
+                },
+                {
+                    id: '11-B_101', stream: '11-B', roll: '101', name: 'જાડેજા દિયાબા વિક્રમસિંહ',
+                    rounds: {
+                        'R-1': { main: 27, chem: 26, phys: 24 },
+                        'R-8': { main: 28, chem: 27, phys: 25, sans: 28 }
+                    }
+                },
+                {
+                    id: '11-B_102', stream: '11-B', roll: '102', name: 'પરમાર નિધિ દિનેશભાઈ',
+                    rounds: {
+                        'R-1': { main: 23, chem: 21, phys: 20 }
+                    }
+                }
+            ];
+
+            let config = {
+                school: 'સંતકૃપા વિદ્યાલય, નખત્રાણા',
+                academicYear: '2026-27',
+                pin: '1234',
+                masterCode: 'SKV@9725'
+            };
+
+            let students = [];
+            let lastCopySummary = '';
+
+            // ધોરણ અને ગ્રુપની વિગતો મેળવો
+            function getStreamMeta(stream) {
+                const is11 = stream.indexOf('11-') === 0;
+                const isGroupA = stream.indexOf('-A') !== -1;
+                return {
+                    stream: stream,
+                    std: is11 ? '11' : '12',
+                    group: isGroupA ? 'A' : 'B',
+                    label: (is11 ? 'ધોરણ ૧૧ સાયન્સ' : 'ધોરણ ૧૨ સાયન્સ') + ' - ' + (isGroupA ? 'ગ્રુપ A (ગણિત)' : 'ગ્રુપ B (જીવવિજ્ઞાન)'),
+                    maxMarks: is11 ? 30 : 100,
+                    passMarks: is11 ? 10 : 33,
+                    mainSubjectName: isGroupA ? 'ગણિત (Maths)' : 'જીવવિજ્ઞાન (Biology)',
+                    mainShortName: isGroupA ? 'ગણિત' : 'જીવવિજ્ઞાન'
+                };
+            }
+
+            function getSubjectLabel(key, stream) {
+                const meta = getStreamMeta(stream);
+                if (key === 'main') return meta.mainSubjectName;
+                if (key === 'chem') return 'રસાયણવિજ્ઞાન (Chemistry)';
+                if (key === 'phys') return 'ભૌતિકવિજ્ઞાન (Physics)';
+                if (key === 'eng')  return 'અંગ્રેજી (English)';
+                if (key === 'sans') return 'સંસ્કૃત (Sanskrit)';
+                return key;
+            }
+
+            function getSubjectShortLabel(key, stream) {
+                const meta = getStreamMeta(stream);
+                if (key === 'main') return meta.mainShortName;
+                if (key === 'chem') return 'રસાયણ';
+                if (key === 'phys') return 'ભૌતિક';
+                if (key === 'eng')  return 'અંગ્રેજી';
+                if (key === 'sans') return 'સંસ્કૃત';
+                return key;
+            }
+
+            function calculateGrade(pct) {
+                if (pct >= 91) return 'A1';
+                if (pct >= 81) return 'A2';
+                if (pct >= 71) return 'B1';
+                if (pct >= 61) return 'B2';
+                if (pct >= 51) return 'C1';
+                if (pct >= 41) return 'C2';
+                if (pct >= 33) return 'D';
+                return 'E';
+            }
+
+            // ટોસ્ટ નોટિફિકેશન
+            function showToast(msg, type) {
+                const box = document.getElementById('toast-box');
+                const item = document.createElement('div');
+                item.className = 'toast ' + (type || 'info');
+                item.textContent = msg;
+                box.appendChild(item);
+                setTimeout(function() {
+                    if (item.parentNode) item.parentNode.removeChild(item);
+                }, 3400);
+            }
+
+            // ડેટા લોડ અને સેવ
+            function loadState() {
+                try {
+                    const rawCfg = safeStorageGet(STORAGE_CFG);
+                    if (rawCfg) {
+                        const parsedCfg = JSON.parse(rawCfg);
+                        config = Object.assign({}, config, parsedCfg);
+                        if (!config.masterCode) config.masterCode = 'SKV@9725';
+                        if (!config.academicYear) config.academicYear = '2026-27';
+                    }
+                } catch (err) {
+                    // ડિફોલ્ટ config ચાલુ રહેશે
+                }
+
+                try {
+                    const rawData = safeStorageGet(STORAGE_DATA);
+                    if (rawData) {
+                        const parsedData = JSON.parse(rawData);
+                        if (Array.isArray(parsedData) && parsedData.length > 0) {
+                            students = parsedData;
+                            return;
+                        }
+                    }
+                } catch (err) {
+                    // ડિફોલ્ટ students વપરાશે
+                }
+                students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+            }
+
+            function saveConfig() {
+                safeStorageSet(STORAGE_CFG, JSON.stringify(config));
+            }
+
+            function saveStudents() {
+                safeStorageSet(STORAGE_DATA, JSON.stringify(students));
+                updateTotalCount();
+            }
+
+            function updateTotalCount() {
+                const el = document.getElementById('stat-total-st');
+                if (el) el.textContent = String(students.length);
+            }
+
+            function applyConfigUI() {
+                const fullSub = 'ધોરણ ૧૧ અને ૧૨ સાયન્સ — રાઉન્ડ ટેસ્ટ પરિણામ પોર્ટલ (R-1 થી R-10) • ' + config.academicYear;
+                document.getElementById('hdr-school').textContent = config.school;
+                document.getElementById('hdr-sub').textContent = fullSub;
+                document.getElementById('ftr-school').textContent = config.school;
+                document.getElementById('ftr-exam').textContent = 'ધોરણ ૧૧ અને ૧૨ સાયન્સ રાઉન્ડ ટેસ્ટ પોર્ટલ (' + config.academicYear + ')';
+                document.getElementById('ms-school-name').textContent = config.school;
+
+                document.getElementById('set-school-name').value = config.school;
+                document.getElementById('set-academic-year').value = config.academicYear;
+                document.getElementById('set-admin-pin').value = config.pin;
+                document.getElementById('set-master-code').value = config.masterCode;
+            }
+
+            // રાઉન્ડ ડ્રોપડાઉન ભરો
+            function populateRoundDropdowns() {
+                const pRound = document.getElementById('p-round');
+                const aRound = document.getElementById('adm-round');
+                pRound.innerHTML = '';
+                aRound.innerHTML = '';
+
+                ROUNDS.forEach(function(r) {
+                    const opt1 = document.createElement('option');
+                    opt1.value = r.id;
+                    opt1.textContent = r.title + ' (' + r.range + ') — ' + r.subjects.length + ' વિષય';
+                    pRound.appendChild(opt1);
+
+                    const opt2 = document.createElement('option');
+                    opt2.value = r.id;
+                    opt2.textContent = r.title + ' (' + r.range + ') — ' + r.subjects.length + ' વિષય';
+                    aRound.appendChild(opt2);
+                });
+
+                const optAll = document.createElement('option');
+                optAll.value = 'ALL';
+                optAll.textContent = 'બધા રાઉન્ડ (R-1 થી R-10 સંપૂર્ણ પ્રોગ્રેસ કાર્ડ)';
+                pRound.appendChild(optAll);
+            }
+
+            // ઝડપી રોલ નંબર ચિપ્સ અપડેટ કરો
+            function renderSampleChips() {
+                const stream = document.getElementById('p-stream').value;
+                const wrap = document.getElementById('sample-chips');
+                wrap.innerHTML = '';
+
+                const list = students.filter(function(s) { return s.stream === stream; }).slice(0, 6);
+                if (list.length === 0) {
+                    const span = document.createElement('span');
+                    span.className = 'muted';
+                    span.style.fontSize = '0.8rem';
+                    span.textContent = 'આ વર્ગમાં હજુ વિદ્યાર્થી ઉમેરેલ નથી.';
+                    wrap.appendChild(span);
+                    return;
+                }
+
+                list.forEach(function(st) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'chip';
+                    btn.textContent = 'રોલ ' + st.roll + ' (' + st.name.split(' ')[0] + ')';
+                    btn.addEventListener('click', function() {
+                        document.getElementById('p-roll').value = st.roll;
+                        searchParentResult();
+                    });
+                    wrap.appendChild(btn);
+                });
+            }
+
+            // મુખ્ય ટેબ બદલો (વાલી / એડમિન)
+            function switchMainMode(mode) {
+                const vParent = document.getElementById('view-parent');
+                const vAdmin = document.getElementById('view-admin');
+                const bParent = document.getElementById('btn-mode-parent');
+                const bAdmin = document.getElementById('btn-mode-admin');
+
+                if (mode === 'parent') {
+                    vParent.classList.remove('hidden');
+                    vAdmin.classList.add('hidden');
+                    bParent.classList.add('active');
+                    bAdmin.classList.remove('active');
+                    renderSampleChips();
+                } else {
+                    vParent.classList.add('hidden');
+                    vAdmin.classList.remove('hidden');
+                    bParent.classList.remove('active');
+                    bAdmin.classList.add('active');
+                }
+            }
+
+            // એડમિન સબ-ટેબ બદલો
+            function switchAdminSubTab(tab) {
+                const panes = ['marks', 'students', 'settings'];
+                panes.forEach(function(name) {
+                    const paneEl = document.getElementById('tab-pane-' + name);
+                    const btnEl = document.getElementById('tab-btn-' + name);
+                    if (name === tab) {
+                        paneEl.classList.remove('hidden');
+                        btnEl.classList.add('active');
+                    } else {
+                        paneEl.classList.add('hidden');
+                        btnEl.classList.remove('active');
+                    }
+                });
+
+                if (tab === 'marks') renderAdminMarksTable();
+                if (tab === 'students') renderMasterStudentsList();
+            }
+
+            // વાલી પરિણામ શોધો
+            function searchParentResult() {
+                const stream = document.getElementById('p-stream').value;
+                const roundId = document.getElementById('p-round').value;
+                const roll = document.getElementById('p-roll').value.trim();
+
+                const errCard = document.getElementById('parent-error');
+                const resWrap = document.getElementById('parent-result-wrap');
+
+                errCard.classList.add('hidden');
+                resWrap.classList.add('hidden');
+
+                if (!roll) {
+                    showToast('કૃપા કરીને રોલ નંબર દાખલ કરો.', 'error');
+                    return;
+                }
+
+                const student = students.find(function(s) {
+                    return s.stream === stream && s.roll.toLowerCase() === roll.toLowerCase();
+                });
+
+                if (!student) {
+                    document.getElementById('parent-error-text').textContent =
+                        'ધોરણ/ગ્રુપ (' + getStreamMeta(stream).label + ') માં રોલ નંબર "' + roll + '" નો કોઈ વિદ્યાર્થી નોંધાયેલ નથી.';
+                    errCard.classList.remove('hidden');
+                    return;
+                }
+
+                const meta = getStreamMeta(stream);
+                document.getElementById('ms-school-name').textContent = config.school;
+                document.getElementById('ms-student-name').textContent = student.name;
+                document.getElementById('ms-student-roll').textContent = student.roll;
+                document.getElementById('ms-student-stream').textContent = meta.label;
+                document.getElementById('ms-today').textContent = new Date().toLocaleDateString('gu-IN');
+
+                if (roundId === 'ALL') {
+                    renderAllRoundsProgress(student, meta);
+                } else {
+                    renderSingleRoundMarksheet(student, meta, roundId);
+                }
+
+                resWrap.classList.remove('hidden');
+            }
+
+            // એક રાઉન્ડનું ગુણપત્રક બતાવો
+            function renderSingleRoundMarksheet(student, meta, roundId) {
+                const roundObj = ROUNDS.find(function(r) { return r.id === roundId; });
+                const rMarks = (student.rounds && student.rounds[roundId]) ? student.rounds[roundId] : {};
+
+                document.getElementById('ms-round-title').textContent = roundObj.title + ' • (' + roundObj.range + ')';
+                document.getElementById('ms-single-box').classList.remove('hidden');
+                document.getElementById('ms-all-box').classList.add('hidden');
+
+                const tbody = document.getElementById('ms-single-body');
+                tbody.innerHTML = '';
+
+                let totalMax = 0;
+                let totalPass = 0;
+                let totalObt = 0;
+                let hasAnyMark = false;
+                let isAllPass = true;
+                let waLines = [
+                    '*' + config.school + '*',
+                    roundObj.title + ' (' + roundObj.range + ')',
+                    'વિદ્યાર્થી: ' + student.name + ' (રોલ: ' + student.roll + ')',
+                    'ધોરણ: ' + meta.label,
+                    '-------------------------'
+                ];
+
+                roundObj.subjects.forEach(function(sub) {
+                    const rawVal = rMarks[sub.key];
+                    const tr = document.createElement('tr');
+
+                    totalMax += meta.maxMarks;
+                    totalPass += meta.passMarks;
+
+                    let displayMark = '—';
+                    let statusHtml = '<span class="muted">બાકી</span>';
+
+                    if (rawVal === 'AB') {
+                        displayMark = 'AB (ગેરહાજર)';
+                        statusHtml = '<span class="status-fail">AB / નાપાસ</span>';
+                        isAllPass = false;
+                        hasAnyMark = true;
+                    } else if (rawVal !== undefined && rawVal !== null && rawVal !== '') {
+                        const num = Number(rawVal);
+                        if (!isNaN(num)) {
+                            hasAnyMark = true;
+                            totalObt += num;
+                            displayMark = String(num);
+                            const subPct = (num / meta.maxMarks) * 100;
+                            const subGrade = calculateGrade(subPct);
+                            if (num >= meta.passMarks) {
+                                statusHtml = '<span class="status-pass">' + subGrade + ' (પાસ)</span>';
+                            } else {
+                                statusHtml = '<span class="status-fail">' + subGrade + ' (નાપાસ)</span>';
+                                isAllPass = false;
+                            }
+                        }
+                    } else {
+                        isAllPass = false;
+                    }
+
+                    const subLabel = getSubjectLabel(sub.key, meta.stream);
+                    waLines.push(subLabel + ': ' + displayMark + '/' + meta.maxMarks);
+
+                    tr.innerHTML =
+                        '<td><strong>' + sub.date + '</strong> <span class="muted">(' + sub.day + ')</span></td>' +
+                        '<td class="font-bold">' + subLabel + '</td>' +
+                        '<td class="text-center">' + meta.maxMarks + '</td>' +
+                        '<td class="text-center">' + meta.passMarks + '</td>' +
+                        '<td class="text-center font-bold" style="font-size: 1.02rem; color: var(--primary);">' + displayMark + '</td>' +
+                        '<td class="text-center">' + statusHtml + '</td>';
+                    tbody.appendChild(tr);
+                });
+
+                document.getElementById('ms-s-max').textContent = String(totalMax);
+                document.getElementById('ms-s-pass').textContent = String(totalPass);
+                document.getElementById('ms-s-obt').textContent = hasAnyMark ? String(totalObt) : '—';
+
+                if (!hasAnyMark) {
+                    document.getElementById('ms-s-fgrade').textContent = '—';
+                    document.getElementById('ms-s-pct').textContent = '—';
+                    document.getElementById('ms-s-grade').textContent = '—';
+                    document.getElementById('ms-s-res').textContent = 'ગુણ બાકી';
+                    document.getElementById('ms-s-res').style.color = 'var(--text-muted)';
+                } else {
+                    const pct = ((totalObt / totalMax) * 100).toFixed(2);
+                    const grade = calculateGrade(Number(pct));
+                    document.getElementById('ms-s-fgrade').textContent = grade;
+                    document.getElementById('ms-s-pct').textContent = pct + '%';
+                    document.getElementById('ms-s-grade').textContent = grade;
+
+                    const resEl = document.getElementById('ms-s-res');
+                    if (isAllPass) {
+                        resEl.textContent = 'પાસ (PASS)';
+                        resEl.style.color = 'var(--success)';
+                    } else {
+                        resEl.textContent = 'નાપાસ (FAIL)';
+                        resEl.style.color = 'var(--danger)';
+                    }
+                    waLines.push('-------------------------');
+                    waLines.push('કુલ: ' + totalObt + '/' + totalMax + ' (' + pct + '%) • પરિણામ: ' + (isAllPass ? 'પાસ' : 'નાપાસ'));
+                }
+
+                lastCopySummary = waLines.join('\n');
+            }
+
+            // બધા રાઉન્ડ (R-1 થી R-10) નું પ્રોગ્રેસ કાર્ડ
+            function renderAllRoundsProgress(student, meta) {
+                document.getElementById('ms-round-title').textContent = 'સંપૂર્ણ રાઉન્ડ ટેસ્ટ પ્રોગ્રેસ કાર્ડ (R-1 થી R-10)';
+                document.getElementById('ms-single-box').classList.add('hidden');
+                document.getElementById('ms-all-box').classList.remove('hidden');
+                document.getElementById('th-all-main').textContent = meta.mainShortName;
+
+                const tbody = document.getElementById('ms-all-body');
+                tbody.innerHTML = '';
+
+                let grandMax = 0;
+                let grandObt = 0;
+                let completedRounds = 0;
+
+                function formatCell(rObj, rMarks, key) {
+                    const hasSub = rObj.subjects.some(function(s) { return s.key === key; });
+                    if (!hasSub) return '<span class="muted">—</span>';
+                    const val = rMarks[key];
+                    if (val === undefined || val === null || val === '') return '<span class="muted">બાકી</span>';
+                    if (val === 'AB') return '<span style="color: var(--danger); font-weight: 800;">AB</span>';
+                    const num = Number(val);
+                    const color = num < meta.passMarks ? 'var(--danger)' : 'var(--text)';
+                    return '<strong style="color:' + color + ';">' + num + '</strong>';
+                }
+
+                ROUNDS.forEach(function(r) {
+                    const rMarks = (student.rounds && student.rounds[r.id]) ? student.rounds[r.id] : {};
+                    let rMax = 0;
+                    let rObt = 0;
+                    let hasMark = false;
+                    let rPass = true;
+
+                    r.subjects.forEach(function(sub) {
+                        rMax += meta.maxMarks;
+                        const v = rMarks[sub.key];
+                        if (v === 'AB') {
+                            hasMark = true;
+                            rPass = false;
+                        } else if (v !== undefined && v !== null && v !== '') {
+                            const n = Number(v);
+                            if (!isNaN(n)) {
+                                hasMark = true;
+                                rObt += n;
+                                if (n < meta.passMarks) rPass = false;
+                            } else {
+                                rPass = false;
+                            }
+                        } else {
+                            rPass = false;
+                        }
+                    });
+
+                    let totalStr = '—';
+                    let pctStr = '—';
+                    let statusHtml = '<span class="muted">બાકી</span>';
+
+                    if (hasMark) {
+                        completedRounds++;
+                        grandMax += rMax;
+                        grandObt += rObt;
+                        const pct = ((rObt / rMax) * 100).toFixed(1);
+                        totalStr = rObt + '/' + rMax;
+                        pctStr = pct + '%';
+                        statusHtml = rPass
+                            ? '<span class="status-pass">પાસ</span>'
+                            : '<span class="status-fail">નાપાસ</span>';
+                    }
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML =
+                        '<td class="font-bold" style="color: var(--primary);">' + r.id + '</td>' +
+                        '<td style="font-size: 0.82rem;">' + r.range + '</td>' +
+                        '<td class="text-center">' + formatCell(r, rMarks, 'main') + '</td>' +
+                        '<td class="text-center">' + formatCell(r, rMarks, 'chem') + '</td>' +
+                        '<td class="text-center">' + formatCell(r, rMarks, 'phys') + '</td>' +
+                        '<td class="text-center">' + formatCell(r, rMarks, 'eng') + '</td>' +
+                        '<td class="text-center">' + formatCell(r, rMarks, 'sans') + '</td>' +
+                        '<td class="text-center font-bold">' + totalStr + '</td>' +
+                        '<td class="text-center font-bold">' + pctStr + '</td>' +
+                        '<td class="text-center">' + statusHtml + '</td>';
+                    tbody.appendChild(tr);
+                });
+
+                const cardsWrap = document.getElementById('ms-all-cards');
+                const overallPct = grandMax > 0 ? ((grandObt / grandMax) * 100).toFixed(2) + '%' : '—';
+                cardsWrap.innerHTML =
+                    '<div class="sum-box"><span>પૂર્ણ થયેલ રાઉન્ડ</span><strong>' + completedRounds + ' / 10</strong></div>' +
+                    '<div class="sum-box"><span>કુલ એકંદર ગુણ</span><strong>' + (grandMax > 0 ? grandObt + ' / ' + grandMax : '—') + '</strong></div>' +
+                    '<div class="sum-box"><span>એકંદર ટકાવારી</span><strong style="color: var(--success);">' + overallPct + '</strong></div>';
+
+                lastCopySummary =
+                    '*' + config.school + '*\n' +
+                    'સંપૂર્ણ રાઉન્ડ ટેસ્ટ રિપોર્ટ (R-1 થી R-10)\n' +
+                    'વિદ્યાર્થી: ' + student.name + ' (રોલ: ' + student.roll + ')\n' +
+                    'ધોરણ: ' + meta.label + '\n' +
+                    'પૂર્ણ રાઉન્ડ: ' + completedRounds + '/10 | કુલ ગુણ: ' + grandObt + '/' + grandMax + ' (' + overallPct + ')';
+            }
+
+            // ક્લિપબોર્ડ પર કોપી
+            function copySummaryToClipboard() {
+                if (!lastCopySummary) return;
+                const ta = document.createElement('textarea');
+                ta.value = lastCopySummary;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('પરિણામની વિગત કોપી થઈ ગઈ છે! હવે WhatsApp માં પેસ્ટ કરી શકો છો.', 'success');
+                } catch (err) {
+                    showToast('કોપી કરવામાં મુશ્કેલી આવી.', 'error');
+                }
+                document.body.removeChild(ta);
+            }
+
+            // એડમિન: રાઉન્ડ ટેસ્ટ ગુણ એન્ટ્રી ટેબલ તૈયાર કરો
+            function renderAdminMarksTable() {
+                const stream = document.getElementById('adm-stream').value;
+                const roundId = document.getElementById('adm-round').value;
+                const meta = getStreamMeta(stream);
+                const roundObj = ROUNDS.find(function(r) { return r.id === roundId; });
+
+                // ટાઈમટેબલ બેનર
+                const scheduleStr = roundObj.subjects.map(function(s) {
+                    return '<strong>' + getSubjectShortLabel(s.key, stream) + '</strong> (' + s.date + ', ' + s.day + ')';
+                }).join(' • ');
+
+                document.getElementById('adm-timetable-banner').innerHTML =
+                    '<strong>' + roundObj.title + ' શેડ્યૂલ:</strong> ' + scheduleStr +
+                    ' &nbsp;|&nbsp; <span style="color: var(--primary); font-weight: 800;">દરેક વિષયના કુલ ' + meta.maxMarks + ' ગુણ (પાસિંગ: ' + meta.passMarks + ')</span>';
+
+                // CSV હિન્ટ અપડેટ કરો
+                const csvCols = ['રોલ નંબર'].concat(roundObj.subjects.map(function(s) {
+                    return getSubjectShortLabel(s.key, stream);
+                }));
+                document.getElementById('csv-marks-hint').innerHTML =
+                    'દરેક લાઈનમાં કોમા (,) વડે લખો: <code>' + csvCols.join(', ') + '</code>';
+
+                // ટેબલ હેડર
+                const thead = document.getElementById('adm-marks-head');
+                let headHtml = '<tr><th>રોલ નં.</th><th>વિદ્યાર્થીનું પૂરું નામ</th>';
+                roundObj.subjects.forEach(function(s) {
+                    headHtml += '<th class="text-center">' + getSubjectShortLabel(s.key, stream) + '<br><small class="muted">(' + s.date + ' • /' + meta.maxMarks + ')</small></th>';
+                });
+                headHtml += '</tr>';
+                thead.innerHTML = headHtml;
+
+                // ટેબલ બોડી
+                const tbody = document.getElementById('adm-marks-body');
+                tbody.innerHTML = '';
+
+                const classStudents = students
+                    .filter(function(s) { return s.stream === stream; })
+                    .sort(function(a, b) { return a.roll.localeCompare(b.roll, undefined, { numeric: true }); });
+
+                if (classStudents.length === 0) {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = '<td colspan="' + (2 + roundObj.subjects.length) + '" class="text-center muted" style="padding: 24px;">આ ધોરણ અને ગ્રુપમાં હજુ કોઈ વિદ્યાર્થી ઉમેરેલ નથી. પહેલા ટેબ "૨. વિદ્યાર્થી માસ્ટર યાદી" માં વિદ્યાર્થીઓ ઉમેરો.</td>';
+                    tbody.appendChild(tr);
+                    return;
+                }
+
+                classStudents.forEach(function(st) {
+                    const rMarks = (st.rounds && st.rounds[roundId]) ? st.rounds[roundId] : {};
+                    const tr = document.createElement('tr');
+                    let rowHtml = '<td class="font-bold" style="color: var(--primary);">' + st.roll + '</td><td class="font-bold">' + st.name + '</td>';
+
+                    roundObj.subjects.forEach(function(s) {
+                        const val = (rMarks[s.key] !== undefined && rMarks[s.key] !== null) ? rMarks[s.key] : '';
+                        rowHtml += '<td class="text-center">' +
+                            '<input type="text" class="mark-input" data-stid="' + st.id + '" data-sub="' + s.key + '" value="' + val + '" placeholder="0-' + meta.maxMarks + '">' +
+                            '</td>';
+                    });
+
+                    tr.innerHTML = rowHtml;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            // એડમિન: બધા ગુણ સેવ કરો
+            function saveAdminMarks() {
+                const stream = document.getElementById('adm-stream').value;
+                const roundId = document.getElementById('adm-round').value;
+                const meta = getStreamMeta(stream);
+                const inputs = document.querySelectorAll('#adm-marks-body .mark-input');
+
+                if (inputs.length === 0) {
+                    showToast('સેવ કરવા માટે કોઈ વિદ્યાર્થી ઉપલબ્ધ નથી.', 'error');
+                    return;
+                }
+
+                let hasError = false;
+                inputs.forEach(function(inp) {
+                    const stId = inp.getAttribute('data-stid');
+                    const subKey = inp.getAttribute('data-sub');
+                    const raw = inp.value.trim().toUpperCase();
+                    const st = students.find(function(item) { return item.id === stId; });
+                    if (!st) return;
+                    if (!st.rounds) st.rounds = {};
+                    if (!st.rounds[roundId]) st.rounds[roundId] = {};
+
+                    if (raw === '') {
+                        delete st.rounds[roundId][subKey];
+                    } else if (raw === 'AB') {
+                        st.rounds[roundId][subKey] = 'AB';
+                    } else {
+                        const num = Number(raw);
+                        if (isNaN(num) || num < 0 || num > meta.maxMarks) {
+                            inp.style.borderColor = 'var(--danger)';
+                            hasError = true;
+                        } else {
+                            inp.style.borderColor = 'var(--border)';
+                            st.rounds[roundId][subKey] = num;
+                        }
+                    }
+                });
+
+                if (hasError) {
+                    showToast('કેટલાક ગુણ 0 થી ' + meta.maxMarks + ' ની મર્યાદા બહાર છે! લાલ બોક્સ તપાસો.', 'error');
+                    return;
+                }
+
+                saveStudents();
+                showToast(roundId + ' ના બધા ગુણ સફળતાપૂર્વક સેવ થઈ ગયા છે!', 'success');
+            }
+
+            // CSV / Excel માંથી ગુણ ઇમ્પોર્ટ કરો
+            function importCsvMarks() {
+                const stream = document.getElementById('adm-stream').value;
+                const roundId = document.getElementById('adm-round').value;
+                const meta = getStreamMeta(stream);
+                const roundObj = ROUNDS.find(function(r) { return r.id === roundId; });
+                const rawText = document.getElementById('csv-marks-input').value.trim();
+
+                if (!rawText) {
+                    showToast('કૃપા કરીને CSV ગુણ પેસ્ટ કરો.', 'error');
+                    return;
+                }
+
+                const lines = rawText.split(/\r?\n/);
+                let updatedCount = 0;
+
+                lines.forEach(function(line) {
+                    const parts = line.split(/[,\t]+/).map(function(p) { return p.trim(); });
+                    if (parts.length < 2) return;
+                    const roll = parts[0];
+                    const st = students.find(function(s) {
+                        return s.stream === stream && s.roll.toLowerCase() === roll.toLowerCase();
+                    });
+                    if (!st) return;
+                    if (!st.rounds) st.rounds = {};
+                    if (!st.rounds[roundId]) st.rounds[roundId] = {};
+
+                    roundObj.subjects.forEach(function(sub, idx) {
+                        const valStr = (parts[idx + 1] || '').toUpperCase();
+                        if (valStr === 'AB') {
+                            st.rounds[roundId][sub.key] = 'AB';
+                        } else if (valStr !== '') {
+                            const num = Number(valStr);
+                            if (!isNaN(num) && num >= 0 && num <= meta.maxMarks) {
+                                st.rounds[roundId][sub.key] = num;
+                            }
+                        }
+                    });
+                    updatedCount++;
+                });
+
+                if (updatedCount > 0) {
+                    saveStudents();
+                    renderAdminMarksTable();
+                    document.getElementById('csv-marks-input').value = '';
+                    showToast(updatedCount + ' વિદ્યાર્થીઓના ગુણ અપડેટ થયા!', 'success');
+                } else {
+                    showToast('કોઈ મેળ ખાતા રોલ નંબર મળ્યા નથી. ફોર્મેટ તપાસો.', 'error');
+                }
+            }
+
+            // એડમિન: વિદ્યાર્થી માસ્ટર યાદી બતાવો
+            function renderMasterStudentsList() {
+                const filterStream = document.getElementById('filter-st-stream').value;
+                const tbody = document.getElementById('master-st-body');
+                tbody.innerHTML = '';
+
+                const filtered = students
+                    .filter(function(s) { return filterStream === 'ALL' || s.stream === filterStream; })
+                    .sort(function(a, b) {
+                        if (a.stream !== b.stream) return a.stream.localeCompare(b.stream);
+                        return a.roll.localeCompare(b.roll, undefined, { numeric: true });
+                    });
+
+                if (filtered.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center muted" style="padding: 20px;">કોઈ વિદ્યાર્થી મળ્યો નથી.</td></tr>';
+                    return;
+                }
+
+                filtered.forEach(function(st) {
+                    const meta = getStreamMeta(st.stream);
+                    const roundsCount = st.rounds ? Object.keys(st.rounds).filter(function(k) {
+                        return Object.keys(st.rounds[k] || {}).length > 0;
+                    }).length : 0;
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML =
+                        '<td><span class="badge" style="margin:0;">' + meta.label + '</span></td>' +
+                        '<td class="font-bold" style="color: var(--primary);">' + st.roll + '</td>' +
+                        '<td class="font-bold">' + st.name + '</td>' +
+                        '<td class="text-center">' + roundsCount + ' / 10</td>' +
+                        '<td class="text-right"><button type="button" class="btn-danger-sm" data-delid="' + st.id + '">કાઢી નાખો</button></td>';
+                    tbody.appendChild(tr);
+                });
+
+                // ડિલીટ બટન ઇવેન્ટ
+                tbody.querySelectorAll('[data-delid]').forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        const delId = btn.getAttribute('data-delid');
+                        students = students.filter(function(item) { return item.id !== delId; });
+                        saveStudents();
+                        renderMasterStudentsList();
+                        renderSampleChips();
+                        showToast('વિદ્યાર્થી યાદીમાંથી દૂર કરવામાં આવ્યો.', 'info');
+                    });
+                });
+            }
+
+            // એડમિન: એક વિદ્યાર્થી ઉમેરો
+            function handleAddSingleStudent(e) {
+                e.preventDefault();
+                const stream = document.getElementById('new-st-stream').value;
+                const roll = document.getElementById('new-st-roll').value.trim();
+                const name = document.getElementById('new-st-name').value.trim();
+
+                if (!roll || !name) return;
+
+                const existing = students.find(function(s) {
+                    return s.stream === stream && s.roll.toLowerCase() === roll.toLowerCase();
+                });
+
+                if (existing) {
+                    existing.name = name;
+                    showToast('રોલ નંબર ' + roll + ' નું નામ અપડેટ કરવામાં આવ્યું.', 'info');
+                } else {
+                    students.push({
+                        id: stream + '_' + roll + '_' + Date.now(),
+                        stream: stream,
+                        roll: roll,
+                        name: name,
+                        rounds: {}
+                    });
+                    showToast('નવો વિદ્યાર્થી (' + name + ') યાદીમાં ઉમેરાયો!', 'success');
+                }
+
+                document.getElementById('new-st-roll').value = '';
+                document.getElementById('new-st-name').value = '';
+                saveStudents();
+                renderMasterStudentsList();
+                renderSampleChips();
+            }
+
+            // એડમિન: બલ્ક વિદ્યાર્થી ઉમેરો
+            function handleBulkAddStudents() {
+                const stream = document.getElementById('bulk-stream').value;
+                const rawText = document.getElementById('bulk-text').value.trim();
+                if (!rawText) {
+                    showToast('કૃપા કરીને વિદ્યાર્થીઓના રોલ નંબર અને નામ લખો.', 'error');
+                    return;
+                }
+
+                const lines = rawText.split(/\r?\n/);
+                let addedCount = 0;
+
+                lines.forEach(function(line, idx) {
+                    const parts = line.split(/[,\t]+/).map(function(p) { return p.trim(); });
+                    if (parts.length < 2 || !parts[0] || !parts[1]) return;
+                    const roll = parts[0];
+                    const name = parts.slice(1).join(' ');
+
+                    const existing = students.find(function(s) {
+                        return s.stream === stream && s.roll.toLowerCase() === roll.toLowerCase();
+                    });
+                    if (existing) {
+                        existing.name = name;
+                    } else {
+                        students.push({
+                            id: stream + '_' + roll + '_' + Date.now() + '_' + idx,
+                            stream: stream,
+                            roll: roll,
+                            name: name,
+                            rounds: {}
+                        });
+                    }
+                    addedCount++;
+                });
+
+                if (addedCount > 0) {
+                    document.getElementById('bulk-text').value = '';
+                    saveStudents();
+                    renderMasterStudentsList();
+                    renderSampleChips();
+                    showToast(addedCount + ' વિદ્યાર્થીઓ સફળતાપૂર્વક યાદીમાં ઉમેરાયા!', 'success');
+                } else {
+                    showToast('યોગ્ય ફોર્મેટમાં વિગત મળી નથી (દા.ત. 103, પટેલ આરવ).', 'error');
+                }
+            }
+
+            // એડમિન: JSON બેકઅપ ડાઉનલોડ
+            function exportBackupJson() {
+                const payload = {
+                    exportedAt: new Date().toISOString(),
+                    config: config,
+                    students: students
+                };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'santkrupa_round_results_backup.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('બેકઅપ ફાઇલ ડાઉનલોડ થઈ ગઈ છે!', 'success');
+            }
+
+            // એડમિન: JSON બેકઅપ અપલોડ
+            function importBackupJson(e) {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    try {
+                        const parsed = JSON.parse(ev.target.result);
+                        if (parsed && Array.isArray(parsed.students)) {
+                            students = parsed.students;
+                            saveStudents();
+                            if (parsed.config) {
+                                config = Object.assign({}, config, parsed.config);
+                                if (!config.masterCode) config.masterCode = 'SKV@9725';
+                                saveConfig();
+                                applyConfigUI();
+                            }
+                            renderAdminMarksTable();
+                            renderMasterStudentsList();
+                            renderSampleChips();
+                            showToast('બેકઅપ ડેટા સફળતાપૂર્વક રિસ્ટોર થયો!', 'success');
+                        } else {
+                            showToast('અમાન્ય બેકઅપ ફાઇલ.', 'error');
+                        }
+                    } catch (err) {
+                        showToast('ફાઇલ વાંચવામાં ભૂલ આવી.', 'error');
+                    }
+                    e.target.value = '';
+                };
+                reader.readAsText(file);
+            }
+
+            // તમામ ઇવેન્ટ્સ જોડો
+            function bindEvents() {
+                document.getElementById('btn-mode-parent').addEventListener('click', function() {
+                    switchMainMode('parent');
+                });
+                document.getElementById('btn-mode-admin').addEventListener('click', function() {
+                    switchMainMode('admin');
+                });
+
+                document.getElementById('p-stream').addEventListener('change', renderSampleChips);
+
+                document.getElementById('parent-form').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    searchParentResult();
+                });
+
+                document.getElementById('btn-copy-wa').addEventListener('click', copySummaryToClipboard);
+                document.getElementById('btn-print').addEventListener('click', function() {
+                    window.print();
+                });
+
+                // એડમિન લોગિન
+                document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const entered = document.getElementById('pin-input').value.trim();
+                    if (entered === config.pin) {
+                        document.getElementById('admin-login-card').classList.add('hidden');
+                        document.getElementById('admin-panel').classList.remove('hidden');
+                        document.getElementById('pin-input').value = '';
+                        renderAdminMarksTable();
+                        renderMasterStudentsList();
+                        showToast('એડમિન પેનલમાં સ્વાગત છે!', 'success');
+                    } else {
+                        showToast('ખોટો Admin PIN! ફરી પ્રયાસ કરો.', 'error');
+                    }
+                });
+
+                // માસ્ટર રિકવરી કોડ પેનલ
+                document.getElementById('btn-open-master-reset').addEventListener('click', function() {
+                    document.getElementById('admin-master-panel').classList.remove('hidden');
+                });
+
+                document.getElementById('btn-close-master-reset').addEventListener('click', function() {
+                    document.getElementById('admin-master-panel').classList.add('hidden');
+                    document.getElementById('adm-master-code-input').value = '';
+                    document.getElementById('adm-new-pin-input').value = '';
+                });
+
+                document.getElementById('admin-master-reset-form').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const enteredMaster = document.getElementById('adm-master-code-input').value.trim();
+                    const newPin = document.getElementById('adm-new-pin-input').value.trim();
+
+                    if (enteredMaster !== config.masterCode) {
+                        showToast('ખોટો માસ્ટર રિકવરી કોડ! PIN બદલી શકાશે નહીં.', 'error');
+                        return;
+                    }
+                    if (!newPin || newPin.length < 4) {
+                        showToast('નવો Admin PIN ઓછામાં ઓછા 4 અંકનો રાખો.', 'error');
+                        return;
+                    }
+
+                    config.pin = newPin;
+                    saveConfig();
+                    applyConfigUI();
+                    document.getElementById('pin-input').value = newPin;
+                    document.getElementById('adm-master-code-input').value = '';
+                    document.getElementById('adm-new-pin-input').value = '';
+                    document.getElementById('admin-master-panel').classList.add('hidden');
+                    showToast('માસ્ટર કોડ ચકાસાયો! નવો Admin PIN સેવ થયો છે.', 'success');
+                });
+
+                // લોગઆઉટ
+                document.getElementById('btn-logout').addEventListener('click', function() {
+                    document.getElementById('admin-panel').classList.add('hidden');
+                    document.getElementById('admin-login-card').classList.remove('hidden');
+                    showToast('સુરક્ષિત રીતે લોગઆઉટ થઈ ગયું છે.', 'info');
+                });
+
+                // એડમિન સબ-ટેબ્સ
+                document.getElementById('tab-btn-marks').addEventListener('click', function() {
+                    switchAdminSubTab('marks');
+                });
+                document.getElementById('tab-btn-students').addEventListener('click', function() {
+                    switchAdminSubTab('students');
+                });
+                document.getElementById('tab-btn-settings').addEventListener('click', function() {
+                    switchAdminSubTab('settings');
+                });
+
+                // ગુણ એન્ટ્રી કંટ્રોલ્સ
+                document.getElementById('adm-stream').addEventListener('change', renderAdminMarksTable);
+                document.getElementById('adm-round').addEventListener('change', renderAdminMarksTable);
+                document.getElementById('btn-save-marks').addEventListener('click', saveAdminMarks);
+                document.getElementById('btn-import-csv-marks').addEventListener('click', importCsvMarks);
+
+                // વિદ્યાર્થી માસ્ટર યાદી કંટ્રોલ્સ
+                document.getElementById('add-student-form').addEventListener('submit', handleAddSingleStudent);
+                document.getElementById('btn-bulk-add').addEventListener('click', handleBulkAddStudents);
+                document.getElementById('filter-st-stream').addEventListener('change', renderMasterStudentsList);
+
+                // સેટિંગ્સ અને બેકઅપ
+                document.getElementById('settings-form').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const newPin = document.getElementById('set-admin-pin').value.trim();
+                    const newMaster = document.getElementById('set-master-code').value.trim();
+                    if (!newPin || newPin.length < 4) {
+                        showToast('Admin PIN ઓછામાં ઓછા 4 અંકનો રાખો.', 'error');
+                        return;
+                    }
+                    if (!newMaster || newMaster.length < 4) {
+                        showToast('માસ્ટર રિકવરી કોડ ઓછામાં ઓછા 4 અક્ષર/અંકનો રાખો.', 'error');
+                        return;
+                    }
+                    config.school = document.getElementById('set-school-name').value.trim() || config.school;
+                    config.academicYear = document.getElementById('set-academic-year').value.trim() || config.academicYear;
+                    config.pin = newPin;
+                    config.masterCode = newMaster;
+                    saveConfig();
+                    applyConfigUI();
+                    showToast('શાળા સેટિંગ્સ, Admin PIN અને માસ્ટર કોડ સેવ થઈ ગયા છે!', 'success');
+                });
+
+                document.getElementById('btn-export-json').addEventListener('click', exportBackupJson);
+                document.getElementById('import-json-file').addEventListener('change', importBackupJson);
+            }
+
+            // એપ્લિકેશન શરૂ કરો
+            loadState();
+            applyConfigUI();
+            populateRoundDropdowns();
+            updateTotalCount();
+            renderSampleChips();
+            bindEvents();
+        })();
+    </script>
+</body>
+</html>
