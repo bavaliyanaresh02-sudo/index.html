@@ -224,6 +224,20 @@
         .badge-pass { background: #d1fae5; color: var(--success); }
         .badge-fail { background: #fee2e2; color: var(--danger); }
 
+        .motivation-box {
+            display: none;
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-left: 4px solid #d97706;
+            color: #92400e;
+            font-size: 0.94rem;
+            line-height: 1.5;
+            text-align: center;
+        }
+
         .hidden { display: none; }
 
         @media (max-width: 480px) {
@@ -296,6 +310,7 @@
                     <tbody id="resultRows"></tbody>
                 </table>
             </div>
+            <div id="motivationBox" class="motivation-box"></div>
         </div>
     </div>
 
@@ -343,15 +358,15 @@
             <div class="row-2">
                 <div class="form-group">
                     <label for="entRound">રાઉન્ડ:</label>
-                    <select id="entRound" onchange="toggleExtraSubjects()">
+                    <select id="entRound">
                         <option value="R-1">R-1</option>
                         <option value="R-2">R-2</option>
-                        <option value="R-3">R-3 (English)</option>
-                        <option value="R-4">R-4 (English)</option>
+                        <option value="R-3">R-3</option>
+                        <option value="R-4">R-4</option>
                         <option value="R-5">R-5</option>
                         <option value="R-6">R-6</option>
-                        <option value="R-7">R-7 (English)</option>
-                        <option value="R-8">R-8 (Sanskrit)</option>
+                        <option value="R-7">R-7</option>
+                        <option value="R-8">R-8</option>
                         <option value="R-9">R-9</option>
                         <option value="R-10">R-10</option>
                     </select>
@@ -392,19 +407,9 @@
                 </div>
             </div>
 
-            <div class="row-2">
-                <div class="form-group">
-                    <label for="entPhy">Physics (અથવા AB)</label>
-                    <input type="text" id="entPhy" placeholder="ગુણ અથવા AB">
-                </div>
-                <div class="form-group hidden" id="engGroup">
-                    <label for="entEng">English (અથવા AB)</label>
-                    <input type="text" id="entEng" placeholder="ગુણ અથવા AB">
-                </div>
-                <div class="form-group hidden" id="sansGroup">
-                    <label for="entSans">Sanskrit (અથવા AB)</label>
-                    <input type="text" id="entSans" placeholder="ગુણ અથવા AB">
-                </div>
+            <div class="form-group">
+                <label for="entPhy">Physics (અથવા AB)</label>
+                <input type="text" id="entPhy" placeholder="ગુણ અથવા AB">
             </div>
 
             <div class="row-3">
@@ -501,7 +506,6 @@
             msg.style.display = "none";
             document.getElementById("teacherLoginBox").classList.add("hidden");
             document.getElementById("teacherEntryForm").classList.remove("hidden");
-            toggleExtraSubjects();
             loadMasterAndDropdowns();
         } else {
             msg.textContent = "ખોટો પાસવર્ડ! ફરી પ્રયાસ કરો.";
@@ -532,12 +536,6 @@
         msg.textContent = "નવો પાસવર્ડ સેટ થઈ ગયો!";
         msg.style.display = "block";
         setTimeout(showLoginBox, 1000);
-    }
-
-    function toggleExtraSubjects() {
-        const r = document.getElementById("entRound").value;
-        document.getElementById("engGroup").classList.toggle("hidden", !["R-3", "R-4", "R-7"].includes(r));
-        document.getElementById("sansGroup").classList.toggle("hidden", r !== "R-8");
     }
 
     async function loadMasterAndDropdowns() {
@@ -585,8 +583,6 @@
         document.getElementById("entMB").value = "";
         document.getElementById("entChem").value = "";
         document.getElementById("entPhy").value = "";
-        document.getElementById("entEng").value = "";
-        document.getElementById("entSans").value = "";
     }
 
     function stepStudent(delta) {
@@ -615,8 +611,6 @@
             Chemistry: document.getElementById("entChem").value.trim(),
             Physics: document.getElementById("entPhy").value.trim()
         };
-        if (["R-3", "R-4", "R-7"].includes(round)) payload.English = document.getElementById("entEng").value.trim();
-        if (round === "R-8") payload.Sanskrit = document.getElementById("entSans").value.trim();
 
         msg.className = "msg msg-success";
         msg.textContent = `Seat No ${payload.Seat_No} સેવ થઈ રહ્યું છે...`;
@@ -651,6 +645,7 @@
         const dobRaw = document.getElementById("dobInput").value.trim();
         const msg = document.getElementById("msgBox");
         const box = document.getElementById("resultBox");
+        const motBox = document.getElementById("motivationBox");
 
         if (!seatNo || !dobRaw) {
             msg.textContent = "કૃપા કરીને બેઠક નંબર (Seat No) અને જન્મ તારીખ (dd/mm/yyyy) બંને દાખલ કરો.";
@@ -661,6 +656,7 @@
 
         msg.style.display = "none";
         box.style.display = "none";
+        motBox.style.display = "none";
 
         try {
             const url = `${GOOGLE_SCRIPT_URL}?round=${encodeURIComponent(round)}&seatNo=${encodeURIComponent(seatNo)}`;
@@ -710,21 +706,12 @@
                 rows.push(["ભૌતિક વિજ્ઞાન (Physics)", v]);
                 calcTotal += numOrZero(v);
             }
-            if ("English" in s) {
-                const v = s.English || "-";
-                rows.push(["અંગ્રેજી (English)", v]);
-                calcTotal += numOrZero(v);
-            }
-            if ("Sanskrit" in s) {
-                const v = s.Sanskrit || "-";
-                rows.push(["સંસ્કૃત (Sanskrit)", v]);
-                calcTotal += numOrZero(v);
-            }
 
             const totalDisplay = s.Total_Marks ? s.Total_Marks : calcTotal;
             const maxDisplay = s.Max_Marks || (rows.length * 30);
             const statusText = s.Status || "-";
-            const badgeClass = statusText.toLowerCase() === "pass" ? "badge badge-pass" : "badge badge-fail";
+            const isFail = statusText.trim().toLowerCase() === "fail" || String(s.Grade || "").trim().toUpperCase() === "F";
+            const badgeClass = isFail ? "badge badge-fail" : "badge badge-pass";
 
             let html = rows.map(([sub, val]) => `<tr><td>${sub}</td><td class="center">${val}</td></tr>`).join("");
             html += `<tr class="total-row"><td>કુલ ગુણ</td><td class="center">${totalDisplay} / ${maxDisplay}</td></tr>`;
@@ -733,6 +720,11 @@
 
             document.getElementById("resultRows").innerHTML = html;
             box.style.display = "block";
+
+            if (isFail) {
+                motBox.textContent = "નિરાશ ન થાઓ — આ માત્ર એક પગથિયું છે. આગળના રાઉન્ડમાં વધુ મહેનત કરો, તમે ચોક્કસ સફળ થશો!";
+                motBox.style.display = "block";
+            }
         } catch (err) {
             msg.textContent = "ડેટા લોડ કરવામાં ભૂલ આવી. કૃપા કરીને થોડી વાર પછી ફરી પ્રયાસ કરો.";
             msg.style.display = "block";
