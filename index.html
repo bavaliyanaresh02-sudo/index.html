@@ -229,14 +229,18 @@
             margin-top: 12px;
             padding: 12px 14px;
             border-radius: 10px;
-            background: #fffbeb;
-            border: 1px solid #fcd34d;
-            border-left: 4px solid #d97706;
-            color: #92400e;
             font-size: 0.94rem;
             line-height: 1.5;
             text-align: center;
+            border: 1px solid transparent;
         }
+
+        .mot-top { background: #ecfdf5; border-color: #6ee7b7; border-left: 4px solid #059669; color: #065f46; }
+        .mot-good { background: #eff6ff; border-color: #93c5fd; border-left: 4px solid #2563eb; color: #1e40af; }
+        .mot-mid { background: #eef2ff; border-color: #a5b4fc; border-left: 4px solid #4f46e5; color: #3730a3; }
+        .mot-avg { background: #fefce8; border-color: #fde047; border-left: 4px solid #ca8a04; color: #854d0e; }
+        .mot-warn { background: #fff7ed; border-color: #fdba74; border-left: 4px solid #ea580c; color: #9a3412; }
+        .mot-fail { background: #fffbeb; border-color: #fcd34d; border-left: 4px solid #d97706; color: #92400e; }
 
         .hidden { display: none; }
 
@@ -465,6 +469,43 @@
     function numOrZero(val) {
         const n = Number(String(val ?? "").trim());
         return Number.isFinite(n) ? n : 0;
+    }
+
+    function getMotivationByPercent(pct, isFail) {
+        if (isFail || pct < 35) {
+            return {
+                cls: "mot-fail",
+                text: "નિરાશ ન થાઓ — આ માત્ર એક પગથિયું છે. આગળના રાઉન્ડમાં વધુ મહેનત કરો, તમે ચોક્કસ સફળ થશો!"
+            };
+        }
+        if (pct >= 90) {
+            return {
+                cls: "mot-top",
+                text: "અદભૂત સિદ્ધિ! તમારી મહેનત અને શિસ્ત રંગ લાવી છે. આ જ ગતિ જાળવી રાખો અને ટોપ પર રહો!"
+            };
+        }
+        if (pct >= 75) {
+            return {
+                cls: "mot-good",
+                text: "ખૂબ સરસ પ્રદર્શન! થોડા વધુ ધ્યાન અને રિવિઝનથી તમે 90%+ ની ક્લબમાં ચોક્કસ પહોંચશો."
+            };
+        }
+        if (pct >= 60) {
+            return {
+                cls: "mot-mid",
+                text: "સારો પ્રયાસ! પાયાના મુદ્દાઓ વધુ મજબૂત કરો અને લક્ષ્યને હજુ ઊંચું રાખો."
+            };
+        }
+        if (pct >= 45) {
+            return {
+                cls: "mot-avg",
+                text: "ઠીક છે, પણ તમારી ક્ષમતા આનાથી વધુ છે. રોજનું વાંચન અને પ્રેક્ટિસ વધારો."
+            };
+        }
+        return {
+            cls: "mot-warn",
+            text: "ચેતવણીનો સંકેત! નબળા વિષયો પર શિક્ષકની મદદ લો અને નિયમિત ટેસ્ટ આપો."
+        };
     }
 
     function switchTab(tab) {
@@ -709,22 +750,25 @@
 
             const totalDisplay = s.Total_Marks ? s.Total_Marks : calcTotal;
             const maxDisplay = s.Max_Marks || (rows.length * 30);
+            const pctRaw = parseFloat(String(s.Percentage || "").replace("%", ""));
+            const pct = Number.isFinite(pctRaw) ? pctRaw : (Number(maxDisplay) > 0 ? (Number(totalDisplay) / Number(maxDisplay)) * 100 : 0);
+
             const statusText = s.Status || "-";
             const isFail = statusText.trim().toLowerCase() === "fail" || String(s.Grade || "").trim().toUpperCase() === "F";
             const badgeClass = isFail ? "badge badge-fail" : "badge badge-pass";
 
             let html = rows.map(([sub, val]) => `<tr><td>${sub}</td><td class="center">${val}</td></tr>`).join("");
             html += `<tr class="total-row"><td>કુલ ગુણ</td><td class="center">${totalDisplay} / ${maxDisplay}</td></tr>`;
-            html += `<tr class="total-row"><td>ટકાવારી / ગ્રેડ</td><td class="center">${s.Percentage || "-"} (${s.Grade || "-"})</td></tr>`;
+            html += `<tr class="total-row"><td>ટકાવારી / ગ્રેડ</td><td class="center">${s.Percentage || pct.toFixed(1) + "%"} (${s.Grade || "-"})</td></tr>`;
             html += `<tr><td><strong>પરિણામ</strong></td><td class="center"><span class="${badgeClass}">${statusText}</span></td></tr>`;
 
             document.getElementById("resultRows").innerHTML = html;
             box.style.display = "block";
 
-            if (isFail) {
-                motBox.textContent = "નિરાશ ન થાઓ — આ માત્ર એક પગથિયું છે. આગળના રાઉન્ડમાં વધુ મહેનત કરો, તમે ચોક્કસ સફળ થશો!";
-                motBox.style.display = "block";
-            }
+            const mot = getMotivationByPercent(pct, isFail);
+            motBox.className = `motivation-box ${mot.cls}`;
+            motBox.textContent = mot.text;
+            motBox.style.display = "block";
         } catch (err) {
             msg.textContent = "ડેટા લોડ કરવામાં ભૂલ આવી. કૃપા કરીને થોડી વાર પછી ફરી પ્રયાસ કરો.";
             msg.style.display = "block";
