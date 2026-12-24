@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>સંત કૃપા વિદ્યાલય - રાઉન્ડ ટેસ્ટ પરિણામ</title>
+    <title>સંતકૃપા વિદ્યાલય - રાઉન્ડ ટેસ્ટ પરિણામ (૨૦૨૬-૨૭)</title>
     <style>
         :root {
             --primary: #1a56db;
@@ -23,51 +23,49 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        body {
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
             background-color: var(--bg);
             color: var(--text);
+        }
+
+        body {
             padding: 12px;
             display: flex;
-            flex-direction: column;
-            align-items: center;
+            justify-content: center;
             min-height: 100vh;
         }
 
         .container {
             width: 100%;
-            max-width: 600px;
+            max-width: 560px;
             margin: 0 auto;
         }
 
         .header {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
-            padding: 20px 15px;
+            padding: 18px 14px;
             border-radius: 14px;
             text-align: center;
-            margin-bottom: 16px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 14px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
         }
 
-        .header h1 {
-            font-size: 1.4rem;
-            margin-bottom: 4px;
-        }
-
-        .header p {
-            font-size: 0.9rem;
-            opacity: 0.92;
-        }
+        .header h1 { font-size: 1.35rem; margin-bottom: 4px; }
+        .header p { font-size: 0.9rem; opacity: 0.92; }
 
         .tabs {
             display: flex;
             gap: 8px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .tab-btn {
             flex: 1;
-            padding: 12px;
+            padding: 11px;
             border: none;
             border-radius: 10px;
             background: var(--card);
@@ -76,7 +74,6 @@
             font-size: 0.95rem;
             cursor: pointer;
             box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            transition: all 0.2s;
         }
 
         .tab-btn.active {
@@ -86,41 +83,42 @@
 
         .card {
             background: var(--card);
-            padding: 18px;
+            padding: 16px;
             border-radius: 14px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
         }
 
-        .form-group {
-            margin-bottom: 12px;
-        }
+        .form-group { margin-bottom: 12px; }
 
         label {
             display: block;
             font-size: 0.9rem;
             font-weight: 600;
-            margin-bottom: 6px;
-            color: #374151;
+            margin-bottom: 5px;
         }
 
-        input {
+        input, select {
             width: 100%;
-            padding: 12px;
+            padding: 11px;
             border: 1.5px solid var(--border);
             border-radius: 8px;
             font-size: 1rem;
             outline: none;
-            transition: border-color 0.2s;
+            background: #fff;
         }
 
-        input:focus {
-            border-color: var(--primary);
+        input:focus, select:focus { border-color: var(--primary); }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
         }
 
         .btn {
             width: 100%;
-            padding: 13px;
+            padding: 12px;
+            margin-top: 4px;
             border: none;
             border-radius: 8px;
             background: var(--primary);
@@ -128,16 +126,10 @@
             font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
-            margin-top: 6px;
         }
 
-        .btn:hover {
-            background: var(--primary-dark);
-        }
-
-        .btn-success {
-            background: var(--success);
-        }
+        .btn-success { background: var(--success); }
+        .btn-small { padding: 11px; margin-top: 0; font-size: 0.9rem; }
 
         .link-btn {
             background: none;
@@ -148,82 +140,6 @@
             cursor: pointer;
             text-decoration: underline;
             margin-top: 10px;
-            display: inline-block;
-        }
-
-        .result-box {
-            display: none;
-            margin-top: 16px;
-            width: 100%;
-        }
-
-        .student-info {
-            background: #eff6ff;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 12px;
-            border-left: 4px solid var(--primary);
-        }
-
-        .student-info p {
-            font-size: 0.95rem;
-            margin-bottom: 4px;
-        }
-
-        .table-wrapper {
-            width: 100%;
-            overflow-x: auto;
-            margin: 0 auto;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            -webkit-overflow-scrolling: touch;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 280px;
-        }
-
-        th, td {
-            padding: 10px 12px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.95rem;
-        }
-
-        th {
-            background-color: #f9fafb;
-            font-weight: 600;
-        }
-
-        td.center, th.center {
-            text-align: center;
-        }
-
-        .total-row {
-            background-color: #f3f4f6;
-            font-weight: 700;
-        }
-
-        .status-msg {
-            padding: 10px;
-            border-radius: 8px;
-            margin-top: 10px;
-            font-size: 0.9rem;
-            text-align: center;
-            display: none;
-        }
-
-        .status-success { background: #d1fae5; color: #065f46; }
-        .status-error { background: #fee2e2; color: #991b1b; }
-
-        .hidden { display: none; }
-
-        .row-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
         }
 
         .top-bar {
@@ -244,71 +160,152 @@
             cursor: pointer;
         }
 
+        .msg {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .msg-error { background: #fee2e2; color: #991b1b; }
+        .msg-success { background: #d1fae5; color: #065f46; }
+
+        .result-box {
+            display: none;
+            margin-top: 16px;
+            width: 100%;
+        }
+
+        .student-info {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            line-height: 1.55;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin: 0 auto;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+            text-align: left;
+        }
+        th { background: #f9fafb; font-weight: 600; }
+        th.center, td.center { text-align: center; }
+        .total-row { background: #f3f4f6; font-weight: 700; }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .badge-pass { background: #d1fae5; color: var(--success); }
+        .badge-fail { background: #fee2e2; color: var(--danger); }
+
+        .hidden { display: none; }
+
         @media (max-width: 480px) {
             body { padding: 8px; }
-            .header h1 { font-size: 1.25rem; }
+            .header h1 { font-size: 1.2rem; }
             .card { padding: 14px; }
+            th, td { padding: 8px 10px; font-size: 0.9rem; }
         }
     </style>
 </head>
 <body>
-
 <div class="container">
     <div class="header">
-        <h1>સંત કૃપા વિદ્યાલય, નખત્રાણા</h1>
-        <p>રાઉન્ડ ટેસ્ટ ઓનલાઇન પરિણામ પોર્ટલ</p>
+        <h1>સંતકૃપા વિદ્યાલય, નખત્રાણા</h1>
+        <p>રાઉન્ડ ટેસ્ટ ઓનલાઇન પરિણામ (૨૦૨૬-૨૭)</p>
     </div>
 
     <div class="tabs">
         <button class="tab-btn active" onclick="switchTab('parent')">પરિણામ જુઓ</button>
-        <button class="tab-btn" onclick="switchTab('teacher')">શિક્ષક લોગિન (એન્ટ્રી)</button>
+        <button class="tab-btn" onclick="switchTab('teacher')">શિક્ષક એન્ટ્રી</button>
     </div>
 
-    <!-- Parent / Student View -->
+    <!-- Parent View -->
     <div id="parent-section" class="card">
         <div class="form-group">
-            <label for="searchRoll">વિદ્યાર્થીનો રોલ નંબર દાખલ કરો:</label>
-            <input type="number" id="searchRoll" placeholder="દા.ત. 101" inputmode="numeric">
+            <label for="roundSelect">રાઉન્ડ પસંદ કરો:</label>
+            <select id="roundSelect">
+                <option value="R-1">R-1 (રાઉન્ડ 1)</option>
+                <option value="R-2">R-2 (રાઉન્ડ 2)</option>
+                <option value="R-3">R-3 (રાઉન્ડ 3)</option>
+                <option value="R-4">R-4 (રાઉન્ડ 4)</option>
+                <option value="R-5">R-5 (રાઉન્ડ 5)</option>
+                <option value="R-6">R-6 (રાઉન્ડ 6)</option>
+                <option value="R-7">R-7 (રાઉન્ડ 7)</option>
+                <option value="R-8">R-8 (રાઉન્ડ 8)</option>
+                <option value="R-9">R-9 (રાઉન્ડ 9)</option>
+                <option value="R-10">R-10 (રાઉન્ડ 10)</option>
+            </select>
         </div>
-        <button class="btn" onclick="searchResult()">પરિણામ શોધો</button>
-        <div id="searchMsg" class="status-msg status-error"></div>
+
+        <div class="row-2">
+            <div class="form-group">
+                <label for="seatInput">બેઠક નંબર (Seat No):</label>
+                <input type="number" id="seatInput" placeholder="દા.ત. 1101" inputmode="numeric">
+            </div>
+            <div class="form-group">
+                <label for="dobInput">જન્મ તારીખ (DOB):</label>
+                <input type="text" id="dobInput" placeholder="DD/MM/YYYY" inputmode="numeric">
+            </div>
+        </div>
+
+        <button class="btn" onclick="findResult()">પરિણામ જુઓ</button>
+        <div id="msgBox" class="msg msg-error"></div>
 
         <div id="resultBox" class="result-box">
             <div class="student-info">
-                <p><strong>નામ:</strong> <span id="resName"></span></p>
-                <p><strong>રોલ નંબર:</strong> <span id="resRoll"></span> | <strong>ધોરણ:</strong> <span id="resStd"></span></p>
+                <div><strong>નામ:</strong> <span id="resName"></span></div>
+                <div><strong>Seat No:</strong> <span id="resSeat"></span> | <strong>ધોરણ:</strong> <span id="resStd"></span> | <strong>ગ્રુપ:</strong> <span id="resGroup"></span></div>
+                <div id="resDobRow"><strong>જન્મ તારીખ:</strong> <span id="resDob"></span></div>
             </div>
             <div class="table-wrapper">
                 <table>
                     <thead>
                         <tr>
                             <th>વિષય</th>
-                            <th class="center">કુલ ગુણ</th>
                             <th class="center">મેળવેલ ગુણ</th>
                         </tr>
                     </thead>
-                    <tbody id="marksTableBody"></tbody>
+                    <tbody id="resultRows"></tbody>
                 </table>
             </div>
         </div>
     </div>
 
-    <!-- Teacher View -->
+    <!-- Teacher Section -->
     <div id="teacher-section" class="card hidden">
-        <!-- Login Box -->
         <div id="teacherLoginBox">
             <div class="form-group">
                 <label for="teacherPin">શિક્ષક પાસવર્ડ:</label>
                 <input type="password" id="teacherPin" placeholder="પાસવર્ડ દાખલ કરો">
             </div>
             <button class="btn" onclick="verifyTeacher()">લોગિન કરો</button>
-            <div id="loginMsg" class="status-msg status-error"></div>
+            <div id="loginMsg" class="msg msg-error"></div>
             <div style="text-align: center;">
-                <button type="button" class="link-btn" onclick="showResetBox()">પાસવર્ડ ભૂલી ગયા? (નવો પાસવર્ડ બદલો)</button>
+                <button type="button" class="link-btn" onclick="showResetBox()">પાસવર્ડ ભૂલી ગયા? (નવો બદલો)</button>
             </div>
         </div>
 
-        <!-- Forgot Password / Reset Box -->
         <div id="resetPasswordBox" class="hidden">
             <h3 style="margin-bottom: 12px; font-size: 1.05rem;">નવો પાસવર્ડ સેટ કરો</h3>
             <div class="form-group">
@@ -324,88 +321,123 @@
                 <input type="password" id="confirmTeacherPin" placeholder="પાસવર્ડ કન્ફર્મ કરો">
             </div>
             <button class="btn btn-success" onclick="resetTeacherPassword()">પાસવર્ડ બદલો</button>
-            <div id="resetMsg" class="status-msg"></div>
+            <div id="resetMsg" class="msg"></div>
             <div style="text-align: center;">
                 <button type="button" class="link-btn" onclick="showLoginBox()">પાછા લોગિન પર જાઓ</button>
             </div>
         </div>
 
-        <!-- Marks Entry Form -->
         <div id="teacherEntryForm" class="hidden">
             <div class="top-bar">
-                <h3 style="font-size: 1.05rem;">નવા ગુણ ઉમેરો / અપડેટ કરો</h3>
+                <h3 style="font-size: 1.05rem;">ગુણ એન્ટ્રી / અપડેટ</h3>
                 <button type="button" class="logout-btn" onclick="logoutTeacher()">લોગઆઉટ</button>
             </div>
 
-            <div class="row-2">
-                <div class="form-group">
-                    <label>રોલ નંબર</label>
-                    <input type="number" id="entRoll" placeholder="દા.ત. 101">
+            <div class="form-group">
+                <label for="entRound">રાઉન્ડ પસંદ કરો:</label>
+                <select id="entRound" onchange="toggleExtraSubjects()">
+                    <option value="R-1">R-1</option>
+                    <option value="R-2">R-2</option>
+                    <option value="R-3">R-3 (English)</option>
+                    <option value="R-4">R-4 (English)</option>
+                    <option value="R-5">R-5</option>
+                    <option value="R-6">R-6</option>
+                    <option value="R-7">R-7 (English)</option>
+                    <option value="R-8">R-8 (Sanskrit)</option>
+                    <option value="R-9">R-9</option>
+                    <option value="R-10">R-10</option>
+                </select>
+            </div>
+
+            <div class="row-2" style="align-items: end; margin-bottom: 12px;">
+                <div>
+                    <label for="entSeat">Seat No</label>
+                    <input type="number" id="entSeat" placeholder="દા.ત. 1101" inputmode="numeric">
                 </div>
-                <div class="form-group">
-                    <label>ધોરણ</label>
-                    <input type="text" id="entStd" placeholder="દા.ત. 10-A">
+                <div>
+                    <button type="button" class="btn btn-small" onclick="fetchStudentInfo()">નામ લાવો</button>
                 </div>
             </div>
 
             <div class="form-group">
-                <label>વિદ્યાર્થીનું પૂરું નામ</label>
-                <input type="text" id="entName" placeholder="નામ લખો">
+                <label for="entName">વિદ્યાર્થીનું નામ</label>
+                <input type="text" id="entName" placeholder="નામ">
             </div>
 
             <div class="row-2">
                 <div class="form-group">
-                    <label>ગુજરાતી (25)</label>
-                    <input type="number" id="mGuj" placeholder="0-25">
+                    <label for="entStd">ધોરણ</label>
+                    <input type="text" id="entStd" placeholder="11" value="11">
                 </div>
                 <div class="form-group">
-                    <label>ગણિત (25)</label>
-                    <input type="number" id="mMath" placeholder="0-25">
+                    <label for="entGroup">ગ્રુપ</label>
+                    <select id="entGroup">
+                        <option value="A">A (Maths)</option>
+                        <option value="B">B (Biology)</option>
+                    </select>
                 </div>
             </div>
 
             <div class="row-2">
                 <div class="form-group">
-                    <label>વિજ્ઞાન (25)</label>
-                    <input type="number" id="mSci" placeholder="0-25">
+                    <label for="entMB">Maths / Bio (અથવા AB)</label>
+                    <input type="text" id="entMB" placeholder="ગુણ અથવા AB">
                 </div>
                 <div class="form-group">
-                    <label>અંગ્રેજી (25)</label>
-                    <input type="number" id="mEng" placeholder="0-25">
+                    <label for="entChem">Chemistry (અથવા AB)</label>
+                    <input type="text" id="entChem" placeholder="ગુણ અથવા AB">
                 </div>
             </div>
 
-            <button class="btn btn-success" onclick="saveMarks()">ગુણ સેવ કરો</button>
-            <div id="saveMsg" class="status-msg"></div>
+            <div class="row-2">
+                <div class="form-group">
+                    <label for="entPhy">Physics (અથવા AB)</label>
+                    <input type="text" id="entPhy" placeholder="ગુણ અથવા AB">
+                </div>
+                <div class="form-group hidden" id="engGroup">
+                    <label for="entEng">English (અથવા AB)</label>
+                    <input type="text" id="entEng" placeholder="ગુણ અથવા AB">
+                </div>
+                <div class="form-group hidden" id="sansGroup">
+                    <label for="entSans">Sanskrit (અથવા AB)</label>
+                    <input type="text" id="entSans" placeholder="ગુણ અથવા AB">
+                </div>
+            </div>
+
+            <button class="btn btn-success" onclick="saveMarks()">Google Sheet માં સેવ કરો</button>
+            <div id="saveMsg" class="msg"></div>
         </div>
     </div>
 </div>
 
 <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyqKwSYxe5dJkBDiNTnD49DHLEHfElRlXS4QU3I66qCV2rrDPaNN18T47uSKLS4ZaYE/exec";
-    const DEFAULT_TEACHER_PIN = "Skv@9725";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwfjwH-slm6psjWOXcIT7w-osK9r7xZpVMKTv5j0_FTr_ggs4idao_T3bcJzpFYtV4r/exec";
+    const DEFAULT_PIN = "Skv@9725";
     const RECOVERY_PHONE = "9725522244";
 
-    function getTeacherPin() {
-        return localStorage.getItem("skv_teacher_pin") || DEFAULT_TEACHER_PIN;
+    let masterCache = [];
+
+    function getPin() {
+        return localStorage.getItem("skv_teacher_pin") || DEFAULT_PIN;
     }
 
-    let studentsData = JSON.parse(localStorage.getItem("skv_results")) || [];
+    function normalizeDob(raw) {
+        const cleaned = String(raw || "").trim().replace(/-/g, "/");
+        const parts = cleaned.split("/").map(p => p.trim()).filter(Boolean);
+        if (parts.length !== 3) return cleaned;
 
-    async function loadFromSheet() {
-        try {
-            const res = await fetch(GOOGLE_SCRIPT_URL, { cache: "no-store" });
-            const data = await res.json();
-            if (Array.isArray(data.students)) {
-                studentsData = data.students;
-                localStorage.setItem("skv_results", JSON.stringify(studentsData));
-            }
-        } catch (err) {
-            console.error("Sheet load error:", err);
+        let d, m, y;
+        if (parts[0].length === 4) {
+            y = parts[0];
+            m = parts[1].padStart(2, "0");
+            d = parts[2].padStart(2, "0");
+        } else {
+            d = parts[0].padStart(2, "0");
+            m = parts[1].padStart(2, "0");
+            y = parts[2];
         }
+        return `${d}/${m}/${y}`;
     }
-
-    window.addEventListener("DOMContentLoaded", loadFromSheet);
 
     function switchTab(tab) {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -439,6 +471,21 @@
         showLoginBox();
     }
 
+    function verifyTeacher() {
+        const pin = document.getElementById("teacherPin").value.trim();
+        const msg = document.getElementById("loginMsg");
+        if (pin === getPin()) {
+            msg.style.display = "none";
+            document.getElementById("teacherLoginBox").classList.add("hidden");
+            document.getElementById("teacherEntryForm").classList.remove("hidden");
+            toggleExtraSubjects();
+            loadMaster();
+        } else {
+            msg.textContent = "ખોટો પાસવર્ડ! ફરી પ્રયાસ કરો.";
+            msg.style.display = "block";
+        }
+    }
+
     function resetTeacherPassword() {
         const phone = document.getElementById("recoveryPhone").value.replace(/\D/g, "");
         const newPin = document.getElementById("newTeacherPin").value.trim();
@@ -446,114 +493,83 @@
         const msg = document.getElementById("resetMsg");
 
         if (phone !== RECOVERY_PHONE) {
-            msg.className = "status-msg status-error";
+            msg.className = "msg msg-error";
             msg.textContent = "મોબાઈલ નંબર મેળ ખાતો નથી.";
             msg.style.display = "block";
             return;
         }
-
-        if (newPin.length < 4) {
-            msg.className = "status-msg status-error";
-            msg.textContent = "નવો પાસવર્ડ ઓછામાં ઓછો 4 અક્ષરનો રાખો.";
+        if (newPin.length < 4 || newPin !== confirmPin) {
+            msg.className = "msg msg-error";
+            msg.textContent = "ઓછામાં ઓછા 4 અક્ષરનો સરખો પાસવર્ડ લખો.";
             msg.style.display = "block";
             return;
         }
-
-        if (newPin !== confirmPin) {
-            msg.className = "status-msg status-error";
-            msg.textContent = "બંને પાસવર્ડ સરખા નથી.";
-            msg.style.display = "block";
-            return;
-        }
-
         localStorage.setItem("skv_teacher_pin", newPin);
-        msg.className = "status-msg status-success";
-        msg.textContent = "નવો પાસવર્ડ સફળતાપૂર્વક સેટ થઈ ગયો! હવે લોગિન કરો.";
+        msg.className = "msg msg-success";
+        msg.textContent = "નવો પાસવર્ડ સેટ થઈ ગયો!";
         msg.style.display = "block";
-
-        document.getElementById("recoveryPhone").value = "";
-        document.getElementById("newTeacherPin").value = "";
-        document.getElementById("confirmTeacherPin").value = "";
-
-        setTimeout(() => {
-            showLoginBox();
-        }, 1200);
+        setTimeout(showLoginBox, 1000);
     }
 
-    async function searchResult() {
-        const roll = document.getElementById("searchRoll").value.trim();
-        const msg = document.getElementById("searchMsg");
-        const box = document.getElementById("resultBox");
-
-        if (!roll) {
-            msg.textContent = "કૃપા કરીને રોલ નંબર દાખલ કરો.";
-            msg.style.display = "block";
-            box.style.display = "none";
-            return;
-        }
-
-        await loadFromSheet();
-
-        const student = studentsData.find(s => String(s.roll).trim() === String(roll));
-        if (!student) {
-            msg.textContent = "આ રોલ નંબરનું પરિણામ મળ્યું નથી.";
-            msg.style.display = "block";
-            box.style.display = "none";
-            return;
-        }
-
-        msg.style.display = "none";
-        document.getElementById("resName").textContent = student.name;
-        document.getElementById("resRoll").textContent = student.roll;
-        document.getElementById("resStd").textContent = student.std;
-
-        const total = Number(student.guj) + Number(student.math) + Number(student.sci) + Number(student.eng);
-        const percent = ((total / 100) * 100).toFixed(1);
-
-        document.getElementById("marksTableBody").innerHTML = `
-            <tr><td>ગુજરાતી</td><td class="center">25</td><td class="center">${student.guj}</td></tr>
-            <tr><td>ગણિત</td><td class="center">25</td><td class="center">${student.math}</td></tr>
-            <tr><td>વિજ્ઞાન</td><td class="center">25</td><td class="center">${student.sci}</td></tr>
-            <tr><td>અંગ્રેજી</td><td class="center">25</td><td class="center">${student.eng}</td></tr>
-            <tr class="total-row"><td>કુલ ગુણ</td><td class="center">100</td><td class="center">${total} (${percent}%)</td></tr>
-        `;
-        box.style.display = "block";
+    function toggleExtraSubjects() {
+        const r = document.getElementById("entRound").value;
+        document.getElementById("engGroup").classList.toggle("hidden", !["R-3", "R-4", "R-7"].includes(r));
+        document.getElementById("sansGroup").classList.toggle("hidden", r !== "R-8");
     }
 
-    function verifyTeacher() {
-        const pin = document.getElementById("teacherPin").value.trim();
-        const msg = document.getElementById("loginMsg");
-        if (pin === getTeacherPin()) {
-            msg.style.display = "none";
-            document.getElementById("teacherLoginBox").classList.add("hidden");
-            document.getElementById("resetPasswordBox").classList.add("hidden");
-            document.getElementById("teacherEntryForm").classList.remove("hidden");
+    async function loadMaster() {
+        if (masterCache.length > 0) return;
+        try {
+            const res = await fetch(`${GOOGLE_SCRIPT_URL}?mode=master`, { cache: "no-store" });
+            const data = await res.json();
+            if (data.ok && Array.isArray(data.master)) masterCache = data.master;
+        } catch (e) { console.error(e); }
+    }
+
+    async function fetchStudentInfo() {
+        const seatNo = document.getElementById("entSeat").value.trim();
+        const msg = document.getElementById("saveMsg");
+        if (!seatNo) return;
+
+        await loadMaster();
+        const m = masterCache.find(x => String(x.Seat_No).trim() === seatNo);
+        if (m) {
+            document.getElementById("entName").value = m.Student_Name || "";
+            document.getElementById("entStd").value = m.Standard || "11";
+            document.getElementById("entGroup").value = (m.Group || "A").toUpperCase();
+            msg.className = "msg msg-success";
+            msg.textContent = `વિદ્યાર્થી મળ્યો: ${m.Student_Name}`;
+            msg.style.display = "block";
         } else {
-            msg.textContent = "ખોટો પાસવર્ડ! ફરી પ્રયાસ કરો.";
+            msg.className = "msg msg-error";
+            msg.textContent = "Students_Master માં આ Seat No મળ્યો નથી.";
             msg.style.display = "block";
         }
     }
 
     async function saveMarks() {
-        const roll = document.getElementById("entRoll").value.trim();
-        const name = document.getElementById("entName").value.trim();
-        const std = document.getElementById("entStd").value.trim();
-        const guj = Number(document.getElementById("mGuj").value || 0);
-        const math = Number(document.getElementById("mMath").value || 0);
-        const sci = Number(document.getElementById("mSci").value || 0);
-        const eng = Number(document.getElementById("mEng").value || 0);
+        const round = document.getElementById("entRound").value;
+        const Seat_No = document.getElementById("entSeat").value.trim();
+        const Student_Name = document.getElementById("entName").value.trim();
+        const Standard = document.getElementById("entStd").value.trim();
+        const Group = document.getElementById("entGroup").value;
+        const Maths_or_Bio = document.getElementById("entMB").value.trim();
+        const Chemistry = document.getElementById("entChem").value.trim();
+        const Physics = document.getElementById("entPhy").value.trim();
         const msg = document.getElementById("saveMsg");
 
-        if (!roll || !name) {
-            msg.className = "status-msg status-error";
-            msg.textContent = "રોલ નંબર અને વિદ્યાર્થીનું નામ લખવું ફરજિયાત છે.";
+        if (!Seat_No) {
+            msg.className = "msg msg-error";
+            msg.textContent = "Seat No દાખલ કરવો ફરજિયાત છે.";
             msg.style.display = "block";
             return;
         }
 
-        const newRecord = { roll, name, std, guj, math, sci, eng };
+        const payload = { round, Seat_No, Student_Name, Standard, Group, Maths_or_Bio, Chemistry, Physics };
+        if (["R-3", "R-4", "R-7"].includes(round)) payload.English = document.getElementById("entEng").value.trim();
+        if (round === "R-8") payload.Sanskrit = document.getElementById("entSans").value.trim();
 
-        msg.className = "status-msg status-success";
+        msg.className = "msg msg-success";
         msg.textContent = "Google Sheet માં સેવ થઈ રહ્યું છે...";
         msg.style.display = "block";
 
@@ -562,36 +578,87 @@
                 method: "POST",
                 mode: "no-cors",
                 headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify(newRecord)
+                body: JSON.stringify(payload)
             });
-
-            const existingIndex = studentsData.findIndex(s => String(s.roll).trim() === String(roll));
-            if (existingIndex >= 0) {
-                studentsData[existingIndex] = newRecord;
-            } else {
-                studentsData.push(newRecord);
-            }
-            localStorage.setItem("skv_results", JSON.stringify(studentsData));
-
-            await loadFromSheet();
-
-            msg.className = "status-msg status-success";
-            msg.textContent = `રોલ નં. ${roll} (${name}) ના ગુણ Google Sheet માં સેવ થઈ ગયા!`;
-
-            document.getElementById("entRoll").value = "";
-            document.getElementById("entName").value = "";
-            document.getElementById("entStd").value = "";
-            document.getElementById("mGuj").value = "";
-            document.getElementById("mMath").value = "";
-            document.getElementById("mSci").value = "";
-            document.getElementById("mEng").value = "";
+            msg.className = "msg msg-success";
+            msg.textContent = `${round} માં Seat No ${Seat_No} ના ગુણ સેવ થઈ ગયા!`;
         } catch (err) {
-            console.error("Sheet save error:", err);
-            msg.className = "status-msg status-error";
+            msg.className = "msg msg-error";
             msg.textContent = "સેવ કરવામાં ભૂલ આવી. Apps Script Access (Anyone) ચકાસો.";
         }
     }
-</script>
 
+    async function findResult() {
+        const round = document.getElementById("roundSelect").value;
+        const seatNo = document.getElementById("seatInput").value.trim();
+        const dobRaw = document.getElementById("dobInput").value.trim();
+        const msg = document.getElementById("msgBox");
+        const box = document.getElementById("resultBox");
+
+        if (!seatNo || !dobRaw) {
+            msg.textContent = "કૃપા કરીને બેઠક નંબર (Seat No) અને જન્મ તારીખ (DD/MM/YYYY) બંને દાખલ કરો.";
+            msg.style.display = "block";
+            box.style.display = "none";
+            return;
+        }
+
+        msg.style.display = "none";
+        box.style.display = "none";
+
+        try {
+            const url = `${GOOGLE_SCRIPT_URL}?round=${encodeURIComponent(round)}&seatNo=${encodeURIComponent(seatNo)}`;
+            const res = await fetch(url, { cache: "no-store" });
+            const data = await res.json();
+
+            if (!data.ok || !Array.isArray(data.students) || data.students.length === 0) {
+                msg.textContent = `${round} માં Seat No ${seatNo} નું પરિણામ મળ્યું નથી.`;
+                msg.style.display = "block";
+                return;
+            }
+
+            const s = data.students[0];
+            const sheetDob = normalizeDob(s.DOB);
+            const enteredDob = normalizeDob(dobRaw);
+
+            if (!sheetDob || sheetDob !== enteredDob) {
+                msg.textContent = "Seat No અથવા જન્મ તારીખ (DOB) મેળ ખાતી નથી.";
+                msg.style.display = "block";
+                return;
+            }
+
+            document.getElementById("resName").textContent = s.Student_Name || "";
+            document.getElementById("resSeat").textContent = s.Seat_No || "";
+            document.getElementById("resStd").textContent = s.Standard || "";
+            document.getElementById("resGroup").textContent = s.Group || "";
+
+            document.getElementById("resDob").textContent = sheetDob;
+            document.getElementById("resDobRow").style.display = "block";
+
+            const group = String(s.Group || "").toUpperCase();
+            const mbLabel = group === "B" ? "જીવવિજ્ઞાન (Biology)" : "ગણિત (Maths)";
+
+            const rows = [];
+            if ("Maths_or_Bio" in s) rows.push([mbLabel, s.Maths_or_Bio || "-"]);
+            if ("Chemistry" in s) rows.push(["રસાયણ વિજ્ઞાન (Chemistry)", s.Chemistry || "-"]);
+            if ("Physics" in s) rows.push(["ભૌતિક વિજ્ઞાન (Physics)", s.Physics || "-"]);
+            if ("English" in s) rows.push(["અંગ્રેજી (English)", s.English || "-"]);
+            if ("Sanskrit" in s) rows.push(["સંસ્કૃત (Sanskrit)", s.Sanskrit || "-"]);
+
+            const statusText = s.Status || "-";
+            const badgeClass = statusText.toLowerCase() === "pass" ? "badge badge-pass" : "badge badge-fail";
+
+            let html = rows.map(([sub, val]) => `<tr><td>${sub}</td><td class="center">${val}</td></tr>`).join("");
+            html += `<tr class="total-row"><td>કુલ ગુણ</td><td class="center">${s.Total_Marks || 0} / ${s.Max_Marks || 90}</td></tr>`;
+            html += `<tr class="total-row"><td>ટકાવારી / ગ્રેડ</td><td class="center">${s.Percentage || "-"} (${s.Grade || "-"})</td></tr>`;
+            html += `<tr><td><strong>પરિણામ</strong></td><td class="center"><span class="${badgeClass}">${statusText}</span></td></tr>`;
+
+            document.getElementById("resultRows").innerHTML = html;
+            box.style.display = "block";
+        } catch (err) {
+            msg.textContent = "ડેટા લોડ કરવામાં ભૂલ આવી. કૃપા કરીને થોડી વાર પછી ફરી પ્રયાસ કરો.";
+            msg.style.display = "block";
+        }
+    }
+</script>
 </body>
 </html>
