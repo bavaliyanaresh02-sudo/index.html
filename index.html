@@ -40,7 +40,7 @@
 
         .container {
             width: 100%;
-            max-width: 580px;
+            max-width: 680px;
             margin: 0 auto;
         }
 
@@ -79,6 +79,30 @@
         .tab-btn.active {
             background: var(--primary);
             color: white;
+        }
+
+        .sub-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .sub-tab-btn {
+            flex: 1;
+            padding: 9px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            background: #f9fafb;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .sub-tab-btn.active {
+            background: #eff6ff;
+            border-color: var(--primary);
+            color: var(--primary-dark);
         }
 
         .card {
@@ -205,20 +229,24 @@
 
         table { width: 100%; border-collapse: collapse; }
         th, td {
-            padding: 10px 12px;
+            padding: 9px 10px;
             border-bottom: 1px solid var(--border);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             text-align: left;
+            white-space: nowrap;
         }
         th { background: #f9fafb; font-weight: 600; }
         th.center, td.center { text-align: center; }
         .total-row { background: #f3f4f6; font-weight: 700; }
 
+        tr.clickable-row { cursor: pointer; }
+        tr.clickable-row:hover { background: #eff6ff; }
+
         .badge {
             display: inline-block;
-            padding: 3px 10px;
+            padding: 2px 9px;
             border-radius: 999px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 700;
         }
         .badge-pass { background: #d1fae5; color: var(--success); }
@@ -248,7 +276,6 @@
             body { padding: 8px; }
             .header h1 { font-size: 1.2rem; }
             .card { padding: 14px; }
-            th, td { padding: 8px 10px; font-size: 0.9rem; }
             .row-2 { grid-template-columns: 1fr; }
         }
     </style>
@@ -353,75 +380,145 @@
             </div>
         </div>
 
-        <div id="teacherEntryForm" class="hidden">
+        <div id="teacherPanel" class="hidden">
             <div class="top-bar">
-                <h3 style="font-size: 1.05rem;">ઝડપી ગુણ એન્ટ્રી (Next થી આગળ વધો)</h3>
+                <h3 style="font-size: 1.05rem;">શિક્ષક ડેશબોર્ડ</h3>
                 <button type="button" class="logout-btn" onclick="logoutTeacher()">લોગઆઉટ</button>
             </div>
 
-            <div class="row-2">
-                <div class="form-group">
-                    <label for="entRound">રાઉન્ડ:</label>
-                    <select id="entRound">
-                        <option value="R-1">R-1</option>
-                        <option value="R-2">R-2</option>
-                        <option value="R-3">R-3</option>
-                        <option value="R-4">R-4</option>
-                        <option value="R-5">R-5</option>
-                        <option value="R-6">R-6</option>
-                        <option value="R-7">R-7</option>
-                        <option value="R-8">R-8</option>
-                        <option value="R-9">R-9</option>
-                        <option value="R-10">R-10</option>
-                    </select>
+            <div class="sub-tabs">
+                <button type="button" class="sub-tab-btn active" id="subTabEntry" onclick="switchTeacherSubTab('entry')">ગુણ એન્ટ્રી</button>
+                <button type="button" class="sub-tab-btn" id="subTabList" onclick="switchTeacherSubTab('list')">પરિણામ જુઓ (યાદી)</button>
+            </div>
+
+            <!-- Sub-tab 1: Marks Entry -->
+            <div id="teacherEntryForm">
+                <div class="row-2">
+                    <div class="form-group">
+                        <label for="entRound">રાઉન્ડ:</label>
+                        <select id="entRound">
+                            <option value="R-1">R-1</option>
+                            <option value="R-2">R-2</option>
+                            <option value="R-3">R-3</option>
+                            <option value="R-4">R-4</option>
+                            <option value="R-5">R-5</option>
+                            <option value="R-6">R-6</option>
+                            <option value="R-7">R-7</option>
+                            <option value="R-8">R-8</option>
+                            <option value="R-9">R-9</option>
+                            <option value="R-10">R-10</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="entStdFilter">ધોરણ (Standard):</label>
+                        <select id="entStdFilter" onchange="populateSeatDropdown()">
+                            <option value="">બધા ધોરણ</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="entStdFilter">ધોરણ (Standard):</label>
-                    <select id="entStdFilter" onchange="populateSeatDropdown()">
-                        <option value="">બધા ધોરણ</option>
-                    </select>
+                    <label for="entSeatSelect">Seat No અને વિદ્યાર્થી પસંદ કરો:</label>
+                    <select id="entSeatSelect" onchange="onSeatSelected()"></select>
                 </div>
-            </div>
 
-            <div class="form-group">
-                <label for="entSeatSelect">Seat No અને વિદ્યાર્થી પસંદ કરો:</label>
-                <select id="entSeatSelect" onchange="onSeatSelected()"></select>
-            </div>
+                <div class="row-2">
+                    <div class="form-group">
+                        <label for="entName">વિદ્યાર્થીનું નામ</label>
+                        <input type="text" id="entName" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="entGroup">ગ્રુપ</label>
+                        <input type="text" id="entGroup" readonly>
+                    </div>
+                </div>
 
-            <div class="row-2">
+                <div class="row-2">
+                    <div class="form-group">
+                        <label for="entMB">Maths / Bio (અથવા AB)</label>
+                        <input type="text" id="entMB" placeholder="ગુણ અથવા AB">
+                    </div>
+                    <div class="form-group">
+                        <label for="entChem">Chemistry (અથવા AB)</label>
+                        <input type="text" id="entChem" placeholder="ગુણ અથવા AB">
+                    </div>
+                </div>
+
                 <div class="form-group">
-                    <label for="entName">વિદ્યાર્થીનું નામ</label>
-                    <input type="text" id="entName" readonly>
+                    <label for="entPhy">Physics (અથવા AB)</label>
+                    <input type="text" id="entPhy" placeholder="ગુણ અથવા AB">
                 </div>
-                <div class="form-group">
-                    <label for="entGroup">ગ્રુપ</label>
-                    <input type="text" id="entGroup" readonly>
+
+                <div class="row-3">
+                    <button type="button" class="btn btn-secondary" onclick="stepStudent(-1)">Prev</button>
+                    <button type="button" class="btn btn-success" onclick="saveAndNext()">Save &amp; Next</button>
+                    <button type="button" class="btn" onclick="stepStudent(1)">Next</button>
                 </div>
+                <div id="saveMsg" class="msg"></div>
             </div>
 
-            <div class="row-2">
-                <div class="form-group">
-                    <label for="entMB">Maths / Bio (અથવા AB)</label>
-                    <input type="text" id="entMB" placeholder="ગુણ અથવા AB">
+            <!-- Sub-tab 2: Teacher Direct Result List (No Roll / No DOB) -->
+            <div id="teacherResultList" class="hidden">
+                <div class="row-2">
+                    <div class="form-group">
+                        <label for="listRoundSelect">રાઉન્ડ:</label>
+                        <select id="listRoundSelect">
+                            <option value="R-1">R-1</option>
+                            <option value="R-2">R-2</option>
+                            <option value="R-3">R-3</option>
+                            <option value="R-4">R-4</option>
+                            <option value="R-5">R-5</option>
+                            <option value="R-6">R-6</option>
+                            <option value="R-7">R-7</option>
+                            <option value="R-8">R-8</option>
+                            <option value="R-9">R-9</option>
+                            <option value="R-10">R-10</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="listStdSelect">ધોરણ:</label>
+                        <select id="listStdSelect">
+                            <option value="">બધા ધોરણ</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="entChem">Chemistry (અથવા AB)</label>
-                    <input type="text" id="entChem" placeholder="ગુણ અથવા AB">
+
+                <button type="button" class="btn" onclick="loadTeacherResults()">પરિણામ યાદી લોડ કરો</button>
+                <div id="listMsg" class="msg msg-error"></div>
+
+                <div id="listSearchGroup" class="form-group hidden" style="margin-top: 12px;">
+                    <label for="listSearchInput">નામ અથવા Seat No થી તરત ફિલ્ટર કરો:</label>
+                    <input type="text" id="listSearchInput" placeholder="દા.ત. 1101 અથવા આદિત્યસિંહ" oninput="renderTeacherResultsTable()">
+                </div>
+
+                <div id="listWrapper" class="table-wrapper hidden" style="margin-top: 10px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Seat</th>
+                                <th>નામ</th>
+                                <th class="center">Group</th>
+                                <th class="center">M/B</th>
+                                <th class="center">Chem</th>
+                                <th class="center">Phy</th>
+                                <th class="center">Total</th>
+                                <th class="center">%</th>
+                                <th class="center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listRows"></tbody>
+                    </table>
+                </div>
+
+                <div id="teacherDetailBox" class="result-box">
+                    <div class="student-info">
+                        <div><strong>નામ:</strong> <span id="tdName"></span></div>
+                        <div><strong>Seat No:</strong> <span id="tdSeat"></span> | <strong>ધોરણ:</strong> <span id="tdStd"></span> | <strong>ગ્રુપ:</strong> <span id="tdGroup"></span></div>
+                    </div>
+                    <div id="tdMotivation" class="motivation-box"></div>
                 </div>
             </div>
-
-            <div class="form-group">
-                <label for="entPhy">Physics (અથવા AB)</label>
-                <input type="text" id="entPhy" placeholder="ગુણ અથવા AB">
-            </div>
-
-            <div class="row-3">
-                <button type="button" class="btn btn-secondary" onclick="stepStudent(-1)">Prev</button>
-                <button type="button" class="btn btn-success" onclick="saveAndNext()">Save &amp; Next</button>
-                <button type="button" class="btn" onclick="stepStudent(1)">Next</button>
-            </div>
-            <div id="saveMsg" class="msg"></div>
         </div>
     </div>
 </div>
@@ -433,6 +530,8 @@
 
     let masterCache = [];
     let filteredStudents = [];
+    let lastListData = [];
+    let visibleListData = [];
 
     function getPin() {
         return localStorage.getItem("skv_teacher_pin") || DEFAULT_PIN;
@@ -521,16 +620,23 @@
         }
     }
 
+    function switchTeacherSubTab(sub) {
+        document.getElementById("subTabEntry").classList.toggle("active", sub === "entry");
+        document.getElementById("subTabList").classList.toggle("active", sub === "list");
+        document.getElementById("teacherEntryForm").classList.toggle("hidden", sub !== "entry");
+        document.getElementById("teacherResultList").classList.toggle("hidden", sub !== "list");
+    }
+
     function showResetBox() {
         document.getElementById("teacherLoginBox").classList.add("hidden");
-        document.getElementById("teacherEntryForm").classList.add("hidden");
+        document.getElementById("teacherPanel").classList.add("hidden");
         document.getElementById("resetPasswordBox").classList.remove("hidden");
         document.getElementById("resetMsg").style.display = "none";
     }
 
     function showLoginBox() {
         document.getElementById("resetPasswordBox").classList.add("hidden");
-        document.getElementById("teacherEntryForm").classList.add("hidden");
+        document.getElementById("teacherPanel").classList.add("hidden");
         document.getElementById("teacherLoginBox").classList.remove("hidden");
         document.getElementById("loginMsg").style.display = "none";
     }
@@ -546,7 +652,8 @@
         if (pin === getPin()) {
             msg.style.display = "none";
             document.getElementById("teacherLoginBox").classList.add("hidden");
-            document.getElementById("teacherEntryForm").classList.remove("hidden");
+            document.getElementById("teacherPanel").classList.remove("hidden");
+            switchTeacherSubTab("entry");
             loadMasterAndDropdowns();
         } else {
             msg.textContent = "ખોટો પાસવર્ડ! ફરી પ્રયાસ કરો.";
@@ -588,9 +695,10 @@
             } catch (e) { console.error(e); }
         }
 
-        const stdSelect = document.getElementById("entStdFilter");
         const standards = [...new Set(masterCache.map(s => String(s.Standard || "").trim()).filter(Boolean))];
-        stdSelect.innerHTML = `<option value="">બધા ધોરણ</option>` + standards.map(st => `<option value="${st}">ધોરણ ${st}</option>`).join("");
+        const opts = `<option value="">બધા ધોરણ</option>` + standards.map(st => `<option value="${st}">ધોરણ ${st}</option>`).join("");
+        document.getElementById("entStdFilter").innerHTML = opts;
+        document.getElementById("listStdSelect").innerHTML = opts;
         populateSeatDropdown();
     }
 
@@ -678,6 +786,113 @@
             msg.className = "msg msg-error";
             msg.textContent = "સેવ કરવામાં ભૂલ આવી.";
         }
+    }
+
+    async function loadTeacherResults() {
+        const round = document.getElementById("listRoundSelect").value;
+        const std = document.getElementById("listStdSelect").value;
+        const msg = document.getElementById("listMsg");
+        const searchGroup = document.getElementById("listSearchGroup");
+        const wrapper = document.getElementById("listWrapper");
+        const detail = document.getElementById("teacherDetailBox");
+
+        msg.style.display = "none";
+        searchGroup.classList.add("hidden");
+        wrapper.classList.add("hidden");
+        detail.style.display = "none";
+        document.getElementById("listSearchInput").value = "";
+
+        try {
+            const res = await fetch(`${GOOGLE_SCRIPT_URL}?round=${encodeURIComponent(round)}`, { cache: "no-store" });
+            const data = await res.json();
+            if (!data.ok || !Array.isArray(data.students)) {
+                msg.textContent = "ડેટા લોડ થઈ શક્યો નથી.";
+                msg.style.display = "block";
+                return;
+            }
+
+            lastListData = std
+                ? data.students.filter(s => String(s.Standard || "").trim() === std)
+                : data.students;
+
+            if (lastListData.length === 0) {
+                msg.textContent = `${round} માં કોઈ પરિણામ મળ્યું નથી.`;
+                msg.style.display = "block";
+                return;
+            }
+
+            searchGroup.classList.remove("hidden");
+            renderTeacherResultsTable();
+        } catch (err) {
+            msg.textContent = "પરિણામ યાદી લોડ કરવામાં ભૂલ આવી.";
+            msg.style.display = "block";
+        }
+    }
+
+    function renderTeacherResultsTable() {
+        const query = String(document.getElementById("listSearchInput").value || "").trim().toLowerCase();
+        const msg = document.getElementById("listMsg");
+        const wrapper = document.getElementById("listWrapper");
+
+        visibleListData = query
+            ? lastListData.filter(s =>
+                String(s.Seat_No || "").toLowerCase().includes(query) ||
+                String(s.Student_Name || "").toLowerCase().includes(query)
+            )
+            : lastListData.slice();
+
+        if (visibleListData.length === 0) {
+            wrapper.classList.add("hidden");
+            msg.textContent = "શોધેલા નામ અથવા Seat No મુજબ કોઈ વિદ્યાર્થી મળ્યો નથી.";
+            msg.style.display = "block";
+            return;
+        }
+
+        msg.style.display = "none";
+        document.getElementById("listRows").innerHTML = visibleListData.map((s, idx) => {
+            const statusText = s.Status || "-";
+            const isFail = statusText.trim().toLowerCase() === "fail" || String(s.Grade || "").trim().toUpperCase() === "F";
+            const badgeClass = isFail ? "badge badge-fail" : "badge badge-pass";
+            return `
+                <tr class="clickable-row" onclick="showTeacherStudentDetail(${idx})">
+                    <td>${s.Seat_No || ""}</td>
+                    <td>${s.Student_Name || ""}</td>
+                    <td class="center">${s.Group || ""}</td>
+                    <td class="center">${s.Maths_or_Bio || "-"}</td>
+                    <td class="center">${s.Chemistry || "-"}</td>
+                    <td class="center">${s.Physics || "-"}</td>
+                    <td class="center"><strong>${s.Total_Marks || 0}</strong></td>
+                    <td class="center">${s.Percentage || "-"}</td>
+                    <td class="center"><span class="${badgeClass}">${statusText}</span></td>
+                </tr>
+            `;
+        }).join("");
+
+        wrapper.classList.remove("hidden");
+    }
+
+    function showTeacherStudentDetail(idx) {
+        const s = visibleListData[idx];
+        if (!s) return;
+
+        const pctRaw = parseFloat(String(s.Percentage || "").replace("%", ""));
+        const maxDisplay = Number(s.Max_Marks || 90);
+        const totalDisplay = Number(s.Total_Marks || 0);
+        const pct = Number.isFinite(pctRaw) ? pctRaw : (maxDisplay > 0 ? (totalDisplay / maxDisplay) * 100 : 0);
+        const isFail = String(s.Status || "").trim().toLowerCase() === "fail" || String(s.Grade || "").trim().toUpperCase() === "F";
+        const mot = getMotivationByPercent(pct, isFail);
+
+        document.getElementById("tdName").textContent = s.Student_Name || "";
+        document.getElementById("tdSeat").textContent = s.Seat_No || "";
+        document.getElementById("tdStd").textContent = s.Standard || "";
+        document.getElementById("tdGroup").textContent = s.Group || "";
+
+        const motBox = document.getElementById("tdMotivation");
+        motBox.className = `motivation-box ${mot.cls}`;
+        motBox.textContent = mot.text;
+        motBox.style.display = "block";
+
+        document.getElementById("teacherDetailBox").style.display = "block";
     }
 
     async function findResult() {
