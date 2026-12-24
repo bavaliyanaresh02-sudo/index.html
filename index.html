@@ -40,7 +40,7 @@
 
         .container {
             width: 100%;
-            max-width: 560px;
+            max-width: 580px;
             margin: 0 auto;
         }
 
@@ -115,6 +115,12 @@
             gap: 10px;
         }
 
+        .row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+        }
+
         .btn {
             width: 100%;
             padding: 12px;
@@ -129,7 +135,7 @@
         }
 
         .btn-success { background: var(--success); }
-        .btn-small { padding: 11px; margin-top: 0; font-size: 0.9rem; }
+        .btn-secondary { background: #4b5563; }
 
         .link-btn {
             background: none;
@@ -225,6 +231,7 @@
             .header h1 { font-size: 1.2rem; }
             .card { padding: 14px; }
             th, td { padding: 8px 10px; font-size: 0.9rem; }
+            .row-2 { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -264,8 +271,8 @@
                 <input type="number" id="seatInput" placeholder="દા.ત. 1101" inputmode="numeric">
             </div>
             <div class="form-group">
-                <label for="dobInput">જન્મ તારીખ (DOB):</label>
-                <input type="text" id="dobInput" placeholder="DD/MM/YYYY" inputmode="numeric">
+                <label for="dobInput">જન્મ તારીખ (dd/mm/yyyy):</label>
+                <input type="text" id="dobInput" placeholder="dd/mm/yyyy" maxlength="10" inputmode="numeric" oninput="formatDobInput(this)">
             </div>
         </div>
 
@@ -276,7 +283,7 @@
             <div class="student-info">
                 <div><strong>નામ:</strong> <span id="resName"></span></div>
                 <div><strong>Seat No:</strong> <span id="resSeat"></span> | <strong>ધોરણ:</strong> <span id="resStd"></span> | <strong>ગ્રુપ:</strong> <span id="resGroup"></span></div>
-                <div id="resDobRow"><strong>જન્મ તારીખ:</strong> <span id="resDob"></span></div>
+                <div><strong>જન્મ તારીખ:</strong> <span id="resDob"></span></div>
             </div>
             <div class="table-wrapper">
                 <table>
@@ -329,52 +336,48 @@
 
         <div id="teacherEntryForm" class="hidden">
             <div class="top-bar">
-                <h3 style="font-size: 1.05rem;">ગુણ એન્ટ્રી / અપડેટ</h3>
+                <h3 style="font-size: 1.05rem;">ઝડપી ગુણ એન્ટ્રી (Next થી આગળ વધો)</h3>
                 <button type="button" class="logout-btn" onclick="logoutTeacher()">લોગઆઉટ</button>
-            </div>
-
-            <div class="form-group">
-                <label for="entRound">રાઉન્ડ પસંદ કરો:</label>
-                <select id="entRound" onchange="toggleExtraSubjects()">
-                    <option value="R-1">R-1</option>
-                    <option value="R-2">R-2</option>
-                    <option value="R-3">R-3 (English)</option>
-                    <option value="R-4">R-4 (English)</option>
-                    <option value="R-5">R-5</option>
-                    <option value="R-6">R-6</option>
-                    <option value="R-7">R-7 (English)</option>
-                    <option value="R-8">R-8 (Sanskrit)</option>
-                    <option value="R-9">R-9</option>
-                    <option value="R-10">R-10</option>
-                </select>
-            </div>
-
-            <div class="row-2" style="align-items: end; margin-bottom: 12px;">
-                <div>
-                    <label for="entSeat">Seat No</label>
-                    <input type="number" id="entSeat" placeholder="દા.ત. 1101" inputmode="numeric">
-                </div>
-                <div>
-                    <button type="button" class="btn btn-small" onclick="fetchStudentInfo()">નામ લાવો</button>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label for="entName">વિદ્યાર્થીનું નામ</label>
-                <input type="text" id="entName" placeholder="નામ">
             </div>
 
             <div class="row-2">
                 <div class="form-group">
-                    <label for="entStd">ધોરણ</label>
-                    <input type="text" id="entStd" placeholder="11" value="11">
+                    <label for="entRound">રાઉન્ડ:</label>
+                    <select id="entRound" onchange="toggleExtraSubjects()">
+                        <option value="R-1">R-1</option>
+                        <option value="R-2">R-2</option>
+                        <option value="R-3">R-3 (English)</option>
+                        <option value="R-4">R-4 (English)</option>
+                        <option value="R-5">R-5</option>
+                        <option value="R-6">R-6</option>
+                        <option value="R-7">R-7 (English)</option>
+                        <option value="R-8">R-8 (Sanskrit)</option>
+                        <option value="R-9">R-9</option>
+                        <option value="R-10">R-10</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="entStdFilter">ધોરણ (Standard):</label>
+                    <select id="entStdFilter" onchange="populateSeatDropdown()">
+                        <option value="">બધા ધોરણ</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="entSeatSelect">Seat No અને વિદ્યાર્થી પસંદ કરો:</label>
+                <select id="entSeatSelect" onchange="onSeatSelected()"></select>
+            </div>
+
+            <div class="row-2">
+                <div class="form-group">
+                    <label for="entName">વિદ્યાર્થીનું નામ</label>
+                    <input type="text" id="entName" readonly>
                 </div>
                 <div class="form-group">
                     <label for="entGroup">ગ્રુપ</label>
-                    <select id="entGroup">
-                        <option value="A">A (Maths)</option>
-                        <option value="B">B (Biology)</option>
-                    </select>
+                    <input type="text" id="entGroup" readonly>
                 </div>
             </div>
 
@@ -404,7 +407,11 @@
                 </div>
             </div>
 
-            <button class="btn btn-success" onclick="saveMarks()">Google Sheet માં સેવ કરો</button>
+            <div class="row-3">
+                <button type="button" class="btn btn-secondary" onclick="stepStudent(-1)">Prev</button>
+                <button type="button" class="btn btn-success" onclick="saveAndNext()">Save &amp; Next</button>
+                <button type="button" class="btn" onclick="stepStudent(1)">Next</button>
+            </div>
             <div id="saveMsg" class="msg"></div>
         </div>
     </div>
@@ -416,16 +423,27 @@
     const RECOVERY_PHONE = "9725522244";
 
     let masterCache = [];
+    let filteredStudents = [];
 
     function getPin() {
         return localStorage.getItem("skv_teacher_pin") || DEFAULT_PIN;
+    }
+
+    function formatDobInput(el) {
+        const digits = el.value.replace(/\D/g, "").slice(0, 8);
+        let out = digits;
+        if (digits.length > 4) {
+            out = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+        } else if (digits.length > 2) {
+            out = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+        }
+        el.value = out;
     }
 
     function normalizeDob(raw) {
         const cleaned = String(raw || "").trim().replace(/-/g, "/");
         const parts = cleaned.split("/").map(p => p.trim()).filter(Boolean);
         if (parts.length !== 3) return cleaned;
-
         let d, m, y;
         if (parts[0].length === 4) {
             y = parts[0];
@@ -437,6 +455,11 @@
             y = parts[2];
         }
         return `${d}/${m}/${y}`;
+    }
+
+    function numOrZero(val) {
+        const n = Number(String(val ?? "").trim());
+        return Number.isFinite(n) ? n : 0;
     }
 
     function switchTab(tab) {
@@ -479,7 +502,7 @@
             document.getElementById("teacherLoginBox").classList.add("hidden");
             document.getElementById("teacherEntryForm").classList.remove("hidden");
             toggleExtraSubjects();
-            loadMaster();
+            loadMasterAndDropdowns();
         } else {
             msg.textContent = "ખોટો પાસવર્ડ! ફરી પ્રયાસ કરો.";
             msg.style.display = "block";
@@ -517,60 +540,86 @@
         document.getElementById("sansGroup").classList.toggle("hidden", r !== "R-8");
     }
 
-    async function loadMaster() {
-        if (masterCache.length > 0) return;
-        try {
-            const res = await fetch(`${GOOGLE_SCRIPT_URL}?mode=master`, { cache: "no-store" });
-            const data = await res.json();
-            if (data.ok && Array.isArray(data.master)) masterCache = data.master;
-        } catch (e) { console.error(e); }
-    }
-
-    async function fetchStudentInfo() {
-        const seatNo = document.getElementById("entSeat").value.trim();
-        const msg = document.getElementById("saveMsg");
-        if (!seatNo) return;
-
-        await loadMaster();
-        const m = masterCache.find(x => String(x.Seat_No).trim() === seatNo);
-        if (m) {
-            document.getElementById("entName").value = m.Student_Name || "";
-            document.getElementById("entStd").value = m.Standard || "11";
-            document.getElementById("entGroup").value = (m.Group || "A").toUpperCase();
-            msg.className = "msg msg-success";
-            msg.textContent = `વિદ્યાર્થી મળ્યો: ${m.Student_Name}`;
-            msg.style.display = "block";
-        } else {
-            msg.className = "msg msg-error";
-            msg.textContent = "Students_Master માં આ Seat No મળ્યો નથી.";
-            msg.style.display = "block";
+    async function loadMasterAndDropdowns() {
+        if (masterCache.length === 0) {
+            try {
+                const res = await fetch(`${GOOGLE_SCRIPT_URL}?mode=master`, { cache: "no-store" });
+                const data = await res.json();
+                if (data.ok && Array.isArray(data.master)) masterCache = data.master;
+            } catch (e) { console.error(e); }
         }
+
+        const stdSelect = document.getElementById("entStdFilter");
+        const standards = [...new Set(masterCache.map(s => String(s.Standard || "").trim()).filter(Boolean))];
+        stdSelect.innerHTML = `<option value="">બધા ધોરણ</option>` + standards.map(st => `<option value="${st}">ધોરણ ${st}</option>`).join("");
+        populateSeatDropdown();
     }
 
-    async function saveMarks() {
-        const round = document.getElementById("entRound").value;
-        const Seat_No = document.getElementById("entSeat").value.trim();
-        const Student_Name = document.getElementById("entName").value.trim();
-        const Standard = document.getElementById("entStd").value.trim();
-        const Group = document.getElementById("entGroup").value;
-        const Maths_or_Bio = document.getElementById("entMB").value.trim();
-        const Chemistry = document.getElementById("entChem").value.trim();
-        const Physics = document.getElementById("entPhy").value.trim();
-        const msg = document.getElementById("saveMsg");
+    function populateSeatDropdown() {
+        const std = document.getElementById("entStdFilter").value;
+        filteredStudents = std
+            ? masterCache.filter(s => String(s.Standard || "").trim() === std)
+            : masterCache.slice();
 
-        if (!Seat_No) {
-            msg.className = "msg msg-error";
-            msg.textContent = "Seat No દાખલ કરવો ફરજિયાત છે.";
-            msg.style.display = "block";
+        const seatSelect = document.getElementById("entSeatSelect");
+        if (filteredStudents.length === 0) {
+            seatSelect.innerHTML = `<option value="">કોઈ વિદ્યાર્થી નથી</option>`;
             return;
         }
 
-        const payload = { round, Seat_No, Student_Name, Standard, Group, Maths_or_Bio, Chemistry, Physics };
+        seatSelect.innerHTML = filteredStudents
+            .map((s, idx) => `<option value="${idx}">${s.Seat_No} - ${s.Student_Name} (${s.Group || ""})</option>`)
+            .join("");
+
+        seatSelect.value = "0";
+        onSeatSelected();
+    }
+
+    function onSeatSelected() {
+        const idx = Number(document.getElementById("entSeatSelect").value);
+        const s = filteredStudents[idx];
+        if (!s) return;
+
+        document.getElementById("entName").value = s.Student_Name || "";
+        document.getElementById("entGroup").value = s.Group || "";
+        document.getElementById("entMB").value = "";
+        document.getElementById("entChem").value = "";
+        document.getElementById("entPhy").value = "";
+        document.getElementById("entEng").value = "";
+        document.getElementById("entSans").value = "";
+    }
+
+    function stepStudent(delta) {
+        const sel = document.getElementById("entSeatSelect");
+        const nextIdx = Number(sel.value) + delta;
+        if (nextIdx >= 0 && nextIdx < filteredStudents.length) {
+            sel.value = String(nextIdx);
+            onSeatSelected();
+        }
+    }
+
+    async function saveAndNext() {
+        const idx = Number(document.getElementById("entSeatSelect").value);
+        const s = filteredStudents[idx];
+        const msg = document.getElementById("saveMsg");
+        if (!s) return;
+
+        const round = document.getElementById("entRound").value;
+        const payload = {
+            round,
+            Seat_No: String(s.Seat_No).trim(),
+            Student_Name: s.Student_Name || "",
+            Standard: s.Standard || "",
+            Group: s.Group || "",
+            Maths_or_Bio: document.getElementById("entMB").value.trim(),
+            Chemistry: document.getElementById("entChem").value.trim(),
+            Physics: document.getElementById("entPhy").value.trim()
+        };
         if (["R-3", "R-4", "R-7"].includes(round)) payload.English = document.getElementById("entEng").value.trim();
         if (round === "R-8") payload.Sanskrit = document.getElementById("entSans").value.trim();
 
         msg.className = "msg msg-success";
-        msg.textContent = "Google Sheet માં સેવ થઈ રહ્યું છે...";
+        msg.textContent = `Seat No ${payload.Seat_No} સેવ થઈ રહ્યું છે...`;
         msg.style.display = "block";
 
         try {
@@ -580,11 +629,19 @@
                 headers: { "Content-Type": "text/plain;charset=utf-8" },
                 body: JSON.stringify(payload)
             });
+
             msg.className = "msg msg-success";
-            msg.textContent = `${round} માં Seat No ${Seat_No} ના ગુણ સેવ થઈ ગયા!`;
+            msg.textContent = `Seat No ${payload.Seat_No} સેવ થયું! આગળના વિદ્યાર્થી પર જઈ રહ્યા છીએ...`;
+
+            if (idx + 1 < filteredStudents.length) {
+                document.getElementById("entSeatSelect").value = String(idx + 1);
+                onSeatSelected();
+            } else {
+                msg.textContent = "આ યાદીના બધા વિદ્યાર્થીઓની એન્ટ્રી પૂર્ણ થઈ!";
+            }
         } catch (err) {
             msg.className = "msg msg-error";
-            msg.textContent = "સેવ કરવામાં ભૂલ આવી. Apps Script Access (Anyone) ચકાસો.";
+            msg.textContent = "સેવ કરવામાં ભૂલ આવી.";
         }
     }
 
@@ -596,7 +653,7 @@
         const box = document.getElementById("resultBox");
 
         if (!seatNo || !dobRaw) {
-            msg.textContent = "કૃપા કરીને બેઠક નંબર (Seat No) અને જન્મ તારીખ (DD/MM/YYYY) બંને દાખલ કરો.";
+            msg.textContent = "કૃપા કરીને બેઠક નંબર (Seat No) અને જન્મ તારીખ (dd/mm/yyyy) બંને દાખલ કરો.";
             msg.style.display = "block";
             box.style.display = "none";
             return;
@@ -621,7 +678,7 @@
             const enteredDob = normalizeDob(dobRaw);
 
             if (!sheetDob || sheetDob !== enteredDob) {
-                msg.textContent = "Seat No અથવા જન્મ તારીખ (DOB) મેળ ખાતી નથી.";
+                msg.textContent = "Seat No અથવા જન્મ તારીખ (dd/mm/yyyy) મેળ ખાતી નથી.";
                 msg.style.display = "block";
                 return;
             }
@@ -630,25 +687,47 @@
             document.getElementById("resSeat").textContent = s.Seat_No || "";
             document.getElementById("resStd").textContent = s.Standard || "";
             document.getElementById("resGroup").textContent = s.Group || "";
-
             document.getElementById("resDob").textContent = sheetDob;
-            document.getElementById("resDobRow").style.display = "block";
 
             const group = String(s.Group || "").toUpperCase();
             const mbLabel = group === "B" ? "જીવવિજ્ઞાન (Biology)" : "ગણિત (Maths)";
 
             const rows = [];
-            if ("Maths_or_Bio" in s) rows.push([mbLabel, s.Maths_or_Bio || "-"]);
-            if ("Chemistry" in s) rows.push(["રસાયણ વિજ્ઞાન (Chemistry)", s.Chemistry || "-"]);
-            if ("Physics" in s) rows.push(["ભૌતિક વિજ્ઞાન (Physics)", s.Physics || "-"]);
-            if ("English" in s) rows.push(["અંગ્રેજી (English)", s.English || "-"]);
-            if ("Sanskrit" in s) rows.push(["સંસ્કૃત (Sanskrit)", s.Sanskrit || "-"]);
+            let calcTotal = 0;
 
+            if ("Maths_or_Bio" in s) {
+                const v = s.Maths_or_Bio || "-";
+                rows.push([mbLabel, v]);
+                calcTotal += numOrZero(v);
+            }
+            if ("Chemistry" in s) {
+                const v = s.Chemistry || "-";
+                rows.push(["રસાયણ વિજ્ઞાન (Chemistry)", v]);
+                calcTotal += numOrZero(v);
+            }
+            if ("Physics" in s) {
+                const v = s.Physics || "-";
+                rows.push(["ભૌતિક વિજ્ઞાન (Physics)", v]);
+                calcTotal += numOrZero(v);
+            }
+            if ("English" in s) {
+                const v = s.English || "-";
+                rows.push(["અંગ્રેજી (English)", v]);
+                calcTotal += numOrZero(v);
+            }
+            if ("Sanskrit" in s) {
+                const v = s.Sanskrit || "-";
+                rows.push(["સંસ્કૃત (Sanskrit)", v]);
+                calcTotal += numOrZero(v);
+            }
+
+            const totalDisplay = s.Total_Marks ? s.Total_Marks : calcTotal;
+            const maxDisplay = s.Max_Marks || (rows.length * 30);
             const statusText = s.Status || "-";
             const badgeClass = statusText.toLowerCase() === "pass" ? "badge badge-pass" : "badge badge-fail";
 
             let html = rows.map(([sub, val]) => `<tr><td>${sub}</td><td class="center">${val}</td></tr>`).join("");
-            html += `<tr class="total-row"><td>કુલ ગુણ</td><td class="center">${s.Total_Marks || 0} / ${s.Max_Marks || 90}</td></tr>`;
+            html += `<tr class="total-row"><td>કુલ ગુણ</td><td class="center">${totalDisplay} / ${maxDisplay}</td></tr>`;
             html += `<tr class="total-row"><td>ટકાવારી / ગ્રેડ</td><td class="center">${s.Percentage || "-"} (${s.Grade || "-"})</td></tr>`;
             html += `<tr><td><strong>પરિણામ</strong></td><td class="center"><span class="${badgeClass}">${statusText}</span></td></tr>`;
 
