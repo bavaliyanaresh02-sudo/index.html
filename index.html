@@ -250,7 +250,7 @@
             font-weight: 700;
         }
         .badge-pass { background: #d1fae5; color: var(--success); }
-        .badge-fail { background: #fee2e2; color: var(--danger); }
+        .badge-retry { background: #fef3c7; color: #92400e; }
 
         .motivation-box {
             display: none;
@@ -570,8 +570,25 @@
         return Number.isFinite(n) ? n : 0;
     }
 
+    function getStudentPercent(s) {
+        const pctRaw = parseFloat(String(s.Percentage || "").replace("%", ""));
+        if (Number.isFinite(pctRaw)) return pctRaw;
+        const maxDisplay = Number(s.Max_Marks || 90);
+        const totalDisplay = Number(s.Total_Marks || 0);
+        return maxDisplay > 0 ? (totalDisplay / maxDisplay) * 100 : 0;
+    }
+
+    function formatStatusBadge(statusRaw, gradeRaw, pct) {
+        const raw = String(statusRaw || "").trim();
+        const isFail = pct < 33 || raw.toLowerCase() === "fail" || String(gradeRaw || "").trim().toUpperCase() === "F";
+        if (isFail) {
+            return { text: "પ્રયાસ ચાલુ", cls: "badge badge-retry", isFail: true };
+        }
+        return { text: raw || "Pass", cls: "badge badge-pass", isFail: false };
+    }
+
     function getMotivationByPercent(pct, isFail) {
-        if (isFail || pct < 35) {
+        if (isFail || pct < 33) {
             return {
                 cls: "mot-fail",
                 text: "નિરાશ ન થાઓ — આ માત્ર એક પગથિયું છે. આગળના રાઉન્ડમાં વધુ મહેનત કરો, તમે ચોક્કસ સફળ થશો!"
@@ -850,9 +867,8 @@
 
         msg.style.display = "none";
         document.getElementById("listRows").innerHTML = visibleListData.map((s, idx) => {
-            const statusText = s.Status || "-";
-            const isFail = statusText.trim().toLowerCase() === "fail" || String(s.Grade || "").trim().toUpperCase() === "F";
-            const badgeClass = isFail ? "badge badge-fail" : "badge badge-pass";
+            const pct = getStudentPercent(s);
+            const badge = formatStatusBadge(s.Status, s.Grade, pct);
             return `
                 <tr class="clickable-row" onclick="showTeacherStudentDetail(${idx})">
                     <td>${s.Seat_No || ""}</td>
@@ -863,7 +879,7 @@
                     <td class="center">${s.Physics || "-"}</td>
                     <td class="center"><strong>${s.Total_Marks || 0}</strong></td>
                     <td class="center">${s.Percentage || "-"}</td>
-                    <td class="center"><span class="${badgeClass}">${statusText}</span></td>
+                    <td class="center"><span class="${badge.cls}">${badge.text}</span></td>
                 </tr>
             `;
         }).join("");
@@ -875,12 +891,9 @@
         const s = visibleListData[idx];
         if (!s) return;
 
-        const pctRaw = parseFloat(String(s.Percentage || "").replace("%", ""));
-        const maxDisplay = Number(s.Max_Marks || 90);
-        const totalDisplay = Number(s.Total_Marks || 0);
-        const pct = Number.isFinite(pctRaw) ? pctRaw : (maxDisplay > 0 ? (totalDisplay / maxDisplay) * 100 : 0);
-        const isFail = String(s.Status || "").trim().toLowerCase() === "fail" || String(s.Grade || "").trim().toUpperCase() === "F";
-        const mot = getMotivationByPercent(pct, isFail);
+        const pct = getStudentPercent(s);
+        const badge = formatStatusBadge(s.Status, s.Grade, pct);
+        const mot = getMotivationByPercent(pct, badge.isFail);
 
         document.getElementById("tdName").textContent = s.Student_Name || "";
         document.getElementById("tdSeat").textContent = s.Seat_No || "";
@@ -968,19 +981,17 @@
             const pctRaw = parseFloat(String(s.Percentage || "").replace("%", ""));
             const pct = Number.isFinite(pctRaw) ? pctRaw : (Number(maxDisplay) > 0 ? (Number(totalDisplay) / Number(maxDisplay)) * 100 : 0);
 
-            const statusText = s.Status || "-";
-            const isFail = statusText.trim().toLowerCase() === "fail" || String(s.Grade || "").trim().toUpperCase() === "F";
-            const badgeClass = isFail ? "badge badge-fail" : "badge badge-pass";
+            const badge = formatStatusBadge(s.Status, s.Grade, pct);
 
             let html = rows.map(([sub, val]) => `<tr><td>${sub}</td><td class="center">${val}</td></tr>`).join("");
             html += `<tr class="total-row"><td>કુલ ગુણ</td><td class="center">${totalDisplay} / ${maxDisplay}</td></tr>`;
             html += `<tr class="total-row"><td>ટકાવારી / ગ્રેડ</td><td class="center">${s.Percentage || pct.toFixed(1) + "%"} (${s.Grade || "-"})</td></tr>`;
-            html += `<tr><td><strong>પરિણામ</strong></td><td class="center"><span class="${badgeClass}">${statusText}</span></td></tr>`;
+            html += `<tr><td><strong>પરિણામ</strong></td><td class="center"><span class="${badge.cls}">${badge.text}</span></td></tr>`;
 
             document.getElementById("resultRows").innerHTML = html;
             box.style.display = "block";
 
-            const mot = getMotivationByPercent(pct, isFail);
+            const mot = getMotivationByPercent(pct, badge.isFail);
             motBox.className = `motivation-box ${mot.cls}`;
             motBox.textContent = mot.text;
             motBox.style.display = "block";
