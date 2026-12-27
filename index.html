@@ -3,44 +3,77 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>સંતકૃપા વિદ્યાલય - રાઉન્ડ ટેસ્ટ માર્ક્સ એન્ટ્રી</title>
+  <title>સંતકૃપા વિદ્યાલય - રાઉન્ડ ટેસ્ટ પોર્ટલ</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 980px; margin: 20px auto; padding: 0 14px; background: #f7f9fc; }
+    body { font-family: system-ui, sans-serif; max-width: 1020px; margin: 20px auto; padding: 0 14px; background: #f7f9fc; color: #0f172a; }
     .card { background: #fff; border: 1px solid #d9e2ec; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
     input, select, button { padding: 8px 10px; font-size: 14px; border: 1px solid #bcccdc; border-radius: 6px; }
-    button { cursor: pointer; background: #1d4ed8; color: #fff; border: none; }
+    button { cursor: pointer; background: #1d4ed8; color: #fff; border: none; font-weight: 600; }
     button:disabled { background: #9fb3c8; cursor: not-allowed; }
+    .btn-sec { background: #475569; }
+    .btn-ok { background: #0f766e; }
+    .btn-warn { background: #b91c1c; }
+    .stepper { border: 2px solid #bfdbfe; background: #eff6ff; border-radius: 10px; padding: 16px; margin-top: 10px; }
+    .stepper-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 14px; color: #1e3a8a; font-weight: 700; }
+    .student-hero { font-size: 20px; font-weight: 800; margin: 10px 0 6px; }
+    .step-input { width: 160px; font-size: 18px; font-weight: 700; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
     th, td { border: 1px solid #d9e2ec; padding: 7px 8px; text-align: left; }
     th { background: #f0f4f8; }
-    .mark-input { width: 90px; }
+    tr.active-row { background: #dbeafe; font-weight: 700; }
+    tr.clickable-row { cursor: pointer; }
     .msg { padding: 10px; border-radius: 6px; font-weight: 600; margin-top: 10px; }
     .ok { background: #e6f7ed; color: #135e2f; }
     .err { background: #fdecec; color: #8a1c1c; }
     .locked { color: #8a1c1c; font-weight: 700; }
     .open { color: #135e2f; font-weight: 700; }
+    .maint-banner { display:none; background:#fef3c7; border:2px solid #d97706; color:#92400e; padding:14px; border-radius:10px; font-weight:700; margin-bottom:14px; }
+
+    @media print {
+      body { background: #fff; margin: 0; padding: 0; }
+      .no-print, .card:not(#resultCard), #msg, .maint-banner { display: none !important; }
+      #resultCard { border: none; box-shadow: none; padding: 0; }
+    }
   </style>
 </head>
 <body>
-  <h2>સંતકૃપા વિદ્યાલય - રાઉન્ડ ટેસ્ટ માર્ક્સ એન્ટ્રી</h2>
+  <h2 class="no-print">સંતકૃપા વિદ્યાલય - રાઉન્ડ ટેસ્ટ પોર્ટલ</h2>
+  <div id="maintBanner" class="maint-banner">⚠️ પોર્ટલ હાલ અપડેટ (Maintenance) માં છે. એન્ટ્રી અને પરિણામ કામચલાઉ બંધ છે.</div>
+
+  <div class="card" id="resultCard">
+    <h3>વિદ્યાર્થી રાઉન્ડ ટેસ્ટ પરિણામ જુઓ</h3>
+    <div class="row no-print">
+      <select id="resRound">
+        <option value="R-1">R-1</option><option value="R-2">R-2</option><option value="R-3">R-3</option>
+        <option value="R-4">R-4</option><option value="R-5">R-5</option><option value="R-6">R-6</option>
+        <option value="R-7">R-7</option><option value="R-8">R-8</option><option value="R-9">R-9</option>
+        <option value="R-10">R-10</option>
+      </select>
+      <input id="resSeatNo" placeholder="Seat No / રોલ નંબર (દા.ત. 1101)" style="width:210px;" />
+      <input id="resDob" placeholder="જન્મ તારીખ (DD/MM/YYYY)" style="width:200px;" />
+      <button id="viewResultBtn" type="button">પરિણામ જુઓ</button>
+      <button id="printResultBtn" type="button" class="btn-ok" style="display:none;">Print / PDF</button>
+    </div>
+    <div id="resultOutput"></div>
+  </div>
 
   <div class="card">
     <h3>1. શિક્ષક લોગિન / પાસવર્ડ રીસેટ</h3>
     <div class="row">
-      <input id="teacherId" placeholder="શિક્ષકનું નામ / ID" />
-      <input id="password" type="password" placeholder="પાસવર્ડ (Default: Skv@9725)" />
+      <input id="teacherId" placeholder="શિક્ષકનું નામ / ID" autocomplete="username" />
+      <input id="password" type="password" placeholder="પાસવર્ડ દાખલ કરો" autocomplete="current-password" />
       <button id="loginBtn" type="button">Login</button>
       <span id="authBadge">🔒 લોગિન બાકી છે</span>
     </div>
     <div class="row">
-      <input id="recoveryPhone" placeholder="રિકવરી નંબર (9725522244)" style="width:220px;" />
-      <button id="resetPwdBtn" type="button" style="background:#475569;">નવો પાસવર્ડ જનરેટ કરો</button>
+      <input id="recoveryPhone" type="password" autocomplete="off" placeholder="રિકવરી નંબર દાખલ કરો" style="width:220px;" />
+      <button id="resetPwdBtn" type="button" class="btn-sec">નવો પાસવર્ડ જનરેટ કરો</button>
     </div>
   </div>
 
   <div class="card">
-    <h3>2. રાઉન્ડ અને વિષય પસંદ કરો</h3>
+    <h3>2. શિક્ષક પોર્ટલ — વિષયવાર ગુણ એન્ટ્રી (Next &amp; Lock)</h3>
     <div class="row">
       <select id="roundSelect"></select>
       <select id="subjectSelect"></select>
@@ -48,36 +81,50 @@
     </div>
     <div id="lockStatus"></div>
 
+    <div class="stepper" id="stepperBox">
+      <div class="stepper-top">
+        <span id="progressText">વિદ્યાર્થી 0 / 0</span>
+        <span id="filledCountText">ભરેલા: 0</span>
+      </div>
+      <div class="student-hero" id="activeStudentTitle">લોગિન કર્યા પછી એન્ટ્રી શરૂ થશે</div>
+      <div id="activeStudentMeta" style="color:#475569; margin-bottom:10px;"></div>
+      <div class="row" style="margin-bottom:0;">
+        <input id="stepMarkInput" class="step-input" placeholder="0-30 / AB" disabled />
+        <button id="prevBtn" type="button" class="btn-sec" disabled>← Previous</button>
+        <button id="nextBtn" type="button" disabled>Next →</button>
+        <button id="submitBtn" type="button" class="btn-ok" disabled>Save &amp; Lock Subject</button>
+      </div>
+    </div>
+
+    <h4 style="margin-top:16px; margin-bottom:6px;">એકસાથે ગુણ સારાંશ (કોઈપણ વિદ્યાર્થી પર ક્લિક કરી એડિટ કરો)</h4>
     <table>
       <thead>
-        <tr>
-          <th>Seat No</th>
-          <th>વિદ્યાર્થીનું નામ</th>
-          <th>ધોરણ</th>
-          <th>ગ્રુપ</th>
-          <th>માર્ક્સ (0-30 અથવા AB)</th>
-        </tr>
+        <tr><th>ક્રમ</th><th>Seat No</th><th>વિદ્યાર્થીનું નામ</th><th>ધોરણ / ગ્રુપ</th><th>માર્ક્સ</th></tr>
       </thead>
-      <tbody id="studentRows"></tbody>
+      <tbody id="summaryRows"></tbody>
     </table>
 
     <div class="row" style="margin-top:14px;">
-      <button id="submitBtn" type="button" disabled>Save &amp; Lock Subject</button>
-      <input id="adminPin" type="password" placeholder="Admin PIN (Unlock માટે)" style="width:190px;" />
-      <button id="unlockBtn" type="button" style="background:#b91c1c;">Unlock Subject</button>
+      <input id="adminPin" type="password" placeholder="Admin PIN" style="width:150px;" />
+      <button id="unlockBtn" type="button" class="btn-warn">Unlock Subject</button>
+      <button id="maintToggleBtn" type="button" class="btn-sec">Maintenance Toggle</button>
     </div>
   </div>
 
   <div id="msg"></div>
 
   <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwJDqeCZ9n2wS9Sjg0BqVe60gxyuB5KL6XJtfc3uX_EY7b57tG-_4ufe1whhbBTHWeN/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz-DM3N2zfW1Gb8-tC8Hzm0OB_XpaU2CrfP2PvdPPZV3tv-07r7kFespKjx1K5NLNw2/exec';
 
     let isAuthenticated = false;
     let currentTeacher = '';
     let allStudents = [];
     let roundSubjects = {};
     let lockedKeys = new Set();
+    let isCurrentLocked = false;
+    let isMaintenance = false;
+    let currentIndex = 0;
+    let marksMap = {};
 
     const el = id => document.getElementById(id);
 
@@ -85,6 +132,15 @@
       const m = el('msg');
       m.textContent = text;
       m.className = 'msg ' + (ok ? 'ok' : 'err');
+    }
+
+    function applyMaintenanceUI(active) {
+      isMaintenance = Boolean(active);
+      el('maintBanner').style.display = isMaintenance ? 'block' : 'none';
+      ['viewResultBtn', 'loginBtn', 'resetPwdBtn', 'loadBtn', 'nextBtn', 'submitBtn', 'unlockBtn'].forEach(id => {
+        if (el(id)) el(id).disabled = isMaintenance;
+      });
+      if (el('stepMarkInput')) el('stepMarkInput').disabled = isMaintenance || isCurrentLocked || !isAuthenticated;
     }
 
     async function postApi(payload) {
@@ -105,27 +161,80 @@
       });
     }
 
-    function renderStudents(existingMarks = {}, isLocked = false) {
-      const tbody = el('studentRows');
+    function isValidMark(val) {
+      if (val === '') return false;
+      if (val.toUpperCase() === 'AB') return true;
+      const n = Number(val);
+      return !isNaN(n) && n >= 0 && n <= 30;
+    }
+
+    function renderStepperAndSummary() {
+      const total = allStudents.length;
+      if (!total) {
+        el('activeStudentTitle').textContent = 'વિદ્યાર્થીઓ મળ્યા નથી.';
+        el('summaryRows').innerHTML = '';
+        return;
+      }
+      if (currentIndex >= total) currentIndex = total - 1;
+      if (currentIndex < 0) currentIndex = 0;
+
+      const st = allStudents[currentIndex];
+      const currentVal = marksMap[st.seatNo] !== undefined ? marksMap[st.seatNo] : '';
+      const filledCount = allStudents.filter(s => String(marksMap[s.seatNo] ?? '').trim() !== '').length;
+
+      el('progressText').textContent = `વિદ્યાર્થી ${currentIndex + 1} / ${total}`;
+      el('filledCountText').textContent = `ભરેલા: ${filledCount} / ${total}`;
+      el('activeStudentTitle').textContent = `${st.name} (Seat No: ${st.seatNo})`;
+      el('activeStudentMeta').textContent = `ધોરણ: ${st.standard} | ગ્રુપ: ${st.group}`;
+
+      const inp = el('stepMarkInput');
+      inp.value = currentVal;
+      inp.disabled = isMaintenance || isCurrentLocked || !isAuthenticated;
+
+      el('prevBtn').disabled = !isAuthenticated || currentIndex === 0;
+      el('nextBtn').disabled = isMaintenance || isCurrentLocked || !isAuthenticated || currentIndex >= total - 1;
+      el('submitBtn').disabled = isMaintenance || isCurrentLocked || !isAuthenticated || filledCount === 0;
+
+      const tbody = el('summaryRows');
       tbody.innerHTML = '';
-      allStudents.forEach(st => {
-        const val = existingMarks[st.seatNo] !== undefined ? existingMarks[st.seatNo] : '';
+      allStudents.forEach((s, idx) => {
+        const v = marksMap[s.seatNo] !== undefined && marksMap[s.seatNo] !== '' ? marksMap[s.seatNo] : '-';
         const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${st.seatNo}</td>
-          <td>${st.name}</td>
-          <td>${st.standard}</td>
-          <td>${st.group}</td>
-          <td><input class="mark-input" data-seat="${st.seatNo}" value="${val}" placeholder="0-30 / AB" ${(isLocked || !isAuthenticated) ? 'disabled' : ''} /></td>
-        `;
+        tr.className = 'clickable-row' + (idx === currentIndex ? ' active-row' : '');
+        tr.innerHTML = `<td>${idx + 1}</td><td>${s.seatNo}</td><td>${s.name}</td><td>${s.standard} - ${s.group}</td><td>${v}</td>`;
+        tr.addEventListener('click', () => {
+          saveCurrentStepValue();
+          currentIndex = idx;
+          renderStepperAndSummary();
+          if (!isMaintenance && !isCurrentLocked && isAuthenticated) el('stepMarkInput').focus();
+        });
         tbody.appendChild(tr);
       });
+    }
+
+    function saveCurrentStepValue() {
+      if (!allStudents.length || isMaintenance || isCurrentLocked || !isAuthenticated) return false;
+      const st = allStudents[currentIndex];
+      const val = el('stepMarkInput').value.trim();
+      if (val !== '' && !isValidMark(val)) {
+        showMsg(`${st.name} માટે 0 થી 30 વચ્ચેના ગુણ અથવા AB લખો.`, false);
+        return false;
+      }
+      if (val === '') delete marksMap[st.seatNo];
+      else marksMap[st.seatNo] = val.toUpperCase();
+      return true;
     }
 
     async function initApp() {
       try {
         const res = await fetch(`${APPS_SCRIPT_URL}?action=getInitData`);
         const data = await res.json();
+        if (data.maintenance) {
+          applyMaintenanceUI(true);
+          showMsg(data.message, false);
+          return;
+        }
+        applyMaintenanceUI(false);
         if (!data.ok) {
           showMsg(data.message || 'ડેટા લોડ કરવામાં ભૂલ.', false);
           return;
@@ -155,76 +264,90 @@
 
       const res = await fetch(`${APPS_SCRIPT_URL}?action=getRoundStatus&round=${encodeURIComponent(round)}&subject=${encodeURIComponent(subject)}`);
       const data = await res.json();
-      const isLocked = Boolean(data.locked);
+      if (data.maintenance) { applyMaintenanceUI(true); showMsg(data.message, false); return; }
 
-      if (isLocked) lockedKeys.add(round + '|' + subject);
+      isCurrentLocked = Boolean(data.locked);
+      if (isCurrentLocked) lockedKeys.add(round + '|' + subject);
       else lockedKeys.delete(round + '|' + subject);
 
-      el('lockStatus').innerHTML = isLocked
+      el('lockStatus').innerHTML = isCurrentLocked
         ? `<span class="locked">🔒 ${round} - ${subject} લોક થઈ ગયેલ છે (${data.lockedInfo?.teacher || ''}). ફરી એન્ટ્રી બંધ છે.</span>`
         : `<span class="open">🔓 ${round} - ${subject} એન્ટ્રી માટે ખુલ્લો છે.</span>`;
 
-      el('submitBtn').disabled = isLocked || !isAuthenticated;
-      renderStudents(data.existingMarks || {}, isLocked);
+      marksMap = {};
+      const existing = data.existingMarks || {};
+      allStudents.forEach(st => {
+        if (existing[st.seatNo] !== undefined && existing[st.seatNo] !== '') marksMap[st.seatNo] = existing[st.seatNo];
+      });
+      currentIndex = 0;
+      renderStepperAndSummary();
     }
 
     async function loginTeacher() {
-      const teacherId = el('teacherId').value.trim();
-      const password = el('password').value;
-      const data = await postApi({ action: 'loginTeacher', teacherId, password });
+      const data = await postApi({ action: 'loginTeacher', teacherId: el('teacherId').value.trim(), password: el('password').value });
+      if (data.maintenance) { applyMaintenanceUI(true); showMsg(data.message, false); return; }
       showMsg(data.message, data.ok);
       if (data.ok) {
         isAuthenticated = true;
-        currentTeacher = teacherId;
-        el('authBadge').textContent = `✅ લોગિન: ${teacherId}`;
+        currentTeacher = el('teacherId').value.trim();
+        el('authBadge').textContent = `✅ લોગિન: ${currentTeacher}`;
         await loadRoundStatus();
+        if (!isCurrentLocked) el('stepMarkInput').focus();
       }
     }
 
     async function resetPassword() {
-      const teacherId = el('teacherId').value.trim();
-      const phone = el('recoveryPhone').value.trim();
-      const data = await postApi({ action: 'resetPasswordWithPhone', teacherId, phone });
+      const data = await postApi({ action: 'resetPasswordWithPhone', teacherId: el('teacherId').value.trim(), phone: el('recoveryPhone').value.trim() });
+      if (data.maintenance) { applyMaintenanceUI(true); showMsg(data.message, false); return; }
       showMsg(data.message, data.ok);
       if (data.ok && data.newPassword) {
-        el('password').type = 'text';
+        el('password').type = 'password';
         el('password').value = data.newPassword;
+        el('recoveryPhone').value = '';
+      }
+    }
+
+    function goPrev() {
+      saveCurrentStepValue();
+      if (currentIndex > 0) currentIndex--;
+      renderStepperAndSummary();
+      if (!isMaintenance && !isCurrentLocked && isAuthenticated) el('stepMarkInput').focus();
+    }
+
+    function goNext() {
+      if (!saveCurrentStepValue()) return;
+      if (currentIndex < allStudents.length - 1) {
+        currentIndex++;
+        renderStepperAndSummary();
+        el('stepMarkInput').focus();
+      } else {
+        renderStepperAndSummary();
+        showMsg('છેલ્લા વિદ્યાર્થી સુધી એન્ટ્રી પૂર્ણ થઈ. હવે Save & Lock Subject દબાવો.', true);
       }
     }
 
     async function saveAndLock() {
-      if (!isAuthenticated) {
-        showMsg('પહેલાં Login કરો.', false);
-        return;
-      }
-      const round = el('roundSelect').value;
-      const subject = el('subjectSelect').value;
-      const entries = {};
-      document.querySelectorAll('.mark-input').forEach(inp => {
-        entries[inp.dataset.seat] = inp.value.trim();
-      });
-
+      if (!isAuthenticated) { showMsg('પહેલાં Login કરો.', false); return; }
+      if (!isCurrentLocked && !saveCurrentStepValue()) return;
       const data = await postApi({
         action: 'saveAndLockSubject',
         teacher: currentTeacher,
-        round,
-        subject,
-        entries
+        round: el('roundSelect').value,
+        subject: el('subjectSelect').value,
+        entries: marksMap
       });
+      if (data.maintenance) { applyMaintenanceUI(true); showMsg(data.message, false); return; }
       showMsg(data.message, data.ok);
       await loadRoundStatus();
       renderSubjects();
     }
 
     async function unlockSubject() {
-      const pin = el('adminPin').value;
-      const round = el('roundSelect').value;
-      const subject = el('subjectSelect').value;
       const data = await postApi({
         action: 'unlockSubject',
-        pin,
-        round,
-        subject,
+        pin: el('adminPin').value,
+        round: el('roundSelect').value,
+        subject: el('subjectSelect').value,
         adminName: currentTeacher || 'Admin'
       });
       showMsg(data.message, data.ok);
@@ -232,6 +355,62 @@
       renderSubjects();
     }
 
+    async function toggleMaintenance() {
+      const pin = el('adminPin').value.trim();
+      if (!pin) { showMsg('Maintenance બદલવા Admin PIN નાખો.', false); return; }
+      const data = await postApi({ action: 'setMaintenanceMode', pin, enabled: !isMaintenance });
+      showMsg(data.message, data.ok);
+      if (data.ok) {
+        applyMaintenanceUI(data.maintenance);
+        if (!data.maintenance) await initApp();
+      }
+    }
+
+    async function viewStudentResult() {
+      const round = el('resRound').value;
+      const seatNo = el('resSeatNo').value.trim();
+      const dob = el('resDob').value.trim();
+      const out = el('resultOutput');
+
+      if (!seatNo || !dob) {
+        out.innerHTML = '<div class="msg err">કૃપા કરીને Seat No અને જન્મ તારીખ (DD/MM/YYYY) બંને દાખલ કરો.</div>';
+        el('printResultBtn').style.display = 'none';
+        return;
+      }
+
+      const url = `${APPS_SCRIPT_URL}?action=getStudentResult&round=${encodeURIComponent(round)}&seatNo=${encodeURIComponent(seatNo)}&dob=${encodeURIComponent(dob)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+
+      if (data.maintenance) { applyMaintenanceUI(true); out.innerHTML = `<div class="msg err">${data.message}</div>`; return; }
+      if (!data.ok) {
+        out.innerHTML = `<div class="msg err">${data.message}</div>`;
+        el('printResultBtn').style.display = 'none';
+        return;
+      }
+
+      const subRows = Object.entries(data.subjects || {}).map(([sub, mark]) => `<tr><td>${sub}</td><td><b>${mark}</b></td></tr>`).join('');
+      out.innerHTML = `
+        <div class="msg ok" style="margin-bottom:10px;">
+          <b>સંતકૃપા વિદ્યાલય</b> — રાઉન્ડ: <b>${data.round}</b> | નામ: <b>${data.student.name}</b> |
+          Seat No: <b>${data.student.seatNo}</b> | ધોરણ: <b>${data.student.standard}</b> (${data.student.group})
+        </div>
+        <table><thead><tr><th>વિષય</th><th>માર્ક્સ</th></tr></thead><tbody>${subRows}</tbody></table>
+        <div class="row" style="margin-top:10px;">
+          <span><b>કુલ માર્ક્સ:</b> ${data.summary.totalMarks || '-'} / ${data.summary.maxMarks || '-'}</span>
+          <span><b>ટકાવારી:</b> ${data.summary.percentage || '-'}</span>
+          <span><b>ગ્રેડ:</b> ${data.summary.grade || '-'}</span>
+          <span><b>સ્થિતિ:</b> ${data.summary.status || '-'}</span>
+        </div>
+      `;
+      el('printResultBtn').style.display = 'inline-block';
+    }
+
+    el('stepMarkInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); goNext(); } });
+    el('prevBtn').addEventListener('click', goPrev);
+    el('nextBtn').addEventListener('click', goNext);
+    el('viewResultBtn').addEventListener('click', viewStudentResult);
+    el('printResultBtn').addEventListener('click', () => window.print());
     el('loginBtn').addEventListener('click', loginTeacher);
     el('resetPwdBtn').addEventListener('click', resetPassword);
     el('roundSelect').addEventListener('change', () => { renderSubjects(); loadRoundStatus(); });
@@ -239,6 +418,7 @@
     el('loadBtn').addEventListener('click', loadRoundStatus);
     el('submitBtn').addEventListener('click', saveAndLock);
     el('unlockBtn').addEventListener('click', unlockSubject);
+    el('maintToggleBtn').addEventListener('click', toggleMaintenance);
 
     initApp();
   </script>
