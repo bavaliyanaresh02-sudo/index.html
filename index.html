@@ -1,1005 +1,246 @@
 <!DOCTYPE html>
 <html lang="gu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>સંતકૃપા વિદ્યાલય - રાઉન્ડ ટેસ્ટ પરિણામ (૨૦૨૬-૨૭)</title>
-    <style>
-        :root {
-            --primary: #1a56db;
-            --primary-dark: #1e40af;
-            --bg: #f3f4f6;
-            --card: #ffffff;
-            --text: #1f2937;
-            --border: #e5e7eb;
-            --success: #059669;
-            --danger: #dc2626;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        html, body {
-            width: 100%;
-            max-width: 100%;
-            overflow-x: hidden;
-            background-color: var(--bg);
-            color: var(--text);
-        }
-
-        body {
-            padding: 12px;
-            display: flex;
-            justify-content: center;
-            min-height: 100vh;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 680px;
-            margin: 0 auto;
-        }
-
-        .header {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            padding: 18px 14px;
-            border-radius: 14px;
-            text-align: center;
-            margin-bottom: 14px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-        }
-
-        .header h1 { font-size: 1.35rem; margin-bottom: 4px; }
-        .header p { font-size: 0.9rem; opacity: 0.92; }
-
-        .tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-
-        .tab-btn {
-            flex: 1;
-            padding: 11px;
-            border: none;
-            border-radius: 10px;
-            background: var(--card);
-            color: var(--text);
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-
-        .tab-btn.active {
-            background: var(--primary);
-            color: white;
-        }
-
-        .sub-tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-
-        .sub-tab-btn {
-            flex: 1;
-            padding: 9px;
-            border: 1.5px solid var(--border);
-            border-radius: 8px;
-            background: #f9fafb;
-            color: var(--text);
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-        }
-
-        .sub-tab-btn.active {
-            background: #eff6ff;
-            border-color: var(--primary);
-            color: var(--primary-dark);
-        }
-
-        .card {
-            background: var(--card);
-            padding: 16px;
-            border-radius: 14px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-        }
-
-        .form-group { margin-bottom: 12px; }
-
-        label {
-            display: block;
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 11px;
-            border: 1.5px solid var(--border);
-            border-radius: 8px;
-            font-size: 1rem;
-            outline: none;
-            background: #fff;
-        }
-
-        input:focus, select:focus { border-color: var(--primary); }
-
-        .row-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .row-3 {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 8px;
-        }
-
-        .btn {
-            width: 100%;
-            padding: 12px;
-            margin-top: 4px;
-            border: none;
-            border-radius: 8px;
-            background: var(--primary);
-            color: white;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .btn-success { background: var(--success); }
-        .btn-secondary { background: #4b5563; }
-
-        .link-btn {
-            background: none;
-            border: none;
-            color: var(--primary);
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: underline;
-            margin-top: 10px;
-        }
-
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-
-        .logout-btn {
-            padding: 6px 12px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            background: #f9fafb;
-            color: var(--danger);
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .msg {
-            display: none;
-            margin-top: 10px;
-            padding: 10px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            text-align: center;
-        }
-
-        .msg-error { background: #fee2e2; color: #991b1b; }
-        .msg-success { background: #d1fae5; color: #065f46; }
-
-        .result-box {
-            display: none;
-            margin-top: 16px;
-            width: 100%;
-        }
-
-        .student-info {
-            background: #eff6ff;
-            border-left: 4px solid var(--primary);
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 12px;
-            font-size: 0.95rem;
-            line-height: 1.55;
-        }
-
-        .table-wrapper {
-            width: 100%;
-            overflow-x: auto;
-            margin: 0 auto;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        table { width: 100%; border-collapse: collapse; }
-        th, td {
-            padding: 9px 10px;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.9rem;
-            text-align: left;
-            white-space: nowrap;
-        }
-        th { background: #f9fafb; font-weight: 600; }
-        th.center, td.center { text-align: center; }
-        .total-row { background: #f3f4f6; font-weight: 700; }
-
-        tr.clickable-row { cursor: pointer; }
-        tr.clickable-row:hover { background: #eff6ff; }
-
-        .badge {
-            display: inline-block;
-            padding: 2px 9px;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 700;
-        }
-        .badge-pass { background: #d1fae5; color: var(--success); }
-        .badge-retry { background: #fef3c7; color: #92400e; }
-
-        .motivation-box {
-            display: none;
-            margin-top: 12px;
-            padding: 12px 14px;
-            border-radius: 10px;
-            font-size: 0.94rem;
-            line-height: 1.5;
-            text-align: center;
-            border: 1px solid transparent;
-        }
-
-        .mot-top { background: #ecfdf5; border-color: #6ee7b7; border-left: 4px solid #059669; color: #065f46; }
-        .mot-good { background: #eff6ff; border-color: #93c5fd; border-left: 4px solid #2563eb; color: #1e40af; }
-        .mot-mid { background: #eef2ff; border-color: #a5b4fc; border-left: 4px solid #4f46e5; color: #3730a3; }
-        .mot-avg { background: #fefce8; border-color: #fde047; border-left: 4px solid #ca8a04; color: #854d0e; }
-        .mot-warn { background: #fff7ed; border-color: #fdba74; border-left: 4px solid #ea580c; color: #9a3412; }
-        .mot-fail { background: #fffbeb; border-color: #fcd34d; border-left: 4px solid #d97706; color: #92400e; }
-
-        .hidden { display: none; }
-
-        @media (max-width: 480px) {
-            body { padding: 8px; }
-            .header h1 { font-size: 1.2rem; }
-            .card { padding: 14px; }
-            .row-2 { grid-template-columns: 1fr; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>સંતકૃપા વિદ્યાલય - રાઉન્ડ ટેસ્ટ માર્ક્સ એન્ટ્રી</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 980px; margin: 20px auto; padding: 0 14px; background: #f7f9fc; }
+    .card { background: #fff; border: 1px solid #d9e2ec; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    input, select, button { padding: 8px 10px; font-size: 14px; border: 1px solid #bcccdc; border-radius: 6px; }
+    button { cursor: pointer; background: #1d4ed8; color: #fff; border: none; }
+    button:disabled { background: #9fb3c8; cursor: not-allowed; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #d9e2ec; padding: 7px 8px; text-align: left; }
+    th { background: #f0f4f8; }
+    .mark-input { width: 90px; }
+    .msg { padding: 10px; border-radius: 6px; font-weight: 600; margin-top: 10px; }
+    .ok { background: #e6f7ed; color: #135e2f; }
+    .err { background: #fdecec; color: #8a1c1c; }
+    .locked { color: #8a1c1c; font-weight: 700; }
+    .open { color: #135e2f; font-weight: 700; }
+  </style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
-        <h1>સંતકૃપા વિદ્યાલય, નખત્રાણા</h1>
-        <p>રાઉન્ડ ટેસ્ટ ઓનલાઇન પરિણામ (૨૦૨૬-૨૭)</p>
+  <h2>સંતકૃપા વિદ્યાલય - રાઉન્ડ ટેસ્ટ માર્ક્સ એન્ટ્રી</h2>
+
+  <div class="card">
+    <h3>1. શિક્ષક લોગિન / પાસવર્ડ રીસેટ</h3>
+    <div class="row">
+      <input id="teacherId" placeholder="શિક્ષકનું નામ / ID" />
+      <input id="password" type="password" placeholder="પાસવર્ડ (Default: Skv@9725)" />
+      <button id="loginBtn" type="button">Login</button>
+      <span id="authBadge">🔒 લોગિન બાકી છે</span>
     </div>
-
-    <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('parent')">પરિણામ જુઓ</button>
-        <button class="tab-btn" onclick="switchTab('teacher')">શિક્ષક એન્ટ્રી</button>
+    <div class="row">
+      <input id="recoveryPhone" placeholder="રિકવરી નંબર (9725522244)" style="width:220px;" />
+      <button id="resetPwdBtn" type="button" style="background:#475569;">નવો પાસવર્ડ જનરેટ કરો</button>
     </div>
+  </div>
 
-    <!-- Parent View -->
-    <div id="parent-section" class="card">
-        <div class="form-group">
-            <label for="roundSelect">રાઉન્ડ પસંદ કરો:</label>
-            <select id="roundSelect">
-                <option value="R-1">R-1 (રાઉન્ડ 1)</option>
-                <option value="R-2">R-2 (રાઉન્ડ 2)</option>
-                <option value="R-3">R-3 (રાઉન્ડ 3)</option>
-                <option value="R-4">R-4 (રાઉન્ડ 4)</option>
-                <option value="R-5">R-5 (રાઉન્ડ 5)</option>
-                <option value="R-6">R-6 (રાઉન્ડ 6)</option>
-                <option value="R-7">R-7 (રાઉન્ડ 7)</option>
-                <option value="R-8">R-8 (રાઉન્ડ 8)</option>
-                <option value="R-9">R-9 (રાઉન્ડ 9)</option>
-                <option value="R-10">R-10 (રાઉન્ડ 10)</option>
-            </select>
-        </div>
-
-        <div class="row-2">
-            <div class="form-group">
-                <label for="seatInput">બેઠક નંબર (Seat No):</label>
-                <input type="number" id="seatInput" placeholder="દા.ત. 1101" inputmode="numeric">
-            </div>
-            <div class="form-group">
-                <label for="dobInput">જન્મ તારીખ (dd/mm/yyyy):</label>
-                <input type="text" id="dobInput" placeholder="dd/mm/yyyy" maxlength="10" inputmode="numeric" oninput="formatDobInput(this)">
-            </div>
-        </div>
-
-        <button class="btn" onclick="findResult()">પરિણામ જુઓ</button>
-        <div id="msgBox" class="msg msg-error"></div>
-
-        <div id="resultBox" class="result-box">
-            <div class="student-info">
-                <div><strong>નામ:</strong> <span id="resName"></span></div>
-                <div><strong>Seat No:</strong> <span id="resSeat"></span> | <strong>ધોરણ:</strong> <span id="resStd"></span> | <strong>ગ્રુપ:</strong> <span id="resGroup"></span></div>
-                <div><strong>જન્મ તારીખ:</strong> <span id="resDob"></span></div>
-            </div>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>વિષય</th>
-                            <th class="center">મેળવેલ ગુણ</th>
-                        </tr>
-                    </thead>
-                    <tbody id="resultRows"></tbody>
-                </table>
-            </div>
-            <div id="motivationBox" class="motivation-box"></div>
-        </div>
+  <div class="card">
+    <h3>2. રાઉન્ડ અને વિષય પસંદ કરો</h3>
+    <div class="row">
+      <select id="roundSelect"></select>
+      <select id="subjectSelect"></select>
+      <button id="loadBtn" type="button">ડેટા / લોક સ્થિતિ તપાસો</button>
     </div>
+    <div id="lockStatus"></div>
 
-    <!-- Teacher Section -->
-    <div id="teacher-section" class="card hidden">
-        <div id="teacherLoginBox">
-            <div class="form-group">
-                <label for="teacherPin">શિક્ષક પાસવર્ડ:</label>
-                <input type="password" id="teacherPin" placeholder="પાસવર્ડ દાખલ કરો">
-            </div>
-            <button class="btn" onclick="verifyTeacher()">લોગિન કરો</button>
-            <div id="loginMsg" class="msg msg-error"></div>
-            <div style="text-align: center;">
-                <button type="button" class="link-btn" onclick="showResetBox()">પાસવર્ડ ભૂલી ગયા? (નવો બદલો)</button>
-            </div>
-        </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Seat No</th>
+          <th>વિદ્યાર્થીનું નામ</th>
+          <th>ધોરણ</th>
+          <th>ગ્રુપ</th>
+          <th>માર્ક્સ (0-30 અથવા AB)</th>
+        </tr>
+      </thead>
+      <tbody id="studentRows"></tbody>
+    </table>
 
-        <div id="resetPasswordBox" class="hidden">
-            <h3 style="margin-bottom: 12px; font-size: 1.05rem;">નવો પાસવર્ડ સેટ કરો</h3>
-            <div class="form-group">
-                <label for="recoveryPhone">રજીસ્ટર્ડ મોબાઈલ નંબર:</label>
-                <input type="tel" id="recoveryPhone" placeholder="10 અંકનો મોબાઈલ નંબર" inputmode="numeric">
-            </div>
-            <div class="form-group">
-                <label for="newTeacherPin">નવો પાસવર્ડ:</label>
-                <input type="password" id="newTeacherPin" placeholder="નવો પાસવર્ડ લખો">
-            </div>
-            <div class="form-group">
-                <label for="confirmTeacherPin">નવો પાસવર્ડ ફરીથી લખો:</label>
-                <input type="password" id="confirmTeacherPin" placeholder="પાસવર્ડ કન્ફર્મ કરો">
-            </div>
-            <button class="btn btn-success" onclick="resetTeacherPassword()">પાસવર્ડ બદલો</button>
-            <div id="resetMsg" class="msg"></div>
-            <div style="text-align: center;">
-                <button type="button" class="link-btn" onclick="showLoginBox()">પાછા લોગિન પર જાઓ</button>
-            </div>
-        </div>
-
-        <div id="teacherPanel" class="hidden">
-            <div class="top-bar">
-                <h3 style="font-size: 1.05rem;">શિક્ષક ડેશબોર્ડ</h3>
-                <button type="button" class="logout-btn" onclick="logoutTeacher()">લોગઆઉટ</button>
-            </div>
-
-            <div class="sub-tabs">
-                <button type="button" class="sub-tab-btn active" id="subTabEntry" onclick="switchTeacherSubTab('entry')">ગુણ એન્ટ્રી</button>
-                <button type="button" class="sub-tab-btn" id="subTabList" onclick="switchTeacherSubTab('list')">પરિણામ જુઓ (યાદી)</button>
-            </div>
-
-            <!-- Sub-tab 1: Marks Entry -->
-            <div id="teacherEntryForm">
-                <div class="row-2">
-                    <div class="form-group">
-                        <label for="entRound">રાઉન્ડ:</label>
-                        <select id="entRound">
-                            <option value="R-1">R-1</option>
-                            <option value="R-2">R-2</option>
-                            <option value="R-3">R-3</option>
-                            <option value="R-4">R-4</option>
-                            <option value="R-5">R-5</option>
-                            <option value="R-6">R-6</option>
-                            <option value="R-7">R-7</option>
-                            <option value="R-8">R-8</option>
-                            <option value="R-9">R-9</option>
-                            <option value="R-10">R-10</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="entStdFilter">ધોરણ (Standard):</label>
-                        <select id="entStdFilter" onchange="populateSeatDropdown()">
-                            <option value="">બધા ધોરણ</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="entSeatSelect">Seat No અને વિદ્યાર્થી પસંદ કરો:</label>
-                    <select id="entSeatSelect" onchange="onSeatSelected()"></select>
-                </div>
-
-                <div class="row-2">
-                    <div class="form-group">
-                        <label for="entName">વિદ્યાર્થીનું નામ</label>
-                        <input type="text" id="entName" readonly>
-                    </div>
-                    <div class="form-group">
-                        <label for="entGroup">ગ્રુપ</label>
-                        <input type="text" id="entGroup" readonly>
-                    </div>
-                </div>
-
-                <div class="row-2">
-                    <div class="form-group">
-                        <label for="entMB">Maths / Bio (અથવા AB)</label>
-                        <input type="text" id="entMB" placeholder="ગુણ અથવા AB">
-                    </div>
-                    <div class="form-group">
-                        <label for="entChem">Chemistry (અથવા AB)</label>
-                        <input type="text" id="entChem" placeholder="ગુણ અથવા AB">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="entPhy">Physics (અથવા AB)</label>
-                    <input type="text" id="entPhy" placeholder="ગુણ અથવા AB">
-                </div>
-
-                <div class="row-3">
-                    <button type="button" class="btn btn-secondary" onclick="stepStudent(-1)">Prev</button>
-                    <button type="button" class="btn btn-success" onclick="saveAndNext()">Save &amp; Next</button>
-                    <button type="button" class="btn" onclick="stepStudent(1)">Next</button>
-                </div>
-                <div id="saveMsg" class="msg"></div>
-            </div>
-
-            <!-- Sub-tab 2: Teacher Direct Result List (No Roll / No DOB) -->
-            <div id="teacherResultList" class="hidden">
-                <div class="row-2">
-                    <div class="form-group">
-                        <label for="listRoundSelect">રાઉન્ડ:</label>
-                        <select id="listRoundSelect">
-                            <option value="R-1">R-1</option>
-                            <option value="R-2">R-2</option>
-                            <option value="R-3">R-3</option>
-                            <option value="R-4">R-4</option>
-                            <option value="R-5">R-5</option>
-                            <option value="R-6">R-6</option>
-                            <option value="R-7">R-7</option>
-                            <option value="R-8">R-8</option>
-                            <option value="R-9">R-9</option>
-                            <option value="R-10">R-10</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="listStdSelect">ધોરણ:</label>
-                        <select id="listStdSelect">
-                            <option value="">બધા ધોરણ</option>
-                        </select>
-                    </div>
-                </div>
-
-                <button type="button" class="btn" onclick="loadTeacherResults()">પરિણામ યાદી લોડ કરો</button>
-                <div id="listMsg" class="msg msg-error"></div>
-
-                <div id="listSearchGroup" class="form-group hidden" style="margin-top: 12px;">
-                    <label for="listSearchInput">નામ અથવા Seat No થી તરત ફિલ્ટર કરો:</label>
-                    <input type="text" id="listSearchInput" placeholder="દા.ત. 1101 અથવા આદિત્યસિંહ" oninput="renderTeacherResultsTable()">
-                </div>
-
-                <div id="listWrapper" class="table-wrapper hidden" style="margin-top: 10px;">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Seat</th>
-                                <th>નામ</th>
-                                <th class="center">Group</th>
-                                <th class="center">M/B</th>
-                                <th class="center">Chem</th>
-                                <th class="center">Phy</th>
-                                <th class="center">Total</th>
-                                <th class="center">%</th>
-                                <th class="center">Status</th>
-                            </tr>
-                        </thead>
-                        <tbody id="listRows"></tbody>
-                    </table>
-                </div>
-
-                <div id="teacherDetailBox" class="result-box">
-                    <div class="student-info">
-                        <div><strong>નામ:</strong> <span id="tdName"></span></div>
-                        <div><strong>Seat No:</strong> <span id="tdSeat"></span> | <strong>ધોરણ:</strong> <span id="tdStd"></span> | <strong>ગ્રુપ:</strong> <span id="tdGroup"></span></div>
-                    </div>
-                    <div id="tdMotivation" class="motivation-box"></div>
-                </div>
-            </div>
-        </div>
+    <div class="row" style="margin-top:14px;">
+      <button id="submitBtn" type="button" disabled>Save &amp; Lock Subject</button>
+      <input id="adminPin" type="password" placeholder="Admin PIN (Unlock માટે)" style="width:190px;" />
+      <button id="unlockBtn" type="button" style="background:#b91c1c;">Unlock Subject</button>
     </div>
-</div>
+  </div>
 
-<script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwfjwH-slm6psjWOXcIT7w-osK9r7xZpVMKTv5j0_FTr_ggs4idao_T3bcJzpFYtV4r/exec";
-    const DEFAULT_PIN = "Skv@9725";
-    const RECOVERY_PHONE = "9725522244";
+  <div id="msg"></div>
 
-    let masterCache = [];
-    let filteredStudents = [];
-    let lastListData = [];
-    let visibleListData = [];
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwJDqeCZ9n2wS9Sjg0BqVe60gxyuB5KL6XJtfc3uX_EY7b57tG-_4ufe1whhbBTHWeN/exec';
 
-    function getPin() {
-        return localStorage.getItem("skv_teacher_pin") || DEFAULT_PIN;
+    let isAuthenticated = false;
+    let currentTeacher = '';
+    let allStudents = [];
+    let roundSubjects = {};
+    let lockedKeys = new Set();
+
+    const el = id => document.getElementById(id);
+
+    function showMsg(text, ok) {
+      const m = el('msg');
+      m.textContent = text;
+      m.className = 'msg ' + (ok ? 'ok' : 'err');
     }
 
-    function formatDobInput(el) {
-        const digits = el.value.replace(/\D/g, "").slice(0, 8);
-        let out = digits;
-        if (digits.length > 4) {
-            out = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
-        } else if (digits.length > 2) {
-            out = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+    async function postApi(payload) {
+      const res = await fetch(APPS_SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
+      return res.json();
+    }
+
+    function renderSubjects() {
+      const round = el('roundSelect').value;
+      const list = roundSubjects[round] || [];
+      el('subjectSelect').innerHTML = '';
+      list.forEach(sub => {
+        const key = round + '|' + sub;
+        const opt = document.createElement('option');
+        opt.value = sub;
+        opt.textContent = lockedKeys.has(key) ? `${sub} (Locked)` : sub;
+        el('subjectSelect').appendChild(opt);
+      });
+    }
+
+    function renderStudents(existingMarks = {}, isLocked = false) {
+      const tbody = el('studentRows');
+      tbody.innerHTML = '';
+      allStudents.forEach(st => {
+        const val = existingMarks[st.seatNo] !== undefined ? existingMarks[st.seatNo] : '';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${st.seatNo}</td>
+          <td>${st.name}</td>
+          <td>${st.standard}</td>
+          <td>${st.group}</td>
+          <td><input class="mark-input" data-seat="${st.seatNo}" value="${val}" placeholder="0-30 / AB" ${(isLocked || !isAuthenticated) ? 'disabled' : ''} /></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function initApp() {
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=getInitData`);
+        const data = await res.json();
+        if (!data.ok) {
+          showMsg(data.message || 'ડેટા લોડ કરવામાં ભૂલ.', false);
+          return;
         }
-        el.value = out;
+        allStudents = data.students || [];
+        roundSubjects = data.roundSubjects || {};
+        lockedKeys = new Set(data.lockedKeys || []);
+
+        el('roundSelect').innerHTML = '';
+        Object.keys(roundSubjects).forEach(r => {
+          const opt = document.createElement('option');
+          opt.value = r;
+          opt.textContent = r;
+          el('roundSelect').appendChild(opt);
+        });
+        renderSubjects();
+        await loadRoundStatus();
+      } catch (err) {
+        showMsg('કનેક્શન ભૂલ: Apps Script Deployment access (Anyone) તપાસો.', false);
+      }
     }
 
-    function normalizeDob(raw) {
-        const cleaned = String(raw || "").trim().replace(/-/g, "/");
-        const parts = cleaned.split("/").map(p => p.trim()).filter(Boolean);
-        if (parts.length !== 3) return cleaned;
-        let d, m, y;
-        if (parts[0].length === 4) {
-            y = parts[0];
-            m = parts[1].padStart(2, "0");
-            d = parts[2].padStart(2, "0");
-        } else {
-            d = parts[0].padStart(2, "0");
-            m = parts[1].padStart(2, "0");
-            y = parts[2];
-        }
-        return `${d}/${m}/${y}`;
+    async function loadRoundStatus() {
+      const round = el('roundSelect').value;
+      const subject = el('subjectSelect').value;
+      if (!round || !subject) return;
+
+      const res = await fetch(`${APPS_SCRIPT_URL}?action=getRoundStatus&round=${encodeURIComponent(round)}&subject=${encodeURIComponent(subject)}`);
+      const data = await res.json();
+      const isLocked = Boolean(data.locked);
+
+      if (isLocked) lockedKeys.add(round + '|' + subject);
+      else lockedKeys.delete(round + '|' + subject);
+
+      el('lockStatus').innerHTML = isLocked
+        ? `<span class="locked">🔒 ${round} - ${subject} લોક થઈ ગયેલ છે (${data.lockedInfo?.teacher || ''}). ફરી એન્ટ્રી બંધ છે.</span>`
+        : `<span class="open">🔓 ${round} - ${subject} એન્ટ્રી માટે ખુલ્લો છે.</span>`;
+
+      el('submitBtn').disabled = isLocked || !isAuthenticated;
+      renderStudents(data.existingMarks || {}, isLocked);
     }
 
-    function numOrZero(val) {
-        const n = Number(String(val ?? "").trim());
-        return Number.isFinite(n) ? n : 0;
+    async function loginTeacher() {
+      const teacherId = el('teacherId').value.trim();
+      const password = el('password').value;
+      const data = await postApi({ action: 'loginTeacher', teacherId, password });
+      showMsg(data.message, data.ok);
+      if (data.ok) {
+        isAuthenticated = true;
+        currentTeacher = teacherId;
+        el('authBadge').textContent = `✅ લોગિન: ${teacherId}`;
+        await loadRoundStatus();
+      }
     }
 
-    function getStudentPercent(s) {
-        const pctRaw = parseFloat(String(s.Percentage || "").replace("%", ""));
-        if (Number.isFinite(pctRaw)) return pctRaw;
-        const maxDisplay = Number(s.Max_Marks || 90);
-        const totalDisplay = Number(s.Total_Marks || 0);
-        return maxDisplay > 0 ? (totalDisplay / maxDisplay) * 100 : 0;
+    async function resetPassword() {
+      const teacherId = el('teacherId').value.trim();
+      const phone = el('recoveryPhone').value.trim();
+      const data = await postApi({ action: 'resetPasswordWithPhone', teacherId, phone });
+      showMsg(data.message, data.ok);
+      if (data.ok && data.newPassword) {
+        el('password').type = 'text';
+        el('password').value = data.newPassword;
+      }
     }
 
-    function formatStatusBadge(statusRaw, gradeRaw, pct) {
-        const raw = String(statusRaw || "").trim();
-        const isFail = pct < 33 || raw.toLowerCase() === "fail" || String(gradeRaw || "").trim().toUpperCase() === "F";
-        if (isFail) {
-            return { text: "પ્રયાસ ચાલુ", cls: "badge badge-retry", isFail: true };
-        }
-        return { text: raw || "Pass", cls: "badge badge-pass", isFail: false };
+    async function saveAndLock() {
+      if (!isAuthenticated) {
+        showMsg('પહેલાં Login કરો.', false);
+        return;
+      }
+      const round = el('roundSelect').value;
+      const subject = el('subjectSelect').value;
+      const entries = {};
+      document.querySelectorAll('.mark-input').forEach(inp => {
+        entries[inp.dataset.seat] = inp.value.trim();
+      });
+
+      const data = await postApi({
+        action: 'saveAndLockSubject',
+        teacher: currentTeacher,
+        round,
+        subject,
+        entries
+      });
+      showMsg(data.message, data.ok);
+      await loadRoundStatus();
+      renderSubjects();
     }
 
-    function getMotivationByPercent(pct, isFail) {
-        if (isFail || pct < 33) {
-            return {
-                cls: "mot-fail",
-                text: "નિરાશ ન થાઓ — આ માત્ર એક પગથિયું છે. આગળના રાઉન્ડમાં વધુ મહેનત કરો, તમે ચોક્કસ સફળ થશો!"
-            };
-        }
-        if (pct >= 90) {
-            return {
-                cls: "mot-top",
-                text: "અદભૂત સિદ્ધિ! તમારી મહેનત અને શિસ્ત રંગ લાવી છે. આ જ ગતિ જાળવી રાખો અને ટોપ પર રહો!"
-            };
-        }
-        if (pct >= 75) {
-            return {
-                cls: "mot-good",
-                text: "ખૂબ ઉત્તમ પ્રગતિ! તમારો આત્મવિશ્વાસ અને મહેનત સ્પષ્ટ દેખાય છે; થોડા વધુ પ્રયાસથી તમે ટોપ સ્કોરની એકદમ નજીક છો."
-            };
-        }
-        if (pct >= 60) {
-            return {
-                cls: "mot-mid",
-                text: "સારો પ્રયાસ! પાયાના મુદ્દાઓ વધુ મજબૂત કરો અને લક્ષ્યને હજુ ઊંચું રાખો."
-            };
-        }
-        if (pct >= 45) {
-            return {
-                cls: "mot-avg",
-                text: "ઠીક છે, પણ તમારી ક્ષમતા આનાથી વધુ છે. રોજનું વાંચન અને પ્રેક્ટિસ વધારો."
-            };
-        }
-        return {
-            cls: "mot-warn",
-            text: "હજુ થોડું જોર લગાવવાની જરૂર છે — નબળા મુદ્દાઓનું નિયમિત રિવિઝન કરો અને આગામી રાઉન્ડમાં ચોક્કસ સારો સુધારો લાવો."
-        };
+    async function unlockSubject() {
+      const pin = el('adminPin').value;
+      const round = el('roundSelect').value;
+      const subject = el('subjectSelect').value;
+      const data = await postApi({
+        action: 'unlockSubject',
+        pin,
+        round,
+        subject,
+        adminName: currentTeacher || 'Admin'
+      });
+      showMsg(data.message, data.ok);
+      await loadRoundStatus();
+      renderSubjects();
     }
 
-    function switchTab(tab) {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        if (tab === "parent") {
-            document.querySelectorAll(".tab-btn")[0].classList.add("active");
-            document.getElementById("parent-section").classList.remove("hidden");
-            document.getElementById("teacher-section").classList.add("hidden");
-        } else {
-            document.querySelectorAll(".tab-btn")[1].classList.add("active");
-            document.getElementById("parent-section").classList.add("hidden");
-            document.getElementById("teacher-section").classList.remove("hidden");
-        }
-    }
+    el('loginBtn').addEventListener('click', loginTeacher);
+    el('resetPwdBtn').addEventListener('click', resetPassword);
+    el('roundSelect').addEventListener('change', () => { renderSubjects(); loadRoundStatus(); });
+    el('subjectSelect').addEventListener('change', loadRoundStatus);
+    el('loadBtn').addEventListener('click', loadRoundStatus);
+    el('submitBtn').addEventListener('click', saveAndLock);
+    el('unlockBtn').addEventListener('click', unlockSubject);
 
-    function switchTeacherSubTab(sub) {
-        document.getElementById("subTabEntry").classList.toggle("active", sub === "entry");
-        document.getElementById("subTabList").classList.toggle("active", sub === "list");
-        document.getElementById("teacherEntryForm").classList.toggle("hidden", sub !== "entry");
-        document.getElementById("teacherResultList").classList.toggle("hidden", sub !== "list");
-    }
-
-    function showResetBox() {
-        document.getElementById("teacherLoginBox").classList.add("hidden");
-        document.getElementById("teacherPanel").classList.add("hidden");
-        document.getElementById("resetPasswordBox").classList.remove("hidden");
-        document.getElementById("resetMsg").style.display = "none";
-    }
-
-    function showLoginBox() {
-        document.getElementById("resetPasswordBox").classList.add("hidden");
-        document.getElementById("teacherPanel").classList.add("hidden");
-        document.getElementById("teacherLoginBox").classList.remove("hidden");
-        document.getElementById("loginMsg").style.display = "none";
-    }
-
-    function logoutTeacher() {
-        document.getElementById("teacherPin").value = "";
-        showLoginBox();
-    }
-
-    function verifyTeacher() {
-        const pin = document.getElementById("teacherPin").value.trim();
-        const msg = document.getElementById("loginMsg");
-        if (pin === getPin()) {
-            msg.style.display = "none";
-            document.getElementById("teacherLoginBox").classList.add("hidden");
-            document.getElementById("teacherPanel").classList.remove("hidden");
-            switchTeacherSubTab("entry");
-            loadMasterAndDropdowns();
-        } else {
-            msg.textContent = "ખોટો પાસવર્ડ! ફરી પ્રયાસ કરો.";
-            msg.style.display = "block";
-        }
-    }
-
-    function resetTeacherPassword() {
-        const phone = document.getElementById("recoveryPhone").value.replace(/\D/g, "");
-        const newPin = document.getElementById("newTeacherPin").value.trim();
-        const confirmPin = document.getElementById("confirmTeacherPin").value.trim();
-        const msg = document.getElementById("resetMsg");
-
-        if (phone !== RECOVERY_PHONE) {
-            msg.className = "msg msg-error";
-            msg.textContent = "મોબાઈલ નંબર મેળ ખાતો નથી.";
-            msg.style.display = "block";
-            return;
-        }
-        if (newPin.length < 4 || newPin !== confirmPin) {
-            msg.className = "msg msg-error";
-            msg.textContent = "ઓછામાં ઓછા 4 અક્ષરનો સરખો પાસવર્ડ લખો.";
-            msg.style.display = "block";
-            return;
-        }
-        localStorage.setItem("skv_teacher_pin", newPin);
-        msg.className = "msg msg-success";
-        msg.textContent = "નવો પાસવર્ડ સેટ થઈ ગયો!";
-        msg.style.display = "block";
-        setTimeout(showLoginBox, 1000);
-    }
-
-    async function loadMasterAndDropdowns() {
-        if (masterCache.length === 0) {
-            try {
-                const res = await fetch(`${GOOGLE_SCRIPT_URL}?mode=master`, { cache: "no-store" });
-                const data = await res.json();
-                if (data.ok && Array.isArray(data.master)) masterCache = data.master;
-            } catch (e) { console.error(e); }
-        }
-
-        const standards = [...new Set(masterCache.map(s => String(s.Standard || "").trim()).filter(Boolean))];
-        const opts = `<option value="">બધા ધોરણ</option>` + standards.map(st => `<option value="${st}">ધોરણ ${st}</option>`).join("");
-        document.getElementById("entStdFilter").innerHTML = opts;
-        document.getElementById("listStdSelect").innerHTML = opts;
-        populateSeatDropdown();
-    }
-
-    function populateSeatDropdown() {
-        const std = document.getElementById("entStdFilter").value;
-        filteredStudents = std
-            ? masterCache.filter(s => String(s.Standard || "").trim() === std)
-            : masterCache.slice();
-
-        const seatSelect = document.getElementById("entSeatSelect");
-        if (filteredStudents.length === 0) {
-            seatSelect.innerHTML = `<option value="">કોઈ વિદ્યાર્થી નથી</option>`;
-            return;
-        }
-
-        seatSelect.innerHTML = filteredStudents
-            .map((s, idx) => `<option value="${idx}">${s.Seat_No} - ${s.Student_Name} (${s.Group || ""})</option>`)
-            .join("");
-
-        seatSelect.value = "0";
-        onSeatSelected();
-    }
-
-    function onSeatSelected() {
-        const idx = Number(document.getElementById("entSeatSelect").value);
-        const s = filteredStudents[idx];
-        if (!s) return;
-
-        document.getElementById("entName").value = s.Student_Name || "";
-        document.getElementById("entGroup").value = s.Group || "";
-        document.getElementById("entMB").value = "";
-        document.getElementById("entChem").value = "";
-        document.getElementById("entPhy").value = "";
-    }
-
-    function stepStudent(delta) {
-        const sel = document.getElementById("entSeatSelect");
-        const nextIdx = Number(sel.value) + delta;
-        if (nextIdx >= 0 && nextIdx < filteredStudents.length) {
-            sel.value = String(nextIdx);
-            onSeatSelected();
-        }
-    }
-
-    async function saveAndNext() {
-        const idx = Number(document.getElementById("entSeatSelect").value);
-        const s = filteredStudents[idx];
-        const msg = document.getElementById("saveMsg");
-        if (!s) return;
-
-        const round = document.getElementById("entRound").value;
-        const payload = {
-            round,
-            Seat_No: String(s.Seat_No).trim(),
-            Student_Name: s.Student_Name || "",
-            Standard: s.Standard || "",
-            Group: s.Group || "",
-            Maths_or_Bio: document.getElementById("entMB").value.trim(),
-            Chemistry: document.getElementById("entChem").value.trim(),
-            Physics: document.getElementById("entPhy").value.trim()
-        };
-
-        msg.className = "msg msg-success";
-        msg.textContent = `Seat No ${payload.Seat_No} સેવ થઈ રહ્યું છે...`;
-        msg.style.display = "block";
-
-        try {
-            await fetch(GOOGLE_SCRIPT_URL, {
-                method: "POST",
-                mode: "no-cors",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify(payload)
-            });
-
-            msg.className = "msg msg-success";
-            msg.textContent = `Seat No ${payload.Seat_No} સેવ થયું! આગળના વિદ્યાર્થી પર જઈ રહ્યા છીએ...`;
-
-            if (idx + 1 < filteredStudents.length) {
-                document.getElementById("entSeatSelect").value = String(idx + 1);
-                onSeatSelected();
-            } else {
-                msg.textContent = "આ યાદીના બધા વિદ્યાર્થીઓની એન્ટ્રી પૂર્ણ થઈ!";
-            }
-        } catch (err) {
-            msg.className = "msg msg-error";
-            msg.textContent = "સેવ કરવામાં ભૂલ આવી.";
-        }
-    }
-
-    async function loadTeacherResults() {
-        const round = document.getElementById("listRoundSelect").value;
-        const std = document.getElementById("listStdSelect").value;
-        const msg = document.getElementById("listMsg");
-        const searchGroup = document.getElementById("listSearchGroup");
-        const wrapper = document.getElementById("listWrapper");
-        const detail = document.getElementById("teacherDetailBox");
-
-        msg.style.display = "none";
-        searchGroup.classList.add("hidden");
-        wrapper.classList.add("hidden");
-        detail.style.display = "none";
-        document.getElementById("listSearchInput").value = "";
-
-        try {
-            const res = await fetch(`${GOOGLE_SCRIPT_URL}?round=${encodeURIComponent(round)}`, { cache: "no-store" });
-            const data = await res.json();
-            if (!data.ok || !Array.isArray(data.students)) {
-                msg.textContent = "ડેટા લોડ થઈ શક્યો નથી.";
-                msg.style.display = "block";
-                return;
-            }
-
-            lastListData = std
-                ? data.students.filter(s => String(s.Standard || "").trim() === std)
-                : data.students;
-
-            if (lastListData.length === 0) {
-                msg.textContent = `${round} માં કોઈ પરિણામ મળ્યું નથી.`;
-                msg.style.display = "block";
-                return;
-            }
-
-            searchGroup.classList.remove("hidden");
-            renderTeacherResultsTable();
-        } catch (err) {
-            msg.textContent = "પરિણામ યાદી લોડ કરવામાં ભૂલ આવી.";
-            msg.style.display = "block";
-        }
-    }
-
-    function renderTeacherResultsTable() {
-        const query = String(document.getElementById("listSearchInput").value || "").trim().toLowerCase();
-        const msg = document.getElementById("listMsg");
-        const wrapper = document.getElementById("listWrapper");
-
-        visibleListData = query
-            ? lastListData.filter(s =>
-                String(s.Seat_No || "").toLowerCase().includes(query) ||
-                String(s.Student_Name || "").toLowerCase().includes(query)
-            )
-            : lastListData.slice();
-
-        if (visibleListData.length === 0) {
-            wrapper.classList.add("hidden");
-            msg.textContent = "શોધેલા નામ અથવા Seat No મુજબ કોઈ વિદ્યાર્થી મળ્યો નથી.";
-            msg.style.display = "block";
-            return;
-        }
-
-        msg.style.display = "none";
-        document.getElementById("listRows").innerHTML = visibleListData.map((s, idx) => {
-            const pct = getStudentPercent(s);
-            const badge = formatStatusBadge(s.Status, s.Grade, pct);
-            return `
-                <tr class="clickable-row" onclick="showTeacherStudentDetail(${idx})">
-                    <td>${s.Seat_No || ""}</td>
-                    <td>${s.Student_Name || ""}</td>
-                    <td class="center">${s.Group || ""}</td>
-                    <td class="center">${s.Maths_or_Bio || "-"}</td>
-                    <td class="center">${s.Chemistry || "-"}</td>
-                    <td class="center">${s.Physics || "-"}</td>
-                    <td class="center"><strong>${s.Total_Marks || 0}</strong></td>
-                    <td class="center">${s.Percentage || "-"}</td>
-                    <td class="center"><span class="${badge.cls}">${badge.text}</span></td>
-                </tr>
-            `;
-        }).join("");
-
-        wrapper.classList.remove("hidden");
-    }
-
-    function showTeacherStudentDetail(idx) {
-        const s = visibleListData[idx];
-        if (!s) return;
-
-        const pct = getStudentPercent(s);
-        const badge = formatStatusBadge(s.Status, s.Grade, pct);
-        const mot = getMotivationByPercent(pct, badge.isFail);
-
-        document.getElementById("tdName").textContent = s.Student_Name || "";
-        document.getElementById("tdSeat").textContent = s.Seat_No || "";
-        document.getElementById("tdStd").textContent = s.Standard || "";
-        document.getElementById("tdGroup").textContent = s.Group || "";
-
-        const motBox = document.getElementById("tdMotivation");
-        motBox.className = `motivation-box ${mot.cls}`;
-        motBox.textContent = mot.text;
-        motBox.style.display = "block";
-
-        document.getElementById("teacherDetailBox").style.display = "block";
-    }
-
-    async function findResult() {
-        const round = document.getElementById("roundSelect").value;
-        const seatNo = document.getElementById("seatInput").value.trim();
-        const dobRaw = document.getElementById("dobInput").value.trim();
-        const msg = document.getElementById("msgBox");
-        const box = document.getElementById("resultBox");
-        const motBox = document.getElementById("motivationBox");
-
-        if (!seatNo || !dobRaw) {
-            msg.textContent = "કૃપા કરીને બેઠક નંબર (Seat No) અને જન્મ તારીખ (dd/mm/yyyy) બંને દાખલ કરો.";
-            msg.style.display = "block";
-            box.style.display = "none";
-            return;
-        }
-
-        msg.style.display = "none";
-        box.style.display = "none";
-        motBox.style.display = "none";
-
-        try {
-            const url = `${GOOGLE_SCRIPT_URL}?round=${encodeURIComponent(round)}&seatNo=${encodeURIComponent(seatNo)}`;
-            const res = await fetch(url, { cache: "no-store" });
-            const data = await res.json();
-
-            if (!data.ok || !Array.isArray(data.students) || data.students.length === 0) {
-                msg.textContent = `${round} માં Seat No ${seatNo} નું પરિણામ મળ્યું નથી.`;
-                msg.style.display = "block";
-                return;
-            }
-
-            const s = data.students[0];
-            const sheetDob = normalizeDob(s.DOB);
-            const enteredDob = normalizeDob(dobRaw);
-
-            if (!sheetDob || sheetDob !== enteredDob) {
-                msg.textContent = "Seat No અથવા જન્મ તારીખ (dd/mm/yyyy) મેળ ખાતી નથી.";
-                msg.style.display = "block";
-                return;
-            }
-
-            document.getElementById("resName").textContent = s.Student_Name || "";
-            document.getElementById("resSeat").textContent = s.Seat_No || "";
-            document.getElementById("resStd").textContent = s.Standard || "";
-            document.getElementById("resGroup").textContent = s.Group || "";
-            document.getElementById("resDob").textContent = sheetDob;
-
-            const group = String(s.Group || "").toUpperCase();
-            const mbLabel = group === "B" ? "જીવવિજ્ઞાન (Biology)" : "ગણિત (Maths)";
-
-            const rows = [];
-            let calcTotal = 0;
-
-            if ("Maths_or_Bio" in s) {
-                const v = s.Maths_or_Bio || "-";
-                rows.push([mbLabel, v]);
-                calcTotal += numOrZero(v);
-            }
-            if ("Chemistry" in s) {
-                const v = s.Chemistry || "-";
-                rows.push(["રસાયણ વિજ્ઞાન (Chemistry)", v]);
-                calcTotal += numOrZero(v);
-            }
-            if ("Physics" in s) {
-                const v = s.Physics || "-";
-                rows.push(["ભૌતિક વિજ્ઞાન (Physics)", v]);
-                calcTotal += numOrZero(v);
-            }
-
-            const totalDisplay = s.Total_Marks ? s.Total_Marks : calcTotal;
-            const maxDisplay = s.Max_Marks || (rows.length * 30);
-            const pctRaw = parseFloat(String(s.Percentage || "").replace("%", ""));
-            const pct = Number.isFinite(pctRaw) ? pctRaw : (Number(maxDisplay) > 0 ? (Number(totalDisplay) / Number(maxDisplay)) * 100 : 0);
-
-            const badge = formatStatusBadge(s.Status, s.Grade, pct);
-
-            let html = rows.map(([sub, val]) => `<tr><td>${sub}</td><td class="center">${val}</td></tr>`).join("");
-            html += `<tr class="total-row"><td>કુલ ગુણ</td><td class="center">${totalDisplay} / ${maxDisplay}</td></tr>`;
-            html += `<tr class="total-row"><td>ટકાવારી / ગ્રેડ</td><td class="center">${s.Percentage || pct.toFixed(1) + "%"} (${s.Grade || "-"})</td></tr>`;
-            html += `<tr><td><strong>પરિણામ</strong></td><td class="center"><span class="${badge.cls}">${badge.text}</span></td></tr>`;
-
-            document.getElementById("resultRows").innerHTML = html;
-            box.style.display = "block";
-
-            const mot = getMotivationByPercent(pct, badge.isFail);
-            motBox.className = `motivation-box ${mot.cls}`;
-            motBox.textContent = mot.text;
-            motBox.style.display = "block";
-        } catch (err) {
-            msg.textContent = "ડેટા લોડ કરવામાં ભૂલ આવી. કૃપા કરીને થોડી વાર પછી ફરી પ્રયાસ કરો.";
-            msg.style.display = "block";
-        }
-    }
-</script>
+    initApp();
+  </script>
 </body>
 </html>
