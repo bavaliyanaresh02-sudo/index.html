@@ -285,7 +285,7 @@
 </div>
 
 <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxtPG35U0zBvGNKXc3VoF5pjP1ntqDhcs4VTeDTegAFysp7rDaN84rgW-oLRFuqjVfU/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyDoYK8fVH5uvCaKSUB9e5gzUnBEAhO2RouLDSI-RNlUkQhxwEVfmhv3O3cBJ7YpxZp/exec";
     const DEFAULT_PIN = "Skv@9725";
     const RECOVERY_PHONE = "9725522244";
 
@@ -384,8 +384,29 @@
     function formatDobInput(el) { const d = el.value.replace(/\D/g, "").slice(0, 8); el.value = d.length > 4 ? `${d.slice(0,2)}/${d.slice(2,4)}/${d.slice(4)}` : (d.length > 2 ? `${d.slice(0,2)}/${d.slice(2)}` : d); }
     function normalizeDob(raw) { const c = String(raw || "").trim().replace(/-/g, "/"); const p = c.split("/").map(x => x.trim()).filter(Boolean); if (p.length !== 3) return c; return p[0].length === 4 ? `${p[2].padStart(2,"0")}/${p[1].padStart(2,"0")}/${p[0]}` : `${p[0].padStart(2,"0")}/${p[1].padStart(2,"0")}/${p[2]}`; }
     function numOrZero(val) { const n = Number(String(val ?? "").trim()); return Number.isFinite(n) ? n : 0; }
-    function getStudentPercent(s) { const r = parseFloat(String(s.Percentage || "").replace("%", "")); if (Number.isFinite(r)) return r; const m = Number(s.Max_Marks || 90); const t = Number(s.Total_Marks || 0); return m > 0 ? (t / m) * 100 : 0; }
-    function formatStatusBadge(statusRaw, gradeRaw, pct) { const raw = String(statusRaw || "").trim(); const isFail = pct < 33 || raw.toLowerCase() === "fail" || String(gradeRaw || "").trim().toUpperCase() === "F"; return isFail ? { text: "પ્રયાસ ચાલુ", cls: "badge badge-retry", isFail: true } : { text: raw || "Pass", cls: "badge badge-pass", isFail: false }; }
+
+    function parseSheetPercent(rawPct, totalDisplay, maxDisplay) {
+        if (rawPct !== undefined && rawPct !== null && String(rawPct).trim() !== "") {
+            const str = String(rawPct).trim();
+            const hasPercentSign = str.includes("%");
+            const num = parseFloat(str.replace("%", "").trim());
+            if (Number.isFinite(num)) {
+                return (!hasPercentSign && num > 0 && num <= 1) ? num * 100 : num;
+            }
+        }
+        const maxN = Number(maxDisplay || 90);
+        const totN = Number(totalDisplay || 0);
+        return maxN > 0 ? (totN / maxN) * 100 : 0;
+    }
+
+    function getStudentPercent(s) { return parseSheetPercent(s.Percentage, s.Total_Marks, s.Max_Marks); }
+
+    function formatStatusBadge(statusRaw, gradeRaw, pct) {
+        const raw = String(statusRaw || "").trim();
+        const isFail = pct < 33 || raw.toLowerCase() === "fail" || String(gradeRaw || "").trim().toUpperCase() === "F";
+        return isFail ? { text: "પ્રયાસ ચાલુ", cls: "badge badge-retry", isFail: true } : { text: raw || "Pass", cls: "badge badge-pass", isFail: false };
+    }
+
     function getMotivationByPercent(pct, isFail) {
         if (isFail || pct < 33) return { cls: "mot-fail", text: "નિરાશ ન થાઓ — આ માત્ર એક પગથિયું છે. આગળના રાઉન્ડમાં વધુ મહેનત કરો, તમે ચોક્કસ સફળ થશો!" };
         if (pct >= 90) return { cls: "mot-top", text: "અદભૂત સિદ્ધિ! તમારી મહેનત અને શિસ્ત રંગ લાવી છે. આ જ ગતિ જાળવી રાખો અને ટોપ પર રહો!" };
@@ -553,8 +574,8 @@
         if (!visibleListData.length) { wrapper.classList.add("hidden"); msg.textContent = "કોઈ વિદ્યાર્થી મળ્યો નથી."; msg.style.display = "block"; return; }
         msg.style.display = "none";
         document.getElementById("listRows").innerHTML = visibleListData.map((s, idx) => {
-            const pct = getStudentPercent(s), badge = formatStatusBadge(s.Status, s.Grade, pct);
-            return `<tr class="clickable-row" onclick="showTeacherStudentDetail(${idx})"><td>${s.Seat_No || ""}</td><td>${s.Student_Name || ""}</td><td class="center">${s.Group || ""}</td><td class="center">${s.Maths_or_Bio || "-"}</td><td class="center">${s.Chemistry || "-"}</td><td class="center">${s.Physics || "-"}</td><td class="center"><strong>${s.Total_Marks || 0}</strong></td><td class="center">${s.Percentage || "-"}</td><td class="center"><span class="${badge.cls}">${badge.text}</span></td></tr>`;
+            const pct = getStudentPercent(s), pctText = `${pct.toFixed(2)}%`, badge = formatStatusBadge(s.Status, s.Grade, pct);
+            return `<tr class="clickable-row" onclick="showTeacherStudentDetail(${idx})"><td>${s.Seat_No || ""}</td><td>${s.Student_Name || ""}</td><td class="center">${s.Group || ""}</td><td class="center">${s.Maths_or_Bio || "-"}</td><td class="center">${s.Chemistry || "-"}</td><td class="center">${s.Physics || "-"}</td><td class="center"><strong>${s.Total_Marks || 0}</strong></td><td class="center">${pctText}</td><td class="center"><span class="${badge.cls}">${badge.text}</span></td></tr>`;
         }).join("");
         wrapper.classList.remove("hidden");
     }
@@ -585,12 +606,12 @@
             if ("Chemistry" in s) { const v = s.Chemistry || "-"; rows.push(["રસાયણ વિજ્ઞાન (Chemistry)", v]); calcTotal += numOrZero(v); }
             if ("Physics" in s) { const v = s.Physics || "-"; rows.push(["ભૌતિક વિજ્ઞાન (Physics)", v]); calcTotal += numOrZero(v); }
             const totalDisplay = s.Total_Marks ? s.Total_Marks : calcTotal, maxDisplay = s.Max_Marks || (rows.length * 30);
-            const pctRaw = parseFloat(String(s.Percentage || "").replace("%", ""));
-            const pct = Number.isFinite(pctRaw) ? pctRaw : (Number(maxDisplay) > 0 ? (Number(totalDisplay) / Number(maxDisplay)) * 100 : 0);
+            const pct = parseSheetPercent(s.Percentage, totalDisplay, maxDisplay);
+            const pctText = `${pct.toFixed(2)}%`;
             const badge = formatStatusBadge(s.Status, s.Grade, pct);
             let html = rows.map(([sub, val]) => `<tr><td>${sub}</td><td class="center">${val}</td></tr>`).join("");
             html += `<tr class="total-row"><td>કુલ ગુણ</td><td class="center">${totalDisplay} / ${maxDisplay}</td></tr>`;
-            html += `<tr class="total-row"><td>ટકાવારી / ગ્રેડ</td><td class="center">${s.Percentage || pct.toFixed(1) + "%"} (${s.Grade || "-"})</td></tr>`;
+            html += `<tr class="total-row"><td>ટકાવારી / ગ્રેડ</td><td class="center">${pctText} (${s.Grade || "-"})</td></tr>`;
             html += `<tr><td><strong>પરિણામ</strong></td><td class="center"><span class="${badge.cls}">${badge.text}</span></td></tr>`;
             document.getElementById("resultRows").innerHTML = html; box.style.display = "block";
             const mot = getMotivationByPercent(pct, badge.isFail); motBox.className = `motivation-box ${mot.cls}`; motBox.textContent = mot.text; motBox.style.display = "block";
