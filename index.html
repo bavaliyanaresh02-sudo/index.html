@@ -285,7 +285,7 @@
 </div>
 
 <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyDoYK8fVH5uvCaKSUB9e5gzUnBEAhO2RouLDSI-RNlUkQhxwEVfmhv3O3cBJ7YpxZp/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqLX8FxuZ2eQsJHfeq0cZ9A-EuURHy9xpWR9YhHgVvqiduz-PXNF54hxCXox69Ly1I/exec";
     const DEFAULT_PIN = "Skv@9725";
     const RECOVERY_PHONE = "9725522244";
 
@@ -306,6 +306,7 @@
     let serverLocks = {}, roundSubjectsMap = { ...DEFAULT_ROUND_SUBJECTS };
 
     function getPin() { return localStorage.getItem("skv_teacher_pin") || DEFAULT_PIN; }
+    function getMaxPerSubject(standard) { return String(standard || "").trim().includes("12") ? 100 : 30; }
 
     function populateSubjectDropdown() {
         const round = document.getElementById("entRound").value;
@@ -386,17 +387,20 @@
     function numOrZero(val) { const n = Number(String(val ?? "").trim()); return Number.isFinite(n) ? n : 0; }
 
     function parseSheetPercent(rawPct, totalDisplay, maxDisplay) {
+        const totN = Number(totalDisplay);
+        const maxN = Number(maxDisplay);
+        if (Number.isFinite(totN) && Number.isFinite(maxN) && maxN > 0 && String(totalDisplay ?? "").trim() !== "") {
+            return (totN / maxN) * 100;
+        }
         if (rawPct !== undefined && rawPct !== null && String(rawPct).trim() !== "") {
             const str = String(rawPct).trim();
             const hasPercentSign = str.includes("%");
             const num = parseFloat(str.replace("%", "").trim());
             if (Number.isFinite(num)) {
-                return (!hasPercentSign && num > 0 && num <= 1) ? num * 100 : num;
+                return (!hasPercentSign && num > 0 && num <= 2) ? num * 100 : num;
             }
         }
-        const maxN = Number(maxDisplay || 90);
-        const totN = Number(totalDisplay || 0);
-        return maxN > 0 ? (totN / maxN) * 100 : 0;
+        return 0;
     }
 
     function getStudentPercent(s) { return parseSheetPercent(s.Percentage, s.Total_Marks, s.Max_Marks); }
@@ -492,6 +496,8 @@
         document.getElementById("entName").value = s.Student_Name || "";
         document.getElementById("entGroup").value = s.Group || "";
         document.getElementById("entMark").value = "";
+        const maxM = getMaxPerSubject(s.Standard);
+        document.getElementById("entMark").placeholder = `0-${maxM} ગુણ અથવા AB`;
     }
 
     function stepStudent(delta) {
@@ -601,11 +607,24 @@
             if (!sheetDob || sheetDob !== enteredDob) { msg.textContent = "Seat No અથવા જન્મ તારીખ મેળ ખાતી નથી."; msg.style.display = "block"; return; }
             document.getElementById("resName").textContent = s.Student_Name || ""; document.getElementById("resSeat").textContent = s.Seat_No || ""; document.getElementById("resStd").textContent = s.Standard || ""; document.getElementById("resGroup").textContent = s.Group || ""; document.getElementById("resDob").textContent = sheetDob;
             const group = String(s.Group || "").toUpperCase(), mbLabel = group === "B" ? "જીવવિજ્ઞાન (Biology)" : "ગણિત (Maths)";
-            const rows = []; let calcTotal = 0;
-            if ("Maths_or_Bio" in s) { const v = s.Maths_or_Bio || "-"; rows.push([mbLabel, v]); calcTotal += numOrZero(v); }
-            if ("Chemistry" in s) { const v = s.Chemistry || "-"; rows.push(["રસાયણ વિજ્ઞાન (Chemistry)", v]); calcTotal += numOrZero(v); }
-            if ("Physics" in s) { const v = s.Physics || "-"; rows.push(["ભૌતિક વિજ્ઞાન (Physics)", v]); calcTotal += numOrZero(v); }
-            const totalDisplay = s.Total_Marks ? s.Total_Marks : calcTotal, maxDisplay = s.Max_Marks || (rows.length * 30);
+            const rows = []; let calcTotal = 0, enteredCount = 0;
+            const checkSub = (key, label) => {
+                if (key in s) {
+                    const v = s[key] === undefined || s[key] === null || String(s[key]).trim() === "" ? "-" : s[key];
+                    rows.push([label, v]);
+                    if (String(v).trim().toUpperCase() === "AB") enteredCount++;
+                    else if (v !== "-") { calcTotal += numOrZero(v); enteredCount++; }
+                }
+            };
+            checkSub("Maths_or_Bio", mbLabel);
+            checkSub("Chemistry", "રસાયણ વિજ્ઞાન (Chemistry)");
+            checkSub("Physics", "ભૌતિક વિજ્ઞાન (Physics)");
+            checkSub("English", "અંગ્રેજી (English)");
+            checkSub("Sanskrit", "સંસ્કૃત (Sanskrit)");
+
+            const maxPerSub = getMaxPerSubject(s.Standard);
+            const totalDisplay = (s.Total_Marks !== undefined && s.Total_Marks !== "") ? s.Total_Marks : calcTotal;
+            const maxDisplay = s.Max_Marks || (enteredCount * maxPerSub);
             const pct = parseSheetPercent(s.Percentage, totalDisplay, maxDisplay);
             const pctText = `${pct.toFixed(2)}%`;
             const badge = formatStatusBadge(s.Status, s.Grade, pct);
